@@ -234,3 +234,34 @@
       radial-gradient(at 0% 100%, rgba(56, 189, 248, 0.12) 0px, transparent 50%);
   }
 }
+.back-to-top {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid #bae6fd;
+  border-radius: 0.875rem;
+  background: #fff;
+  color: #0284c7;
+  box-shadow: 0 4px 16px rgb(3 105 161 / 12%);
+  transition: background 160ms, transform 160ms;
+}
+.back-to-top:hover {
+  background: #e0f2fe;
+  transform: translateY(-2px);
+}
+.back-to-top:active { transform: translateY(0); }
+.dark .back-to-top {
+  background: #1e293b;
+  border-color: #334155;
+  color: #7dd3fc;
+}
+.dark .back-to-top:hover { background: #334155; }
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top { transition: none; }
+}

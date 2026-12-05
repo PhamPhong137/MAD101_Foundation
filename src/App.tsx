@@ -7,6 +7,7 @@ import Formulas from './pages/Formulas';
 import Quiz from './pages/Quiz';
 import About from './pages/About';
 import NotFound from './pages/NotFound';
+import KnowledgeExercises from './pages/KnowledgeExercises';
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
           <Route path="/chapters" element={<Chapters />} />
           <Route path="/chapter/:chapterId" element={<ChapterDetail />} />
           <Route path="/formulas" element={<Formulas />} />
+          <Route path="/exercises" element={<KnowledgeExercises />} />
           <Route path="/quiz" element={<Quiz />} />
           <Route path="/about" element={<About />} />
           <Route path="*" element={<NotFound />} />

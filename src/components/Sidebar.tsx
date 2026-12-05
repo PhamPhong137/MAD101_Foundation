@@ -8,6 +8,7 @@ import {
     Info,
     FileText,
     Brain,
+    ClipboardList,
     ChevronLeft,
     ChevronRight,
     Sparkles,
@@ -26,6 +27,7 @@ const Sidebar = () => {
         { path: '/', label: 'Trang chủ', icon: Home },
         { path: '/chapters', label: 'Các chương', icon: BookOpen },
         { path: '/formulas', label: 'Công thức', icon: FileText },
+        { path: '/exercises', label: 'Bài tập kiến thức', icon: ClipboardList },
         { path: '/quiz', label: 'Luyện tập', icon: Brain },
         { path: '/about', label: 'Giới thiệu', icon: Info },
     ];

@@ -265,3 +265,15 @@
 @media (prefers-reduced-motion: reduce) {
   .back-to-top { transition: none; }
 }
+
+/* Formula reference tables mix prose labels with mathematical expressions. */
+.formula-reference-table td {
+  font-family: inherit;
+  text-align: left;
+  line-height: 1.75;
+  padding-top: 0.875rem;
+  padding-bottom: 0.875rem;
+}
+.formula-reference-table td:nth-child(2) {
+  text-align: center;
+}

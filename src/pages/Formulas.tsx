@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { FileText, Copy, Check, Search } from 'lucide-react';
+import { normalizeSearchText } from '../utils/search';
 
 interface Formula {
     id: string;
@@ -250,10 +251,11 @@ const Formulas = () => {
     }, []);
 
 
+    const normalizedQuery = normalizeSearchText(searchTerm);
     const filteredFormulas = formulas.filter(f => {
-        const matchesSearch = f.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            f.formula.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            f.description.toLowerCase().includes(searchTerm.toLowerCase());
+        const matchesSearch = normalizeSearchText(f.name).includes(normalizedQuery) ||
+            normalizeSearchText(f.formula).includes(normalizedQuery) ||
+            normalizeSearchText(f.description).includes(normalizedQuery);
         const matchesCategory = !selectedCategory || f.category === selectedCategory;
         return matchesSearch && matchesCategory;
     });

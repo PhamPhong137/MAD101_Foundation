@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import './KnowledgeExercises.css';
 import { useSearchParams } from 'react-router-dom';
 import { ClipboardList, Check, ChevronDown, Lightbulb } from 'lucide-react';
@@ -9,6 +9,15 @@ import type { KnowledgeExercise } from '../data/knowledgeExercises';
 function Exercise({ exercise }: { exercise: KnowledgeExercise }) {
     const [selected, setSelected] = useState<string>();
     const [revealed, setRevealed] = useState(false);
+    const firstOptionRef = useRef<HTMLInputElement>(null);
+    const shouldRestoreFocus = useRef(false);
+    useEffect(() => {
+        if (shouldRestoreFocus.current && selected === undefined && !revealed) {
+            shouldRestoreFocus.current = false;
+            firstOptionRef.current?.focus();
+        }
+    }, [selected, revealed]);
+
 
     return (
         <article className="glass-card exercise-card">
@@ -23,7 +32,7 @@ function Exercise({ exercise }: { exercise: KnowledgeExercise }) {
                     const wrong = checked && selected === letter && !correct;
                     return (
                         <label key={letter} className={`exercise-option ${correct ? 'is-correct' : wrong ? 'is-wrong' : selected === letter ? 'is-selected' : ''} ${checked ? 'is-revealed' : ''}`}>
-                            <input type="radio" name={`exercise-${exercise.id}`} value={letter} checked={selected === letter} disabled={selected !== undefined || revealed} onChange={() => setSelected(letter)} />
+                            <input ref={index === 0 ? firstOptionRef : undefined} type="radio" name={`exercise-${exercise.id}`} value={letter} checked={selected === letter} disabled={selected !== undefined || revealed} onChange={() => setSelected(letter)} />
                             <span className="exercise-letter">{correct ? <><Check size={16} aria-hidden="true" /><span className="exercise-visually-hidden">{letter}</span></> : letter}</span>
                             <span className="exercise-option-text">{option}</span>
                             {correct && <span className="exercise-correct-label">Đáp án đúng</span>}
@@ -37,7 +46,7 @@ function Exercise({ exercise }: { exercise: KnowledgeExercise }) {
                     <ChevronDown size={16} aria-hidden="true" />
                 </button>
                 {(selected !== undefined || revealed) && (
-                    <button type="button" onClick={() => { setSelected(undefined); setRevealed(false); }} className="exercise-solution-toggle">Làm lại câu này</button>
+                    <button type="button" onClick={() => { shouldRestoreFocus.current = true; setSelected(undefined); setRevealed(false); }} className="exercise-solution-toggle">Làm lại câu này</button>
                 )}
             </div>
             {revealed && (

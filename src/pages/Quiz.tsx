@@ -156,6 +156,7 @@ const Quiz = () => {
         questionHeadingRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
     }, [currentQuestion, showResult]);
 
+    const answeredCount = answered.filter(Boolean).length;
     const question = questions[currentQuestion];
 
     const handleAnswer = (index: number) => {
@@ -256,10 +257,10 @@ const Quiz = () => {
                         <span>Câu {currentQuestion + 1}/{questions.length}</span>
                         <span>Điểm: {score}</span>
                     </div>
-                    <div className="w-full bg-gray-200 dark:bg-white/10 rounded-full h-2">
+                    <div role="progressbar" aria-label="Số câu đã trả lời" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={answeredCount} className="w-full bg-gray-200 dark:bg-white/10 rounded-full h-2">
                         <div
                             className="h-2 rounded-full bg-primary-500 transition-all duration-300"
-                            style={{ width: `${((currentQuestion + 1) / questions.length) * 100}%` }}
+                            style={{ width: `${(answeredCount / questions.length) * 100}%` }}
                         />
                     </div>
                 </div>

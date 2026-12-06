@@ -46,7 +46,7 @@ const ChapterDetail = () => {
 
     return (
         <div className="min-h-screen py-12">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Breadcrumb */}
                 <div className="flex items-center space-x-2 text-sm text-gray-500 dark:text-gray-400 mb-8">
                     <Link to="/" className="hover:text-gray-900 dark:hover:text-white transition-colors">Trang chủ</Link>

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { FileText, Copy, Check, Search } from 'lucide-react';
 
 interface Formula {
@@ -241,6 +241,14 @@ const Formulas = () => {
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
     const [copiedId, setCopiedId] = useState<string | null>(null);
+    const [copyErrorId, setCopyErrorId] = useState<string | null>(null);
+    const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const copyRequest = useRef(0);
+    useEffect(() => () => {
+        copyRequest.current += 1;
+        if (copyTimer.current) clearTimeout(copyTimer.current);
+    }, []);
+
 
     const filteredFormulas = formulas.filter(f => {
         const matchesSearch = f.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -250,10 +258,20 @@ const Formulas = () => {
         return matchesSearch && matchesCategory;
     });
 
-    const copyFormula = (formula: Formula) => {
-        navigator.clipboard.writeText(formula.formula);
-        setCopiedId(formula.id);
-        setTimeout(() => setCopiedId(null), 2000);
+    const copyFormula = async (formula: Formula) => {
+        const request = ++copyRequest.current;
+        if (copyTimer.current) clearTimeout(copyTimer.current);
+        setCopiedId(null);
+        setCopyErrorId(null);
+        try {
+            if (!navigator.clipboard) throw new Error('Clipboard unavailable');
+            await navigator.clipboard.writeText(formula.formula);
+            if (request !== copyRequest.current) return;
+            setCopiedId(formula.id);
+            copyTimer.current = setTimeout(() => setCopiedId(null), 2000);
+        } catch {
+            if (request === copyRequest.current) setCopyErrorId(formula.id);
+        }
     };
 
     return (
@@ -324,8 +342,9 @@ const Formulas = () => {
                                 </div>
                                 <button
                                     onClick={() => copyFormula(formula)}
-                                    className="p-2 rounded-lg text-gray-400 dark:text-gray-500 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10 transition-all opacity-0 group-hover:opacity-100"
+                                    className="p-2 rounded-lg text-gray-400 dark:text-gray-500 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-500"
                                     title="Copy công thức"
+                                    aria-label={`Sao chép công thức ${formula.name}`}
                                 >
                                     {copiedId === formula.id ? (
                                         <Check className="w-4 h-4 text-green-500" />
@@ -337,6 +356,8 @@ const Formulas = () => {
 
                             <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-3">{formula.name}</h3>
 
+                            {copiedId === formula.id && <p role="status" className="mb-3 text-sm text-green-700 dark:text-green-400">Đã sao chép công thức.</p>}
+                            {copyErrorId === formula.id && <p role="alert" className="mb-3 text-sm leading-6 text-rose-700 dark:text-rose-400">Không thể sao chép. Bạn có thể chọn và sao chép công thức bên dưới.</p>}
                             <div className="formula-box mb-3 overflow-x-auto leading-7">
                                 <code className="text-primary-700 dark:text-primary-300">{formula.formula}</code>
                             </div>

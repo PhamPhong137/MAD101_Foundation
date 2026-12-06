@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
     Menu,
@@ -17,6 +17,15 @@ import {
 } from 'lucide-react';
 import { useTheme } from '../context/useTheme';
 
+const desktopQuery = '(min-width: 1024px)';
+const subscribeDesktop = (onChange: () => void) => {
+    const media = window.matchMedia(desktopQuery);
+    media.addEventListener('change', onChange);
+    return () => media.removeEventListener('change', onChange);
+};
+const getDesktopSnapshot = () => window.matchMedia(desktopQuery).matches;
+const getDesktopServerSnapshot = () => false;
+
 interface SidebarProps {
     isCollapsed: boolean;
     onToggle: () => void;
@@ -24,6 +33,7 @@ interface SidebarProps {
 
 const Sidebar = ({ isCollapsed, onToggle }: SidebarProps) => {
     const [isMobileOpen, setIsMobileOpen] = useState(false);
+    const isDesktop = useSyncExternalStore(subscribeDesktop, getDesktopSnapshot, getDesktopServerSnapshot);
     const compact = isCollapsed && !isMobileOpen;
     const location = useLocation();
     const { theme, toggleTheme } = useTheme();
@@ -56,6 +66,9 @@ const Sidebar = ({ isCollapsed, onToggle }: SidebarProps) => {
                         {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
                     </button>
                     <button
+                        aria-label={isMobileOpen ? 'Đóng menu' : 'Mở menu'}
+                        aria-expanded={isMobileOpen}
+                        aria-controls="main-sidebar"
                         onClick={() => setIsMobileOpen(!isMobileOpen)}
                         className="p-2 rounded-xl bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-white/10 transition-all"
                     >
@@ -74,8 +87,10 @@ const Sidebar = ({ isCollapsed, onToggle }: SidebarProps) => {
 
             {/* Sidebar */}
             <aside
+                id="main-sidebar"
+                inert={!isDesktop && !isMobileOpen}
                 className={`
-          fixed top-0 left-0 z-50 h-screen bg-white/95 dark:bg-dark-900/95 backdrop-blur-xl border-r border-gray-200 dark:border-white/5
+          fixed top-0 left-0 z-50 h-dvh flex flex-col bg-white/95 dark:bg-dark-900/95 backdrop-blur-xl border-r border-gray-200 dark:border-white/5
           transition-all duration-300 ease-in-out
           lg:translate-x-0
           ${isMobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
@@ -83,7 +98,7 @@ const Sidebar = ({ isCollapsed, onToggle }: SidebarProps) => {
         `}
             >
                 {/* Sidebar Header */}
-                <div className={`h-20 flex items-center border-b border-gray-200 dark:border-white/5 ${compact ? 'justify-center px-2' : 'justify-between px-6'}`}>
+                <div className={`h-20 shrink-0 flex items-center border-b border-gray-200 dark:border-white/5 ${compact ? 'justify-center px-2' : 'justify-between px-6'}`}>
                     <Link to="/" className="flex items-center space-x-3" onClick={() => setIsMobileOpen(false)}>
                         <div className="w-10 h-10 rounded-xl bg-primary-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
                             <span className="text-white font-bold text-lg">M</span>
@@ -111,6 +126,7 @@ const Sidebar = ({ isCollapsed, onToggle }: SidebarProps) => {
                     )}
                 </button>
 
+                <div className="min-h-0 flex-1 overflow-y-auto flex flex-col">
                 {/* Navigation */}
                 <nav className="p-4 space-y-2">
                     {!compact && (
@@ -173,7 +189,7 @@ const Sidebar = ({ isCollapsed, onToggle }: SidebarProps) => {
 
                 {/* Bottom Section */}
                 {!compact && (
-                    <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-200 dark:border-white/5">
+                    <div className="mt-auto p-4 border-t border-gray-200 dark:border-white/5">
                         <div className="glass-card p-4 text-center">
                             <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-primary-500/15 flex items-center justify-center">
                                 <Brain className="w-6 h-6 text-primary-600 dark:text-primary-400" />
@@ -190,6 +206,7 @@ const Sidebar = ({ isCollapsed, onToggle }: SidebarProps) => {
                         </div>
                     </div>
                 )}
+                </div>
             </aside>
         </>
     );

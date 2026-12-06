@@ -66,7 +66,7 @@ const Quiz = ({ questions, chapterNumber }: QuizProps) => {
 
     return (
         <div className="glass-card p-6 mt-8">
-            <div className="flex items-center justify-between mb-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
                 <div className="flex items-center space-x-3">
                     <div className="w-10 h-10 rounded-xl bg-primary-600 flex items-center justify-center">
                         <AlertCircle className="w-5 h-5 text-white" />
@@ -81,7 +81,7 @@ const Quiz = ({ questions, chapterNumber }: QuizProps) => {
                     </div>
                 </div>
 
-                {allAnswered && (
+                {Object.keys(answers).length > 0 && (
                     <button
                         onClick={resetQuiz}
                         className="flex items-center space-x-2 px-4 py-2 rounded-xl bg-gray-100 dark:bg-white/10 hover:bg-gray-200 dark:hover:bg-white/20 transition-colors"

@@ -65,7 +65,7 @@ export const chapter2: Chapter = {
           title: 'True/False Exercises',
           content: [
             'x ∈ {x} (True)',
-            'x ⊆ {x} (False)',
+            '{1, 2} ⊆ {{1, 2}} (False): bên trái chứa 1 và 2, bên phải chỉ chứa tập {1, 2} như một phần tử.',
             '{a, b} ⊆ {a, b, {a, b}, c} (True)',
             '{a, b} ∈ {a, b, {a, b}, c} (True)',
             'Ø ⊆ {Ø} (True)',

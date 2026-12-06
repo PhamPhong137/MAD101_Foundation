@@ -244,7 +244,7 @@ export const chapter3: Chapter = {
           type: 'theorem',
           title: 'Modular Arithmetic',
           content: [
-            'a ≡ b (mod m) if they have the same remainders when divided by m.',
+            'Cho a, b ∈ ℤ và m là số nguyên dương. a ≡ b (mod m) khi a, b có cùng số dư khi chia cho m.',
             'Equivalently: a ≡ b (mod m) ⟺ a - b ≡ 0 (mod m) ⟺ a = b + km for some integer k'
           ]
         },
@@ -296,12 +296,13 @@ export const chapter3: Chapter = {
           type: 'theorem',
           title: 'GCD and LCM',
           content: [
-            'Let a, b be integers (not both 0).',
+            'Với a, b là số nguyên không đồng thời bằng 0, gcd(a,b) được lấy không âm; dấu của a,b không làm đổi gcd hoặc lcm.',
             'gcd(a, b): greatest common divisor',
             'lcm(a, b): least common multiple',
-            'If a = p₁^a₁ p₂^a₂ ... pₙ^aₙ and b = p₁^b₁ p₂^b₂ ... pₙ^bₙ then:',
+            'Công thức phân tích nguyên tố dưới đây xét a, b > 0: a = p₁^a₁ … pₙ^aₙ, b = p₁^b₁ … pₙ^bₙ. Các số mũ không âm; thiếu một thừa số thì số mũ bằng 0.',
             'gcd(a, b) = p₁^min(a₁,b₁) p₂^min(a₂,b₂) ... pₙ^min(aₙ,bₙ)',
-            'lcm(a, b) = p₁^max(a₁,b₁) p₂^max(a₂,b₂) ... pₙ^max(aₙ,bₙ)'
+            'lcm(a, b) = p₁^max(a₁,b₁) p₂^max(a₂,b₂) ... pₙ^max(aₙ,bₙ)',
+            'Nếu có số âm, áp dụng phân tích nguyên tố cho |a|, |b|. Nếu b ≠ 0: gcd(0,b) = |b| và lcm(0,b) = 0 theo quy ước; không phân tích 0 thành thừa số nguyên tố.'
           ]
         },
         {

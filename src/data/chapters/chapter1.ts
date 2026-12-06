@@ -333,7 +333,7 @@ export const chapter1: Chapter = {
             rows: [
               ['Universal instantiation', '∀xP(x)\n∴ P(c), c is arbitrary'],
               ['Universal generalization', 'P(c), c is arbitrary\n∴ ∀xP(x)'],
-              ['Existential instantiation', '∃xP(x)\n∴ P(c), for some c'],
+              ['Existential instantiation', '∃xP(x)\n∴ P(c), với c là ký hiệu mới cho một đối tượng thỏa P.\nKhông được tự chọn c là một đối tượng đã biết hoặc coi c là tùy ý.'],
               ['Existential generalization', 'P(c), for some c\n∴ ∃xP(x)']
             ]
           }

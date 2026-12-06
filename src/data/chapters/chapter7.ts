@@ -28,12 +28,13 @@ export const chapter7: Chapter = {
         },
         {
           type: 'example',
-          title: 'Example 2: Rabbit Problem (Fibonacci)',
+          title: 'Example 2: Rabbit Problem — Mỗi cặp sinh k cặp con',
           content: [
-            "1. Mô hình\nBan đầu có một cặp thỏ non; mỗi cặp từ 2 tháng tuổi sinh một cặp mỗi tháng; không có thỏ chết.",
-            "2. Giá trị cơ sở\nf₁ = 1, f₂ = 1.",
-            "3. Lập truy hồi\nfₙ = fₙ₋₁ + fₙ₋₂ (n ≥ 3).\nCặp cũ: fₙ₋₁; cặp mới do những cặp đã có hai tháng trước sinh ra: fₙ₋₂.",
-            "4. Dãy kết quả\n1, 1, 2, 3, 5, 8, 13, 21, 34, 55, …"
+            "1. Mô hình tổng quát\nBan đầu có một cặp thỏ non; mỗi cặp từ 2 tháng tuổi sinh k cặp thỏ con mỗi tháng; không có thỏ chết.\nk là số nguyên dương, đếm số cặp con do mỗi cặp trưởng thành sinh ra trong một tháng.",
+            "2. Đại lượng và giá trị cơ sở\nFₙ là tổng số cặp thỏ ở tháng n. Quy ước tháng 1 có một cặp mới sinh; tháng 2 chưa sinh sản; bắt đầu sinh ở tháng 3.\nF₁ = 1, F₂ = 1. Số cá thể thỏ là 2Fₙ.",
+            "3. Lập truy hồi tổng quát\nFₙ = Fₙ₋₁ + kFₙ₋₂ (n ≥ 3).\nCặp cũ còn sống: Fₙ₋₁. Những cặp đã có ở tháng n−2 đều đủ tuổi sinh sản ở tháng n; mỗi cặp sinh k cặp con nên có kFₙ₋₂ cặp mới.",
+            "4. Ví dụ k = 2\nF₁ = 1; F₂ = 1; F₃ = 1 + 2×1 = 3; F₄ = 3 + 2×1 = 5; F₅ = 5 + 2×3 = 11.\nDãy số cặp: 1, 1, 3, 5, 11, 21, 43, …",
+            "5. Fibonacci là trường hợp k = 1\nMỗi cặp trưởng thành sinh một cặp con mỗi tháng: Fₙ = Fₙ₋₁ + Fₙ₋₂.\nDãy số cặp: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, …"
           ]
         },
         {

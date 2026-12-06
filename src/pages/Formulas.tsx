@@ -94,15 +94,22 @@ const formulas: Formula[] = [
         id: 'injective-count',
         category: 'Hàm số',
         name: 'Số hàm đơn ánh',
-        formula: 'n!/(n-m)! nếu m ≤ n',
-        description: 'Số hàm one-to-one từ A đến B'
+        formula: 'm ≤ n: n!/(n−m)!; m > n: 0',
+        description: 'f: A → B, |A| = m, |B| = n; m, n ≥ 1'
+    },
+    {
+        id: 'surjective-count',
+        category: 'Hàm số',
+        name: 'Số hàm toàn ánh (Onto / Surjective)',
+        formula: 'Σᵢ₌₀ⁿ (−1)ⁱ C(n,i)(n−i)ᵐ',
+        description: 'f: A → B, |A| = m, |B| = n, m, n ≥ 1. Áp dụng khi m ≥ n; m < n thì có 0 hàm.'
     },
     {
         id: 'bijective-count',
         category: 'Hàm số',
         name: 'Số song ánh',
-        formula: 'n! (khi m = n)',
-        description: 'Số ánh xạ một-một và lên'
+        formula: 'm = n: n!; m ≠ n: 0',
+        description: 'Song ánh = đơn ánh và toàn ánh; |A| = m, |B| = n.'
     },
 
     // Chapter 3 - Algorithms
@@ -132,7 +139,7 @@ const formulas: Formula[] = [
         category: 'Số học',
         name: 'GCD × LCM',
         formula: 'gcd(a,b) × lcm(a,b) = a × b',
-        description: 'Mối quan hệ GCD và LCM'
+        description: 'Áp dụng cho a, b là số nguyên dương.'
     },
 
     // Chapter 5 - Counting
@@ -185,9 +192,9 @@ const formulas: Formula[] = [
     {
         id: 'bipartite',
         category: 'Đồ thị',
-        name: 'Đồ thị hai phía Km,n',
+        name: 'Đồ thị hai phía đầy đủ Kₘ,ₙ',
         formula: '|E| = m × n',
-        description: 'Số cạnh của đồ thị hai phía'
+        description: 'Mỗi đỉnh ở một phía nối với mọi đỉnh phía còn lại.'
     },
 
     // Chapter 10 - Trees
@@ -215,16 +222,16 @@ const formulas: Formula[] = [
     {
         id: 'bst-search',
         category: 'Cây',
-        name: 'BST tìm kiếm',
-        formula: '≥ ⌈log(n+1)⌉ so sánh',
-        description: 'Số phép so sánh tối thiểu'
+        name: 'BST — Cận dưới trường hợp xấu nhất',
+        formula: 'C_max ≥ ⌈log₂(n+1)⌉',
+        description: 'n khóa phân biệt; mỗi lần xét một đỉnh tính là một phép so sánh khóa. Không phải cận dưới cho từng lần tìm.'
     },
     {
         id: 'sorting-lower',
         category: 'Cây',
         name: 'Sắp xếp so sánh',
-        formula: '≥ ⌈log n!⌉ so sánh',
-        description: 'Giới hạn dưới của thuật toán sắp xếp'
+        formula: 'C_max ≥ ⌈log₂(n!)⌉',
+        description: 'Cận dưới trường hợp xấu nhất khi sắp xếp n phần tử phân biệt bằng so sánh nhị phân.'
     }
 ];
 

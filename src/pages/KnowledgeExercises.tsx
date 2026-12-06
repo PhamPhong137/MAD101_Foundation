@@ -62,6 +62,7 @@ export default function KnowledgeExercises() {
     const chapterId = Number(params.get('chapter') || 1);
     const chapter = chapters.find(item => item.number === chapterId);
     const chapterExercises = knowledgeExercises.filter(item => item.chapterId === chapterId);
+    const availableChapters = chapters.filter(item => knowledgeExercises.some(exercise => exercise.chapterId === item.number)).map(item => item.number).join(', ');
 
 
     return (
@@ -88,7 +89,12 @@ export default function KnowledgeExercises() {
                 </section>
                 <div className="exercise-list">
                     {chapterExercises.map(exercise => <Exercise key={exercise.id} exercise={exercise} />)}
-                    {chapterExercises.length === 0 && <div className="glass-card p-8 text-center"><h3 className="text-lg font-semibold mb-2">{chapterExercises.length ? 'Không tìm thấy câu hỏi' : 'Bài tập sẽ được bổ sung'}</h3><p className="text-gray-600 dark:text-gray-400">{chapterExercises.length ? 'Thử tìm với từ khóa khác.' : 'Hiện đã có bài tập chương 1 và 2. Bạn có thể chọn hai chương này để bắt đầu.'}</p></div>}
+                    {chapterExercises.length === 0 && (
+                        <div className="glass-card p-8 text-center">
+                            <h3 className="text-lg font-semibold mb-2">{chapter ? 'Bài tập sẽ được bổ sung' : 'Không tìm thấy chương'}</h3>
+                            <p className="text-gray-600 dark:text-gray-400">Hiện có bài tập chương {availableChapters}. Chọn một chương phía trên để bắt đầu.</p>
+                        </div>
+                    )}
                 </div>
             </div>
         </div>

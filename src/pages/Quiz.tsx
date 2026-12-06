@@ -53,7 +53,7 @@ const questions: Question[] = [
     },
     {
         id: 6,
-        question: 'f(n) = 5n³ + 2n² + 7 thuộc Big-O nào?',
+        question: 'Với f(n) = 5n³ + 2n² + 7, đâu là cận trên Big-O chặt nhất trong các lựa chọn?',
         options: ['O(n)', 'O(n²)', 'O(n³)', 'O(n⁴)'],
         correct: 2,
         explanation: 'f(n) = a·n^x + ... thì f(n) = O(n^x). Ở đây x = 3 nên O(n³)',
@@ -109,7 +109,7 @@ const questions: Question[] = [
     },
     {
         id: 13,
-        question: 'Điều kiện để đồ thị vô hướng có Euler circuit là gì?',
+        question: 'Một đồ thị vô hướng liên thông có Euler circuit khi và chỉ khi nào?',
         options: [
             'Có chính xác 2 đỉnh bậc lẻ',
             'Tất cả các đỉnh có bậc chẵn',
@@ -117,7 +117,7 @@ const questions: Question[] = [
             'Mọi đỉnh có bậc bằng nhau'
         ],
         correct: 1,
-        explanation: 'Euler circuit tồn tại khi tất cả các đỉnh có bậc chẵn.',
+        explanation: 'Với đồ thị vô hướng liên thông, Euler circuit tồn tại khi và chỉ khi mọi đỉnh có bậc chẵn.',
         chapter: 'Chapter 9'
     },
     {

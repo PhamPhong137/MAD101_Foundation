@@ -119,7 +119,7 @@
   }
 
   .note-box {
-    @apply bg-amber-50 border-l-4 border-amber-500 rounded-r-xl p-4 transition-colors duration-300;
+    @apply bg-amber-50 border-l-4 border-amber-500 rounded-r-xl p-3 sm:p-4 transition-colors duration-300;
   }
 
   .dark .note-box {
@@ -127,7 +127,7 @@
   }
 
   .theorem-box {
-    @apply bg-primary-50 border-l-4 border-primary-500 rounded-r-xl p-4 transition-colors duration-300;
+    @apply bg-primary-50 border-l-4 border-primary-500 rounded-r-xl p-3 sm:p-4 transition-colors duration-300;
   }
 
   .dark .theorem-box {
@@ -135,7 +135,7 @@
   }
 
   .example-box {
-    @apply bg-green-50 border-l-4 border-green-500 rounded-r-xl p-4 transition-colors duration-300;
+    @apply bg-green-50 border-l-4 border-green-500 rounded-r-xl p-3 sm:p-4 transition-colors duration-300;
   }
 
   .dark .example-box {
@@ -189,7 +189,7 @@
   }
 
   .truth-table td {
-    @apply px-4 py-2 text-center border border-gray-200 font-mono;
+    @apply px-4 py-2 text-center border border-gray-200;
   }
 
   .dark .truth-table td {

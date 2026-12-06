@@ -45,7 +45,7 @@ const ChapterDetail = () => {
     };
 
     return (
-        <div className="min-h-screen py-12">
+        <div className="min-h-screen py-6 sm:py-10 lg:py-12">
             <div className="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Breadcrumb */}
                 <div className="flex items-center space-x-2 text-sm text-gray-500 dark:text-gray-400 mb-8">
@@ -57,14 +57,14 @@ const ChapterDetail = () => {
                 </div>
 
                 {/* Chapter Header */}
-                <div className="glass-card p-8 mb-8">
-                    <div className="flex items-start space-x-6">
-                        <div className={`w-20 h-20 rounded-2xl bg-gradient-to-br ${chapter.color} flex items-center justify-center text-4xl shadow-lg flex-shrink-0`}>
+                <div className="glass-card p-4 sm:p-8 mb-6 sm:mb-8">
+                    <div className="flex items-start gap-3 sm:gap-6">
+                        <div className={`w-12 h-12 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br ${chapter.color} flex items-center justify-center text-2xl sm:text-4xl shadow-lg flex-shrink-0`}>
                             {chapter.icon}
                         </div>
-                        <div className="flex-1">
+                        <div className="flex-1 min-w-0">
                             <span className="text-sm text-gray-500 dark:text-gray-400 font-mono">Chapter {chapter.number}</span>
-                            <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mt-1 mb-2">{chapter.title}</h1>
+                            <h1 className="text-2xl sm:text-4xl font-bold text-gray-900 dark:text-white mt-1 mb-2">{chapter.title}</h1>
                             <p className="text-xl text-gray-600 dark:text-gray-400 mb-4">{chapter.titleVi}</p>
                             <p className="text-gray-500">{chapter.description}</p>
                         </div>
@@ -73,7 +73,7 @@ const ChapterDetail = () => {
 
                 {/* Topics Navigation */}
                 <div className="glass-card p-4 mb-8">
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
                         <div className="flex items-center space-x-2">
                             <BookMarked className="w-5 h-5 text-primary-600 dark:text-primary-400" />
                             <span className="text-gray-900 dark:text-white font-medium">{chapter.topics.length} Chủ đề</span>
@@ -107,10 +107,10 @@ const ChapterDetail = () => {
                                 onClick={() => toggleTopic(topic.id)}
                                 aria-expanded={expandedTopics.includes(topic.id)}
                                 aria-controls={`topic-${topic.id}`}
-                                className="w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
+                                className="w-full flex items-center justify-between gap-3 p-4 sm:p-6 text-left hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
                             >
-                                <div className="flex items-center space-x-4">
-                                    <span className="w-8 h-8 rounded-lg bg-primary-500/15 flex items-center justify-center text-sm font-mono text-primary-700 dark:text-primary-400">
+                                <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+                                    <span className="w-8 h-8 shrink-0 rounded-lg bg-primary-500/15 flex items-center justify-center text-sm font-mono text-primary-700 dark:text-primary-400">
                                         {index + 1}
                                     </span>
                                     <h3 className="text-lg font-semibold text-gray-900 dark:text-white">{topic.title}</h3>
@@ -123,7 +123,7 @@ const ChapterDetail = () => {
                             </button>
 
                             {expandedTopics.includes(topic.id) && (
-                                <div id={`topic-${topic.id}`} className="px-6 pb-6 border-t border-gray-200 dark:border-white/5 pt-4">
+                                <div id={`topic-${topic.id}`} className="px-3 sm:px-6 pb-4 sm:pb-6 border-t border-gray-200 dark:border-white/5 pt-4">
                                     <ContentRenderer content={topic.content} />
                                 </div>
                             )}

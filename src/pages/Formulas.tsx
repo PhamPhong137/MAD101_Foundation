@@ -272,7 +272,7 @@ const Formulas = () => {
                 </div>
 
                 {/* Search and Filter */}
-                <div className="flex flex-col sm:flex-row gap-4 mb-8">
+                <div className="flex flex-col gap-4 mb-8">
                     <div className="relative flex-1">
                         <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                         <input
@@ -309,11 +309,11 @@ const Formulas = () => {
                 </div>
 
                 {/* Formulas Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-5">
                     {filteredFormulas.map((formula, index) => (
                         <div
                             key={formula.id}
-                            className="glass-card-hover p-6 group animate-fade-in"
+                            className="glass-card-hover min-w-0 p-5 sm:p-6 group animate-fade-in"
                             style={{ animationDelay: `${index * 30}ms` }}
                         >
                             <div className="flex items-start justify-between mb-4">
@@ -337,7 +337,7 @@ const Formulas = () => {
 
                             <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-3">{formula.name}</h3>
 
-                            <div className="formula-box mb-3">
+                            <div className="formula-box mb-3 overflow-x-auto leading-7">
                                 <code className="text-primary-700 dark:text-primary-300">{formula.formula}</code>
                             </div>
 

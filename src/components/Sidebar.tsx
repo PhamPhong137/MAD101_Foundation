@@ -17,9 +17,14 @@ import {
 } from 'lucide-react';
 import { useTheme } from '../context/useTheme';
 
-const Sidebar = () => {
-    const [isCollapsed, setIsCollapsed] = useState(false);
+interface SidebarProps {
+    isCollapsed: boolean;
+    onToggle: () => void;
+}
+
+const Sidebar = ({ isCollapsed, onToggle }: SidebarProps) => {
     const [isMobileOpen, setIsMobileOpen] = useState(false);
+    const compact = isCollapsed && !isMobileOpen;
     const location = useLocation();
     const { theme, toggleTheme } = useTheme();
 
@@ -74,16 +79,16 @@ const Sidebar = () => {
           transition-all duration-300 ease-in-out
           lg:translate-x-0
           ${isMobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
-          ${isCollapsed ? 'w-20' : 'w-72'}
+          ${compact ? 'w-20' : 'w-72'}
         `}
             >
                 {/* Sidebar Header */}
-                <div className={`h-20 flex items-center border-b border-gray-200 dark:border-white/5 ${isCollapsed ? 'justify-center px-2' : 'justify-between px-6'}`}>
+                <div className={`h-20 flex items-center border-b border-gray-200 dark:border-white/5 ${compact ? 'justify-center px-2' : 'justify-between px-6'}`}>
                     <Link to="/" className="flex items-center space-x-3" onClick={() => setIsMobileOpen(false)}>
                         <div className="w-10 h-10 rounded-xl bg-primary-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
                             <span className="text-white font-bold text-lg">M</span>
                         </div>
-                        {!isCollapsed && (
+                        {!compact && (
                             <div className="overflow-hidden">
                                 <span className="text-xl font-bold gradient-text font-display whitespace-nowrap">MAD101</span>
                                 <p className="text-xs text-gray-500 dark:text-gray-500 whitespace-nowrap">Discrete Mathematics</p>
@@ -94,10 +99,12 @@ const Sidebar = () => {
 
                 {/* Collapse Button - Desktop only */}
                 <button
-                    onClick={() => setIsCollapsed(!isCollapsed)}
+                    onClick={onToggle}
+                    aria-label={isCollapsed ? 'Mở rộng thanh điều hướng' : 'Thu gọn thanh điều hướng'}
+                    aria-expanded={!isCollapsed}
                     className="hidden lg:flex absolute -right-3 top-24 w-6 h-6 rounded-full bg-white dark:bg-dark-800 border border-gray-200 dark:border-white/10 items-center justify-center text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-dark-700 transition-all shadow-sm"
                 >
-                    {isCollapsed ? (
+                    {compact ? (
                         <ChevronRight className="w-4 h-4" />
                     ) : (
                         <ChevronLeft className="w-4 h-4" />
@@ -106,7 +113,7 @@ const Sidebar = () => {
 
                 {/* Navigation */}
                 <nav className="p-4 space-y-2">
-                    {!isCollapsed && (
+                    {!compact && (
                         <div className="px-3 py-2 text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider">
                             Menu
                         </div>
@@ -125,15 +132,15 @@ const Sidebar = () => {
                                         ? 'bg-primary-500/10 text-primary-700 dark:text-white border border-primary-200 dark:border-primary-500/30'
                                         : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5'
                                     }
-                  ${isCollapsed ? 'justify-center' : ''}
+                  ${compact ? 'justify-center' : ''}
                 `}
-                                title={isCollapsed ? item.label : undefined}
+                                title={compact ? item.label : undefined}
                             >
                                 <item.icon className={`w-5 h-5 flex-shrink-0 ${isActive ? 'text-primary-600 dark:text-primary-400' : 'group-hover:text-primary-600 dark:group-hover:text-primary-400'} transition-colors`} />
-                                {!isCollapsed && (
+                                {!compact && (
                                     <span className="font-medium">{item.label}</span>
                                 )}
-                                {isActive && !isCollapsed && (
+                                {isActive && !compact && (
                                     <Sparkles className="w-4 h-4 ml-auto text-primary-500 dark:text-primary-400" />
                                 )}
                             </Link>
@@ -142,30 +149,30 @@ const Sidebar = () => {
                 </nav>
 
                 {/* Theme Toggle - Desktop */}
-                <div className={`px-4 py-3 ${isCollapsed ? 'flex justify-center' : ''}`}>
+                <div className={`px-4 py-3 ${compact ? 'flex justify-center' : ''}`}>
                     <button
                         onClick={toggleTheme}
                         className={`
               flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-300
               bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-400 
               hover:bg-gray-200 dark:hover:bg-white/10 hover:text-gray-900 dark:hover:text-white
-              ${isCollapsed ? 'w-auto' : 'w-full'}
+              ${compact ? 'w-auto' : 'w-full'}
             `}
-                        title={isCollapsed ? (theme === 'dark' ? 'Light Mode' : 'Dark Mode') : undefined}
+                        title={compact ? (theme === 'dark' ? 'Light Mode' : 'Dark Mode') : undefined}
                     >
                         {theme === 'dark' ? (
                             <Sun className="w-5 h-5 text-yellow-500" />
                         ) : (
                             <Moon className="w-5 h-5 text-primary-600" />
                         )}
-                        {!isCollapsed && (
+                        {!compact && (
                             <span className="font-medium">{theme === 'dark' ? 'Light Mode' : 'Dark Mode'}</span>
                         )}
                     </button>
                 </div>
 
                 {/* Bottom Section */}
-                {!isCollapsed && (
+                {!compact && (
                     <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-200 dark:border-white/5">
                         <div className="glass-card p-4 text-center">
                             <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-primary-500/15 flex items-center justify-center">

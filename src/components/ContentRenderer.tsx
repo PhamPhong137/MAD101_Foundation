@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { ContentBlock, TableData } from '../types';
 import { Info, Lightbulb, BookOpen, CheckCircle, Check, X, Maximize2 } from 'lucide-react';
@@ -53,6 +53,22 @@ const renderPseudocode = (content: string) => {
 
 const ContentRenderer = ({ content }: ContentRendererProps) => {
     const [expandedImage, setExpandedImage] = useState<string | null>(null);
+    const dialogRef = useRef<HTMLDialogElement>(null);
+
+    useEffect(() => {
+        if (!expandedImage) return;
+        const dialog = dialogRef.current;
+        const previousFocus = document.activeElement;
+        const previousOverflow = document.body.style.overflow;
+        dialog?.showModal();
+        document.body.style.overflow = 'hidden';
+        return () => {
+            dialog?.close();
+            document.body.style.overflow = previousOverflow;
+            if (previousFocus instanceof HTMLElement) previousFocus.focus();
+        };
+    }, [expandedImage]);
+
 
     const renderSimpleList = (content: string | string[]) => {
         const items = Array.isArray(content)
@@ -173,7 +189,7 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
 
                 return (
                     <div key={index} className="theorem-box mb-4">
-                        <div className="flex items-start space-x-3">
+                        <div className="flex items-start gap-2 sm:gap-3">
                             <BookOpen className="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5" />
                             <div className="flex-1 min-w-0">
                                 {block.title && (
@@ -205,7 +221,7 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
 
                 return (
                     <div key={index} className="note-box mb-4">
-                        <div className="flex items-start space-x-3">
+                        <div className="flex items-start gap-2 sm:gap-3">
                             <Lightbulb className="w-5 h-5 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
                             <div className="flex-1 min-w-0">
                                 {block.title && (
@@ -242,7 +258,7 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
 
                 return (
                     <div key={index} className="example-box mb-4">
-                        <div className="flex items-start space-x-3">
+                        <div className="flex items-start gap-2 sm:gap-3">
                             <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400 flex-shrink-0 mt-0.5" />
                             <div className="flex-1 min-w-0">
                                 {block.title && (
@@ -317,13 +333,13 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
                                                 {cell.includes('\n') ? (
                                                     <div className="space-y-1">
                                                         {cell.split('\n').map((line, lineIndex) => (
-                                                            <div key={lineIndex} className="font-mono text-sm">
+                                                            <div key={lineIndex} className="text-sm leading-6">
                                                                 {line}
                                                             </div>
                                                         ))}
                                                     </div>
                                                 ) : (
-                                                    <span className={cellIndex === 1 ? 'font-mono text-sm' : ''}>
+                                                    <span className={['Formula', 'Công thức', 'Identity', 'Ký hiệu'].includes(tableData.headers[cellIndex]) ? 'font-mono text-sm' : 'text-sm leading-6'}>
                                                         {cell}
                                                     </span>
                                                 )}
@@ -385,27 +401,28 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
 
             {/* Image Modal - Full Screen (rendered to body via portal) */}
             {expandedImage && createPortal(
-                <div
-                    className="fixed inset-0 z-[9999] bg-black flex items-center justify-center cursor-pointer"
-                    onClick={() => setExpandedImage(null)}
-                    style={{ margin: 0, padding: 0 }}
+                <dialog
+                    ref={dialogRef}
+                    aria-label="Xem hình minh họa phóng to"
+                    onCancel={(event) => { event.preventDefault(); setExpandedImage(null); }}
+                    onClick={(event) => { if (event.target === event.currentTarget) setExpandedImage(null); }}
+                    className="fixed inset-0 m-auto w-[95vw] max-w-none h-[92dvh] max-h-none rounded-xl border-0 bg-slate-950 p-3 sm:p-6 backdrop:bg-black/80"
                 >
                     <img
                         src={expandedImage}
-                        alt="Expanded view"
-                        className="max-w-full max-h-full object-contain"
-                        style={{ width: '70vw', height: '70vh', objectFit: 'contain' }}
+                        alt={content.find(block => block.imageSrc === expandedImage)?.title || 'Hình minh họa phóng to'}
+                        className="w-full h-full object-contain pb-8"
                     />
                     <button
-                        onClick={(e) => { e.stopPropagation(); setExpandedImage(null); }}
-                        className="absolute top-6 right-6 p-3 bg-white/20 hover:bg-white/30 rounded-full transition-colors"
+                        autoFocus
+                        aria-label="Đóng hình phóng to"
+                        onClick={() => setExpandedImage(null)}
+                        className="absolute top-3 right-3 p-3 bg-slate-800 text-white rounded-full hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400"
                     >
-                        <X className="w-8 h-8 text-white" />
+                        <X className="w-6 h-6" />
                     </button>
-                    <p className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/60 text-sm">
-                        Click anywhere to close
-                    </p>
-                </div>,
+                    <p className="absolute bottom-3 inset-x-4 text-center text-white/70 text-sm">Nhấn Escape hoặc nút đóng để quay lại bài học.</p>
+                </dialog>,
                 document.body
             )}
         </>

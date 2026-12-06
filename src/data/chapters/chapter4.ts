@@ -20,11 +20,8 @@ export const chapter4: Chapter = {
         {
           type: 'theorem',
           title: 'Principle of Mathematical Induction',
-          content: 'To prove that P(n) is true for all positive integers n ≥ 1:'
-        },
-        {
-          type: 'list',
           content: [
+            'To prove that P(n) is true for all positive integers n ≥ 1:',
             '1. Base Step: Prove that P(1) is true',
             '2. Inductive Hypothesis: Assume that P(k) is true for some positive integer k',
             '3. Inductive Step: Prove that P(k+1) is true',
@@ -39,22 +36,43 @@ export const chapter4: Chapter = {
         {
           type: 'example',
           title: 'Example 1: Prove that 1² + 2² + 3² + ... + n² = n(n+1)(2n+1)/6',
-          content: 'Base Step (n=1): LHS = 1² = 1, RHS = 1(2)(3)/6 = 1 ✓ | Inductive Hypothesis: Assume true for n = k: 1² + 2² + ... + k² = k(k+1)(2k+1)/6 | Inductive Step: Prove for n = k+1: | 1² + 2² + ... + k² + (k+1)² = k(k+1)(2k+1)/6 + (k+1)² | = (k+1)[k(2k+1)/6 + (k+1)] | = (k+1)[k(2k+1) + 6(k+1)]/6 | = (k+1)[2k² + k + 6k + 6]/6 | = (k+1)[2k² + 7k + 6]/6 | = (k+1)(k+2)(2k+3)/6 | = (k+1)((k+1)+1)(2(k+1)+1)/6 ✓'
+          content: [
+            "1. Base step — n = 1\nVế trái = 1² = 1.\nVế phải = 1 × 2 × 3 / 6 = 1.",
+            "2. Giả thiết quy nạp — n = k\n1² + 2² + … + k² = k(k+1)(2k+1)/6.",
+            "3. Bước quy nạp — n = k+1\n1² + 2² + … + k² + (k+1)²\n= k(k+1)(2k+1)/6 + (k+1)²\n= (k+1)[k(2k+1) + 6(k+1)]/6\n= (k+1)(2k² + 7k + 6)/6\n= (k+1)(k+2)(2k+3)/6.",
+            "4. Kết luận\nBiểu thức cuối chính là công thức với n = k+1.\nTheo quy nạp, công thức đúng với mọi số nguyên n ≥ 1."
+          ]
         },
         {
           type: 'example',
           title: 'Example 2: Prove that n³ - n is divisible by 6 for all n ≥ 1',
-          content: 'Base Step (n=1): 1³ - 1 = 0, divisible by 6 ✓ | Inductive Hypothesis: Assume k³ - k is divisible by 6 | Inductive Step: (k+1)³ - (k+1) = k³ + 3k² + 3k + 1 - k - 1 | = (k³ - k) + 3k² + 3k | = (k³ - k) + 3k(k + 1) | Since k³ - k is divisible by 6 (by hypothesis) and k(k+1) is always even (consecutive integers), 3k(k+1) is divisible by 6. Therefore (k+1)³ - (k+1) is divisible by 6 ✓'
+          content: [
+            "1. Base step — n = 1\n1³ − 1 = 0, chia hết cho 6.",
+            "2. Giả thiết quy nạp\nGiả sử k³ − k chia hết cho 6.",
+            "3. Bước quy nạp\n(k+1)³ − (k+1)\n= k³ + 3k² + 3k + 1 − k − 1\n= (k³ − k) + 3k(k+1).\nk(k+1) là tích hai số nguyên liên tiếp nên chẵn.\nDo đó 3k(k+1) chia hết cho 6; k³ − k cũng chia hết cho 6 theo giả thiết.",
+            "4. Kết luận\n(k+1)³ − (k+1) chia hết cho 6.\nTheo quy nạp, kết quả đúng với mọi n ≥ 1."
+          ]
         },
         {
           type: 'example',
           title: 'Example 3: Prove that 2ⁿ > n² for all integers n > 4',
-          content: 'Base Step (n=5): 2⁵ = 32 > 25 = 5² ✓ | Inductive Hypothesis: Assume 2ᵏ > k² for some k > 4 | Inductive Step: Need to show 2^(k+1) > (k+1)² | 2^(k+1) = 2·2ᵏ > 2k² (by hypothesis) | Need: 2k² > (k+1)² = k² + 2k + 1 | ⟺ k² > 2k + 1 | ⟺ k² - 2k - 1 > 0 | This is true for k > 4 (check: k=5 gives 25-10-1=14>0) ✓'
+          content: [
+            "1. Base step — n = 5\n2⁵ = 32 > 25 = 5².",
+            "2. Giả thiết quy nạp\nGiả sử 2ᵏ > k² với một số nguyên k ≥ 5.",
+            "3. Bước quy nạp\n2^(k+1) = 2 × 2ᵏ > 2k².\n2k² − (k+1)² = k² − 2k − 1\n= (k−1)² − 2 ≥ 16 − 2 = 14 > 0.\nSuy ra 2^(k+1) > 2k² > (k+1)².",
+            "4. Kết luận\nTheo quy nạp, 2ⁿ > n² với mọi số nguyên n > 4."
+          ]
         },
         {
           type: 'example',
           title: 'Example 4: Checkerboard Tiling Problem',
-          content: 'Prove that every 2ⁿ × 2ⁿ checkerboard with one square removed can be tiled by L-shaped triominoes (3-square L-shapes). | Base Step (n=1): 2×2 board with 1 square removed = 3 squares = 1 triomino ✓ | Inductive Hypothesis: Assume true for 2ᵏ × 2ᵏ board | Inductive Step: For 2^(k+1) × 2^(k+1) board: | • Divide into 4 quadrants of size 2ᵏ × 2ᵏ | • One quadrant has the removed square | • Place 1 triomino at center covering 1 square from each of the other 3 quadrants | • Now each quadrant is a 2ᵏ × 2ᵏ board with 1 square removed | • By hypothesis, each can be tiled ✓'
+          content: [
+            "Mục tiêu\nLát bàn cờ 2ⁿ × 2ⁿ bị bỏ một ô bằng các miếng chữ L gồm 3 ô.",
+            "1. Base step — n = 1\nBàn cờ 2 × 2 bỏ một ô còn đúng 3 ô hình chữ L.\nDùng một miếng để lát kín.",
+            "2. Giả thiết quy nạp\nMọi bàn cờ 2ᵏ × 2ᵏ bị bỏ một ô đều lát được.",
+            "3. Bước quy nạp — Bàn cờ 2^(k+1) × 2^(k+1)\nChia bàn cờ thành 4 phần, mỗi phần có kích thước 2ᵏ × 2ᵏ.\nMột phần chứa ô đã bỏ. Đặt một miếng chữ L ở tâm, phủ một ô của mỗi phần còn lại.\nMỗi phần lúc này có đúng một ô bị bỏ hoặc đã được phủ.\nÁp dụng giả thiết quy nạp cho cả 4 phần.",
+            "4. Kết luận\nLát được bàn cờ lớn; mệnh đề đúng với mọi n ≥ 1."
+          ]
         }
       ]
     },
@@ -65,11 +83,8 @@ export const chapter4: Chapter = {
         {
           type: 'theorem',
           title: 'Principle of Strong Induction',
-          content: 'To prove that P(n) is true for all positive integers n ≥ 1:'
-        },
-        {
-          type: 'list',
           content: [
+            'To prove that P(n) is true for all positive integers n ≥ 1:',
             '1. Base Step: Prove that P(1) is true',
             '2. Inductive Hypothesis: Assume that P(1), P(2), ..., P(k) are ALL true for some k ≥ 1',
             '3. Inductive Step: Prove that P(k+1) is true',
@@ -79,17 +94,33 @@ export const chapter4: Chapter = {
         {
           type: 'note',
           title: '🔍 Strong vs Regular Induction',
-          content: 'Regular Induction: Assume P(k) is true | Strong Induction: Assume P(1), P(2), ..., P(k) are ALL true | Strong induction is useful when proving P(k+1) requires multiple previous cases.'
+          content: [
+            'Regular Induction: Assume P(k) is true',
+            'Strong Induction: Assume P(1), P(2), ..., P(k) are ALL true',
+            'Strong induction is useful when proving P(k+1) requires multiple previous cases.'
+          ]
         },
         {
           type: 'example',
           title: 'Example 1: Fundamental Theorem of Arithmetic',
-          content: 'Prove that every integer greater than 1 can be written as a product of primes. | Base Step (n=2): 2 is prime ✓ | Inductive Hypothesis: Assume every integer from 2 to k can be written as a product of primes | Inductive Step: Consider k+1: | • If k+1 is prime, done ✓ | • If k+1 is composite, then k+1 = a·b where 1 < a, b < k+1 | • By hypothesis, both a and b can be written as products of primes | • Therefore k+1 = (product of primes)·(product of primes) is a product of primes ✓'
+          content: [
+            "Mục tiêu\nMọi số nguyên n > 1 đều biểu diễn được thành tích các số nguyên tố.",
+            "1. Base step — n = 2\n2 là số nguyên tố, nên tự nó là một tích gồm một thừa số nguyên tố.",
+            "2. Giả thiết quy nạp mạnh\nMọi số nguyên từ 2 đến k đều viết được thành tích các số nguyên tố.",
+            "3. Bước quy nạp — Xét k+1\nNếu k+1 là số nguyên tố: kết quả đúng ngay.\nNếu k+1 là hợp số: k+1 = a × b với 2 ≤ a, b ≤ k.\nTheo giả thiết, a và b đều là tích các số nguyên tố.\nGhép hai tích lại, ta có biểu diễn của k+1.",
+            "4. Kết luận\nTheo quy nạp mạnh, kết quả đúng với mọi n ≥ 2."
+          ]
         },
         {
           type: 'example',
           title: 'Example 2: Postage Stamp Problem',
-          content: 'Prove that every postage of 12 cents or more can be formed using only 4-cent and 5-cent stamps. | Base Cases: | • 12¢ = 3×4¢ ✓ | • 13¢ = 2×4¢ + 1×5¢ ✓ | • 14¢ = 1×4¢ + 2×5¢ ✓ | • 15¢ = 3×5¢ ✓ | Inductive Hypothesis: Assume all amounts from 12¢ to k¢ can be formed (k ≥ 15) | Inductive Step: For (k+1)¢: | Since k+1 ≥ 16, we have (k+1)-4 ≥ 12 | By hypothesis, (k+1-4)¢ can be formed | Add one 4¢ stamp to get (k+1)¢ ✓'
+          content: [
+            "Mục tiêu\nTạo mọi mức bưu phí nguyên từ 12¢ trở lên chỉ bằng tem 4¢ và 5¢.",
+            "1. Base cases — Bốn mức đầu tiên\n12¢ = 3 × 4¢\n13¢ = 2 × 4¢ + 1 × 5¢\n14¢ = 1 × 4¢ + 2 × 5¢\n15¢ = 3 × 5¢",
+            "2. Giả thiết quy nạp mạnh\nMọi mức từ 12¢ đến k¢ đều tạo được, với k ≥ 15.",
+            "3. Bước quy nạp — Mức (k+1)¢\n12 ≤ k+1−4 = k−3 ≤ k.\nTheo giả thiết, tạo được mức (k−3)¢.\nThêm một tem 4¢ để được (k+1)¢.",
+            "4. Kết luận\nTheo quy nạp mạnh, mọi mức nguyên từ 12¢ trở lên đều tạo được."
+          ]
         },
         {
           type: 'theorem',
@@ -114,68 +145,102 @@ export const chapter4: Chapter = {
         {
           type: 'example',
           title: 'Fibonacci Sequence',
-          content: 'The Fibonacci sequence {Fₙ} is defined recursively: | • F₀ = 0, F₁ = 1 (Base cases) | • Fₙ = Fₙ₋₁ + Fₙ₋₂ for n ≥ 2 (Recursive step) | Sequence: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, ...'
+          content: [
+            "1. Base cases — Giá trị ban đầu\nF₀ = 0, F₁ = 1.",
+            "2. Recursive step — Công thức đệ quy\nFₙ = Fₙ₋₁ + Fₙ₋₂, với n ≥ 2.",
+            "3. Các số hạng đầu\n0, 1, 1, 2, 3, 5, 8, 13, 21, 34, …"
+          ]
         },
         {
           type: 'example',
           title: 'Example 1: Find the nth term',
-          content: '(a) x₁ = 5, xₙ = 3xₙ₋₁ for n ≥ 2 | Solution: x₁ = 5, x₂ = 15, x₃ = 45, ... → xₙ = 5·3^(n-1) | (b) x₀ = 2, xₙ = xₙ₋₁ + 1 for n ≥ 1 | Solution: x₀ = 2, x₁ = 3, x₂ = 4, ... → xₙ = n + 2'
+          content: [
+            "(a) x₁ = 5; xₙ = 3xₙ₋₁ (n ≥ 2)\nCác số hạng: 5, 15, 45, …\nMỗi bước nhân 3 → xₙ = 5 × 3^(n−1), n ≥ 1.",
+            "(b) x₀ = 2; xₙ = xₙ₋₁ + 1 (n ≥ 1)\nCác số hạng: 2, 3, 4, …\nMỗi bước cộng 1 → xₙ = n + 2, n ≥ 0."
+          ]
         },
         {
           type: 'example',
           title: 'Example 2: Give recursive definitions',
-          content: '(a) xₙ = 7·5^(n+1) | Solution: x₁ = 7·5² = 175, xₙ = 5xₙ₋₁ | (b) xₙ = n! | Solution: x₁ = 1, xₙ = n·xₙ₋₁ | (c) xₙ = (-1)ⁿ | Solution: x₁ = -1, xₙ = -xₙ₋₁ | (d) xₙ = 2n - 6 | Solution: x₁ = -4, xₙ = xₙ₋₁ + 2'
+          content: [
+            "(a) xₙ = 7 × 5^(n+1), n ≥ 1\nBase: x₁ = 7 × 5² = 175.\nRecursive: xₙ = 5xₙ₋₁, n ≥ 2.",
+            "(b) xₙ = n!, n ≥ 1\nBase: x₁ = 1.\nRecursive: xₙ = n × xₙ₋₁, n ≥ 2.",
+            "(c) xₙ = (−1)ⁿ, n ≥ 1\nBase: x₁ = −1.\nRecursive: xₙ = −xₙ₋₁, n ≥ 2.",
+            "(d) xₙ = 2n − 6, n ≥ 1\nBase: x₁ = −4.\nRecursive: xₙ = xₙ₋₁ + 2, n ≥ 2."
+          ]
         },
         {
           type: 'theorem',
           title: 'Recursively Defined Sets',
-          content: 'A set can be defined recursively with: | • Base step: Specify initial elements | • Recursive step: Rules for constructing new elements from existing ones'
+          content: [
+            'A set can be defined recursively with:',
+            'Base step: Specify initial elements',
+            'Recursive step: Rules for constructing new elements from existing ones'
+          ]
         },
         {
           type: 'example',
           title: 'Example: Set S defined by',
           content: [
-            'Base step: 3 ∈ S',
-            'Recursive step: If x, y ∈ S then x + y ∈ S',
-            'Solution: S = {3, 6, 9, 12, 15, ...} = {3k ∣ k ≥ 1} (positive multiples of 3)'
+            "1. Base step\n3 ∈ S.",
+            "2. Recursive step\nNếu x, y ∈ S thì x + y ∈ S. Chỉ các phần tử sinh từ các quy tắc này thuộc S.",
+            "3. Kết quả\nS = {3, 6, 9, 12, …} = {3k ∣ k ≥ 1}.\nCộng hai bội dương của 3 vẫn là bội dương của 3; cộng thêm 3 liên tiếp sinh được mọi bội dương."
           ]
         },
         {
           type: 'example',
           title: 'Example: Positive integers not divisible by 3',
-          content: 'Base step: 1, 2 ∈ S | Recursive step: If n ∈ S then n + 3 ∈ S | Result: S = {1, 2, 4, 5, 7, 8, 10, 11, ...}'
-        },
-        {
-          type: 'example',
-          title: 'Example: Full Binary Trees',
-          content: 'Base step: A single vertex is a full binary tree | Recursive step: If T₁ and T₂ are full binary trees, then T₁·T₂ is a full binary tree with: | • A new root r | • T₁ as left subtree | • T₂ as right subtree'
-        },
-        {
-          type: 'example',
-          title: 'Recursive Definitions for Binary Trees',
-          content: '(a) Leaves of full binary trees: | • Base: Single vertex is a leaf | • Recursive: Leaves of T₁·T₂ = leaves of T₁ ∪ leaves of T₂ | (b) Height of full binary trees: | • Base: h(single vertex) = 0 | • Recursive: h(T₁·T₂) = 1 + max(h(T₁), h(T₂))'
-        },
-        {
-          type: 'theorem',
-          title: 'Structural Induction',
-          content: 'To prove property P for all elements of a recursively defined set S:'
-        },
-        {
-          type: 'list',
           content: [
-            '1. Base Step: Prove P is true for elements in the base step',
-            '2. Recursive Step: Show that if P is true for elements used to construct new elements, then P is true for the new elements'
+            "1. Base step\n1, 2 ∈ S.",
+            "2. Recursive step\nNếu n ∈ S thì n + 3 ∈ S. Chỉ các phần tử sinh từ các quy tắc này thuộc S.",
+            "3. Kết quả\nS = {1, 2, 4, 5, 7, 8, 10, 11, …}.\nTừ 1 sinh các số dư 1 khi chia 3; từ 2 sinh các số dư 2 khi chia 3."
           ]
         },
         {
           type: 'example',
-          title: 'Example: Prove n(T) = 2l(T) - 1',
-          content: 'For full binary tree T, prove that n(T) = 2l(T) - 1, where n(T) = number of vertices, l(T) = number of leaves. | Base Step: Single vertex → n = 1, l = 1, so 1 = 2(1) - 1 ✓ | Recursive Step: Assume true for T₁ and T₂ | For T = T₁·T₂: | • n(T) = n(T₁) + n(T₂) + 1 | • l(T) = l(T₁) + l(T₂) | • n(T) = [2l(T₁)-1] + [2l(T₂)-1] + 1 = 2[l(T₁)+l(T₂)] - 1 = 2l(T) - 1 ✓'
+          title: 'Example: Full Binary Trees',
+          content: [
+            "Base step — Trường hợp cơ sở\nMột đỉnh đơn lẻ là một cây nhị phân đầy đủ.",
+            "Recursive step — Bước đệ quy\nVới hai cây nhị phân đầy đủ T₁ và T₂, tạo cây T = T₁·T₂ bằng cách thêm gốc mới r.\nT₁ là cây con trái; T₂ là cây con phải."
+          ]
+        },
+        {
+          type: 'example',
+          title: 'Recursive Definitions for Binary Trees',
+          content: [
+            "(a) Leaves — Các lá của cây nhị phân đầy đủ\nBase: Cây chỉ có một đỉnh thì đỉnh đó là một lá.\nRecursive: Leaves(T₁·T₂) = Leaves(T₁) ∪ Leaves(T₂).",
+            "(b) Height — Chiều cao của cây\nBase: h(cây một đỉnh) = 0.\nRecursive: h(T₁·T₂) = 1 + max(h(T₁), h(T₂))."
+          ]
+        },
+        {
+          type: 'theorem',
+          title: 'Structural Induction',
+          content: [
+            'Để chứng minh tính chất P cho mọi phần tử của một tập được định nghĩa đệ quy:',
+            '1. Base step: Chứng minh P đúng với các phần tử cơ sở.',
+            '2. Recursive step: Giả sử P đúng với các phần tử dùng để xây dựng phần tử mới; chứng minh P cũng đúng với phần tử mới.'
+          ]
+        },
+        {
+          type: 'example',
+          title: 'Example: Prove n(T) = 2ℓ(T) − 1',
+          content: [
+            "Mục tiêu: n(T) = 2ℓ(T) − 1\nn(T): số đỉnh; ℓ(T): số lá. Ký hiệu ℓ là chữ “l”, không phải số 1.",
+            "1. Base step — Cây một đỉnh\nn(T) = 1, ℓ(T) = 1.\n2ℓ(T) − 1 = 2 × 1 − 1 = 1 = n(T).",
+            "2. Giả thiết quy nạp\nn(T₁) = 2ℓ(T₁) − 1.\nn(T₂) = 2ℓ(T₂) − 1.",
+            "3. Ghép cây T = T₁·T₂\nn(T) = n(T₁) + n(T₂) + 1 (thêm một gốc mới).\nℓ(T) = ℓ(T₁) + ℓ(T₂).",
+            "4. Thay giả thiết và kết luận\nn(T) = [2ℓ(T₁) − 1] + [2ℓ(T₂) − 1] + 1\n= 2[ℓ(T₁) + ℓ(T₂)] − 1\n= 2ℓ(T) − 1."
+          ]
         },
         {
           type: 'example',
           title: 'Example: Prove n(T) ≤ 2^(h(T)+1) - 1',
-          content: 'For full binary tree T, prove n(T) ≤ 2^(h(T)+1) - 1. | Base Step: Single vertex → n = 1, h = 0, so 1 ≤ 2¹ - 1 = 1 ✓ | Recursive Step: Assume true for T₁ and T₂ | For T = T₁·T₂ with h(T) = 1 + max(h(T₁), h(T₂)): | n(T) = n(T₁) + n(T₂) + 1 | ≤ [2^(h(T₁)+1)-1] + [2^(h(T₂)+1)-1] + 1 | ≤ 2·2^(max(h(T₁),h(T₂))+1) - 1 | = 2^(h(T)+1) - 1 ✓'
+          content: [
+            "Mục tiêu: n(T) ≤ 2^(h(T)+1) − 1\nn(T): số đỉnh; h(T): chiều cao.",
+            "1. Base step — Cây một đỉnh\nn(T) = 1, h(T) = 0.\n1 ≤ 2¹ − 1 = 1.",
+            "2. Giả thiết quy nạp\nBất đẳng thức đúng cho cả hai cây con T₁ và T₂.",
+            "3. Ghép cây T = T₁·T₂\nĐặt H = max(h(T₁), h(T₂)), suy ra h(T) = H + 1.\nn(T) = n(T₁) + n(T₂) + 1\n≤ [2^(h(T₁)+1) − 1] + [2^(h(T₂)+1) − 1] + 1\n≤ 2 × 2^(H+1) − 1\n= 2^(h(T)+1) − 1."
+          ]
         }
       ]
     },
@@ -190,27 +255,27 @@ export const chapter4: Chapter = {
         {
           type: 'example',
           title: 'Example 1: Computing 5ⁿ',
-          content: 'Procedure power(n: non-negative integer)\n  if n = 0 then\n    return 1\n  else\n    return power(n-1) × 5'
+          content: 'Procedure power(n: non-negative integer)\n  if n = 0 then\n    return 1\n  else\n    return power(n-1) × 5\n\nBase: n = 0 → trả về 1.\nRecursive: power(n) = 5 × power(n−1); mỗi lần gọi giảm n đi 1.'
         },
         {
           type: 'example',
           title: 'Example 2: Computing n!',
-          content: 'Procedure factorial(n: non-negative integer)\n  if n = 0 then\n    return 1\n  else\n    return n × factorial(n-1)'
+          content: 'Procedure factorial(n: non-negative integer)\n  if n = 0 then\n    return 1\n  else\n    return n × factorial(n-1)\n\nBase: 0! = 1.\nRecursive: n! = n × (n−1)!; mỗi lần gọi giảm n đi 1.'
         },
         {
           type: 'example',
           title: 'Example 3: GCD (Greatest Common Divisor)',
-          content: 'Procedure gcd(a, b: non-negative integers)\n  if b = 0 then\n    return a\n  else\n    return gcd(b, a mod b)\n\nBased on Euclidean algorithm: gcd(a,b) = gcd(b, a mod b)'
+          content: 'Procedure gcd(a, b: non-negative integers)\n  if b = 0 then\n    return a\n  else\n    return gcd(b, a mod b)\n\nBase: b = 0 → trả về a.\nRecursive: gcd(a,b) = gcd(b, a mod b). Số dư nhỏ hơn b nên thuật toán tiến đến điều kiện dừng.\n\nBased on Euclidean algorithm: gcd(a,b) = gcd(b, a mod b)'
         },
         {
           type: 'example',
           title: 'Example 4: Linear Search (Recursive)',
-          content: 'Procedure linear_search(x, list, i, n)\n  if i > n then\n    return -1  // not found\n  else if list[i] = x then\n    return i   // found at position i\n  else\n    return linear_search(x, list, i+1, n)'
+          content: 'Procedure linear_search(x, list, i, n)\n  if i > n then\n    return -1  // not found\n  else if list[i] = x then\n    return i   // found at position i\n  else\n    return linear_search(x, list, i+1, n)\n\nBase: i > n → không tìm thấy; list[i] = x → trả về vị trí i.\nRecursive: Chuyển sang i+1 để tìm trong phần danh sách còn lại.'
         },
         {
           type: 'example',
           title: 'Example 5: Binary Search (Recursive)',
-          content: 'Procedure binary_search(x, list, left, right)\n  if left > right then\n    return -1  // not found\n  else\n    mid := ⌊(left + right)/2⌋\n    if x = list[mid] then\n      return mid\n    else if x < list[mid] then\n      return binary_search(x, list, left, mid-1)\n    else\n      return binary_search(x, list, mid+1, right)'
+          content: 'Procedure binary_search(x, list, left, right)\n  if left > right then\n    return -1  // not found\n  else\n    mid := ⌊(left + right)/2⌋\n    if x = list[mid] then\n      return mid\n    else if x < list[mid] then\n      return binary_search(x, list, left, mid-1)\n    else\n      return binary_search(x, list, mid+1, right)\n\nĐiều kiện: Danh sách đã sắp xếp tăng dần.\nBase: left > right → không tìm thấy; x = list[mid] → trả về mid.\nRecursive: Chỉ tìm trong nửa trái hoặc nửa phải phù hợp.'
         },
         {
           type: 'theorem',
@@ -231,12 +296,12 @@ export const chapter4: Chapter = {
         {
           type: 'example',
           title: 'Iterative Fibonacci',
-          content: 'Procedure iterative_fib(n)\n  if n = 0 then return 0\n  else\n    x := 0\n    y := 1\n    for i := 1 to n-1 do\n      z := x + y\n      x := y\n      y := z\n    return y\n\nComplexity: n-1 additions = O(n)'
+          content: 'Procedure iterative_fib(n)\n  if n = 0 then return 0\n  else\n    x := 0\n    y := 1\n    for i := 1 to n-1 do\n      z := x + y\n      x := y\n      y := z\n    return y\n\nKhởi tạo x = F₀, y = F₁. Mỗi vòng lặp cập nhật sang cặp số Fibonacci tiếp theo.\n\nComplexity: n-1 additions = O(n)'
         },
         {
           type: 'example',
           title: 'Recursive Fibonacci (Inefficient)',
-          content: 'Procedure fib(n)\n  if n = 0 then return 0\n  else if n = 1 then return 1\n  else\n    return fib(n-1) + fib(n-2)\n\nComplexity: Exponential O(2ⁿ) due to repeated calculations'
+          content: 'Procedure fib(n)\n  if n = 0 then return 0\n  else if n = 1 then return 1\n  else\n    return fib(n-1) + fib(n-2)\n\nBase: F₀ = 0, F₁ = 1.\nRecursive: Fₙ = Fₙ₋₁ + Fₙ₋₂; nhiều lời gọi tính lại cùng số hạng.\n\nComplexity: Exponential O(2ⁿ) due to repeated calculations'
         },
         {
           type: 'note',
@@ -251,7 +316,7 @@ export const chapter4: Chapter = {
         {
           type: 'example',
           title: 'Merge Sort Pseudocode',
-          content: 'Procedure mergesort(L = a₁, a₂, ..., aₙ)\n  if n > 1 then\n    m := ⌊n/2⌋\n    L₁ := a₁, a₂, ..., aₘ\n    L₂ := aₘ₊₁, aₘ₊₂, ..., aₙ\n    L := merge(mergesort(L₁), mergesort(L₂))\n  return L'
+          content: 'Procedure mergesort(L = a₁, a₂, ..., aₙ)\n  if n > 1 then\n    m := ⌊n/2⌋\n    L₁ := a₁, a₂, ..., aₘ\n    L₂ := aₘ₊₁, aₘ₊₂, ..., aₙ\n    L := merge(mergesort(L₁), mergesort(L₂))\n  return L\n\nBase: Danh sách có 0 hoặc 1 phần tử thì đã được sắp xếp.\nRecursive: Chia đôi → sắp xếp đệ quy từng nửa → trộn hai nửa đã sắp xếp.'
         },
         {
           type: 'theorem',
@@ -323,7 +388,7 @@ export const chapter4: Chapter = {
     },
     {
       id: 'q4-10',
-      question: 'For a full binary tree T, n(T) = 2l(T) - 1, where n = vertices and l = leaves.',
+      question: 'For a full binary tree T, n(T) = 2ℓ(T) − 1, where n = vertices and ℓ = leaves.',
       answer: true,
       explanation: 'This relationship can be proven by structural induction on binary trees.'
     },

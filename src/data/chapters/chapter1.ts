@@ -20,7 +20,14 @@ export const chapter1: Chapter = {
         {
           type: 'example',
           title: 'Ví dụ: Đâu là mệnh đề?',
-          content: '❌ "Great!" → Câu cảm thán, KHÔNG phải mệnh đề | ✅ "Tokyo is the capital of Japan" → Mệnh đề (True) | ❌ "What time is it?" → Câu hỏi, KHÔNG phải mệnh đề | ✅ "It is now 3pm" → Mệnh đề | ✅ "1 + 7 = 9" → Mệnh đề (False) | ❌ "x + 1 = 3" → Có biến, KHÔNG phải mệnh đề'
+          content: [
+            '❌ "Great!" → Câu cảm thán, KHÔNG phải mệnh đề',
+            '✅ "Tokyo is the capital of Japan" → Mệnh đề (True)',
+            '❌ "What time is it?" → Câu hỏi, KHÔNG phải mệnh đề',
+            '✅ "It is now 3pm" → Mệnh đề',
+            '✅ "1 + 7 = 9" → Mệnh đề (False)',
+            '❌ "x + 1 = 3" → Có biến, KHÔNG phải mệnh đề'
+          ]
         },
         {
           type: 'theorem',
@@ -58,12 +65,25 @@ export const chapter1: Chapter = {
         {
           type: 'note',
           title: '⭐ Các cách diễn đạt p → q',
-          content: '• If p then q | • q if p | • p is sufficient for q | • q is necessary for p | • p only if q | • q whenever p | • q follows from p | • q unless ¬p'
+          content: [
+            'If p then q',
+            'q if p',
+            'p is sufficient for q',
+            'q is necessary for p',
+            'p only if q',
+            'q whenever p',
+            'q follows from p',
+            'q unless ¬p'
+          ]
         },
         {
           type: 'theorem',
           title: 'Các dạng liên quan của p → q',
-          content: '• Converse (Đảo): q → p | • Inverse (Phủ): ¬p → ¬q | • Contrapositive (Đối ngẫu): ¬q → ¬p (tương đương p → q)'
+          content: [
+            'Converse (Đảo): q → p',
+            'Inverse (Phủ): ¬p → ¬q',
+            'Contrapositive (Đối ngẫu): ¬q → ¬p (tương đương p → q)'
+          ]
         }
       ]
     },
@@ -74,7 +94,11 @@ export const chapter1: Chapter = {
         {
           type: 'theorem',
           title: 'Phân loại mệnh đề',
-          content: '• Tautology: Mệnh đề luôn TRUE (VD: p ∨ ¬p) | • Contradiction: Mệnh đề luôn FALSE (VD: p ∧ ¬p) | • Contingency: Mệnh đề lúc True lúc False'
+          content: [
+            'Tautology: Mệnh đề luôn TRUE (VD: p ∨ ¬p)',
+            'Contradiction: Mệnh đề luôn FALSE (VD: p ∧ ¬p)',
+            'Contingency: Mệnh đề lúc True lúc False'
+          ]
         },
         {
           type: 'formula',
@@ -102,17 +126,30 @@ export const chapter1: Chapter = {
         {
           type: 'note',
           title: '📝 Note: Các công thức quan trọng',
-          content: '• p → q ≡ ¬p ∨ q (Implication Law) | • p ↔ q ≡ (p → q) ∧ (q → p) (Biconditional) | • p ⊕ q ≡ ¬(p ↔ q) (XOR) | • p → q ≡ ¬q → ¬p (Contrapositive)'
+          content: [
+            'p → q ≡ ¬p ∨ q (Implication Law)',
+            'p ↔ q ≡ (p → q) ∧ (q → p) (Biconditional)',
+            'p ⊕ q ≡ ¬(p ↔ q) (XOR)',
+            'p → q ≡ ¬q → ¬p (Contrapositive)'
+          ]
         },
         {
           type: 'example',
           title: 'Example 1: Chứng minh ¬(p ∨ (¬p ∧ q)) ≡ ¬p ∧ ¬q',
-          content: '¬(p ∨ (¬p ∧ q)) | ≡ ¬p ∧ ¬(¬p ∧ q)  [De Morgan] | ≡ ¬p ∧ (p ∨ ¬q)  [De Morgan] | ≡ (¬p ∧ p) ∨ (¬p ∧ ¬q)  [Distributive] | ≡ F ∨ (¬p ∧ ¬q)  [Negation] | ≡ ¬p ∧ ¬q  [Identity] ✓'
+          content: [
+            "1. Phủ định phép OR — De Morgan\n¬(p ∨ (¬p ∧ q)) ≡ ¬p ∧ ¬(¬p ∧ q).",
+            "2. De Morgan và phủ định kép\n≡ ¬p ∧ (p ∨ ¬q).",
+            "3. Phân phối và rút gọn\n≡ (¬p ∧ p) ∨ (¬p ∧ ¬q)\n≡ F ∨ (¬p ∧ ¬q)\n≡ ¬p ∧ ¬q."
+          ]
         },
         {
           type: 'example',
           title: 'Example 2: Chứng minh (p ∧ q) → (p ∨ q) là tautology',
-          content: '(p ∧ q) → (p ∨ q) | ≡ ¬(p ∧ q) ∨ (p ∨ q)  [Implication Law] | ≡ (¬p ∨ ¬q) ∨ (p ∨ q)  [De Morgan] | ≡ (¬p ∨ p) ∨ (¬q ∨ q)  [Associative, Commutative] | ≡ T ∨ T  [Negation] | ≡ T  [Domination] ✓'
+          content: [
+            "1. Khử phép kéo theo\n(p ∧ q) → (p ∨ q) ≡ ¬(p ∧ q) ∨ (p ∨ q).",
+            "2. De Morgan, giao hoán và kết hợp\n≡ (¬p ∨ ¬q) ∨ (p ∨ q)\n≡ (¬p ∨ p) ∨ (¬q ∨ q).",
+            "3. Kết luận\n≡ T ∨ T ≡ T. Biểu thức luôn đúng."
+          ]
         }
       ]
     },
@@ -127,7 +164,12 @@ export const chapter1: Chapter = {
         {
           type: 'theorem',
           title: 'Propositional Function (Hàm mệnh đề)',
-          content: 'Câu "x > 3" được gọi là propositional function, ký hiệu P(x). | • x gọi là variable (biến) | • "> 3" gọi là predicate (vị từ) | • P(0) = F, P(5) = T'
+          content: [
+            'Câu "x > 3" được gọi là propositional function, ký hiệu P(x).',
+            'x gọi là variable (biến)',
+            '"> 3" gọi là predicate (vị từ)',
+            'P(0) = F, P(5) = T'
+          ]
         },
         {
           type: 'note',
@@ -148,22 +190,41 @@ export const chapter1: Chapter = {
         {
           type: 'theorem',
           title: 'Phủ định lượng từ ⭐',
-          content: '¬∀x P(x) ≡ ∃x ¬P(x) | ¬∃x P(x) ≡ ∀x ¬P(x)'
+          content: [
+            '¬∀x P(x) ≡ ∃x ¬P(x)',
+            '¬∃x P(x) ≡ ∀x ¬P(x)'
+          ]
         },
         {
           type: 'theorem',
           title: 'Negating Quantified Expressions',
-          content: 'Khi phủ định biểu thức với lượng từ: | 1. Đổi ∀ thành ∃ (và ngược lại) | 2. Phủ định predicate bên trong'
+          content: [
+            'Khi phủ định biểu thức với lượng từ:',
+            '1. Đổi ∀ thành ∃ (và ngược lại)',
+            '2. Phủ định predicate bên trong'
+          ]
         },
         {
           type: 'example',
           title: 'Example: Viết lại ¬∀x(P(x) → Q(x)) sao cho ¬ đứng trước predicates',
-          content: '¬∀x(P(x) → Q(x)) | ≡ ∃x ¬(P(x) → Q(x))  [Phủ định ∀ → ∃] | ≡ ∃x ¬(¬P(x) ∨ Q(x))  [p → q ≡ ¬p ∨ q] | ≡ ∃x (P(x) ∧ ¬Q(x))  [De Morgan] ✓'
+          content: [
+            '¬∀x(P(x) → Q(x))',
+            '≡ ∃x ¬(P(x) → Q(x))  [Phủ định ∀ → ∃]',
+            '≡ ∃x ¬(¬P(x) ∨ Q(x))  [p → q ≡ ¬p ∨ q]',
+            '≡ ∃x (P(x) ∧ ¬Q(x))  [De Morgan] ✓'
+          ]
         },
         {
           type: 'example',
           title: 'Example: Cho x là số thực. Xác định giá trị chân lý:',
-          content: '✅ (a) ∀x((x > 0) → (x² ≥ x)) = TRUE (với mọi x > 0, x² ≥ x đúng khi x ≥ 1, sai khi 0 < x < 1, nhưng → vẫn đúng) | ❌ (b) ∀x((x > 0) ∧ (x² ≥ x)) = FALSE (x = -1 không thỏa) | ✅ (c) ∀x((x > 0) ∨ (x² ≥ x)) = TRUE (mọi x đều thỏa ít nhất 1 vế) | ✅ (d) ∃x((x > 0) → (x² ≥ x)) = TRUE (tồn tại x = 2 thỏa) | ✅ (e) ∃x((x > 0) ∧ (x² ≥ x)) = TRUE (x = 2: 2 > 0 và 4 ≥ 2) | ✅ (f) ∃x((x > 0) ∨ (x² ≥ x)) = TRUE (x = 1 thỏa)'
+          content: [
+            '❌ (a) ∀x((x > 0) → (x² ≥ x)) = FALSE (phản ví dụ x = 0,5: x > 0 đúng nhưng x² = 0,25 < 0,5, nên phép kéo theo sai)',
+            '❌ (b) ∀x((x > 0) ∧ (x² ≥ x)) = FALSE (x = -1 không thỏa)',
+            '✅ (c) ∀x((x > 0) ∨ (x² ≥ x)) = TRUE (mọi x đều thỏa ít nhất 1 vế)',
+            '✅ (d) ∃x((x > 0) → (x² ≥ x)) = TRUE (tồn tại x = 2 thỏa)',
+            '✅ (e) ∃x((x > 0) ∧ (x² ≥ x)) = TRUE (x = 2: 2 > 0 và 4 ≥ 2)',
+            '✅ (f) ∃x((x > 0) ∨ (x² ≥ x)) = TRUE (x = 1 thỏa)'
+          ]
         }
       ]
     },
@@ -231,7 +292,12 @@ export const chapter1: Chapter = {
         {
           type: 'example',
           title: 'Example: Dịch và phủ định',
-          content: 'Câu: "For all real x there is y such that x = y³" | Dịch: ∀x∃y (x = y³) | Phủ định: ∃x∀y (x ≠ y³) | Nghĩa: "Tồn tại x sao cho với mọi y, x ≠ y³"'
+          content: [
+            'Câu: "For all real x there is y such that x = y³"',
+            'Dịch: ∀x∃y (x = y³)',
+            'Phủ định: ∃x∀y (x ≠ y³)',
+            'Nghĩa: "Tồn tại x sao cho với mọi y, x ≠ y³"'
+          ]
         }
       ]
     },
@@ -275,7 +341,10 @@ export const chapter1: Chapter = {
         {
           type: 'note',
           title: '⚠️ Fallacies (Ngụy biện) - KHÔNG hợp lệ!',
-          content: '• Affirming the Consequent: [(p → q) ∧ q] → p ❌ | • Denying the Antecedent: [(p → q) ∧ ¬p] → ¬q ❌'
+          content: [
+            'Affirming the Consequent: [(p → q) ∧ q] → p ❌',
+            'Denying the Antecedent: [(p → q) ∧ ¬p] → ¬q ❌'
+          ]
         },
         {
           type: 'table',
@@ -307,7 +376,12 @@ export const chapter1: Chapter = {
         {
           type: 'theorem',
           title: 'Các thành phần của chứng minh',
-          content: '• Axioms: Các tiên đề được chấp nhận là đúng | • Definitions: Định nghĩa các khái niệm | • Previously proven theorems: Các định lý đã chứng minh | • Rules of Inference: Quy tắc suy luận'
+          content: [
+            'Axioms: Các tiên đề được chấp nhận là đúng',
+            'Definitions: Định nghĩa các khái niệm',
+            'Previously proven theorems: Các định lý đã chứng minh',
+            'Rules of Inference: Quy tắc suy luận'
+          ]
         },
         {
           type: 'note',
@@ -317,7 +391,12 @@ export const chapter1: Chapter = {
         {
           type: 'example',
           title: 'Ví dụ Direct Proof',
-          content: 'CM: Nếu n lẻ thì n² lẻ | Giả sử n lẻ → n = 2k + 1 | n² = (2k+1)² = 4k² + 4k + 1 = 2(2k² + 2k) + 1 | Vậy n² có dạng 2m + 1 → n² lẻ ✓'
+          content: [
+            'CM: Nếu n lẻ thì n² lẻ',
+            'Giả sử n lẻ → n = 2k + 1',
+            'n² = (2k+1)² = 4k² + 4k + 1 = 2(2k² + 2k) + 1',
+            'Vậy n² có dạng 2m + 1 → n² lẻ ✓'
+          ]
         }
       ]
     },
@@ -327,7 +406,7 @@ export const chapter1: Chapter = {
       content: [
         {
           type: 'theorem',
-          title: 'Proof by Contraposition (Chứng minh phản chứng)',
+          title: 'Proof by Contraposition (Chứng minh bằng phản đảo)',
           content: 'Để CM p → q, ta CM ¬q → ¬p (vì p → q ≡ ¬q → ¬p)'
         },
         {
@@ -338,7 +417,12 @@ export const chapter1: Chapter = {
         {
           type: 'example',
           title: 'VD: √2 là số vô tỉ',
-          content: 'Giả sử √2 hữu tỉ → √2 = a/b (tối giản) → 2 = a²/b² → a² = 2b² → a chẵn → a = 2c → 4c² = 2b² → b² = 2c² → b chẵn. Mâu thuẫn vì a, b không thể cùng chẵn (đã tối giản). Vậy √2 vô tỉ ✓'
+          content: [
+            "1. Giả sử ngược lại\n√2 = a/b với a, b là số nguyên, b ≠ 0 và phân số tối giản.",
+            "2. Suy ra a chẵn\na² = 2b² ⇒ a² chẵn ⇒ a chẵn. Đặt a = 2c.",
+            "3. Suy ra b chẵn\n4c² = 2b² ⇒ b² = 2c² ⇒ b chẵn.",
+            "4. Mâu thuẫn và kết luận\na, b cùng chẵn trái với giả thiết tối giản. Vậy √2 vô tỉ."
+          ]
         },
         {
           type: 'theorem',
@@ -348,7 +432,10 @@ export const chapter1: Chapter = {
         {
           type: 'theorem',
           title: 'Existence Proofs',
-          content: '• Constructive: Tìm ra VD cụ thể | • Non-constructive: Chứng minh tồn tại mà không cần chỉ ra cụ thể'
+          content: [
+            'Constructive: Tìm ra VD cụ thể',
+            'Non-constructive: Chứng minh tồn tại mà không cần chỉ ra cụ thể'
+          ]
         },
         {
           type: 'note',

@@ -126,6 +126,12 @@ export const chapter2: Chapter = {
           ]
         },
         {
+          "type": "image",
+          "title": "Hợp, giao và hiệu — Phần tô xanh là kết quả",
+          "imageSrc": "/images/chapter2/set-operations.svg",
+          "content": "A ∪ B lấy cả hai tập; A ∩ B chỉ lấy phần chung; A − B lấy phần trong A nhưng ngoài B."
+        },
+        {
           type: 'formula',
           title: 'Logical Equivalences',
           content: [
@@ -152,7 +158,7 @@ export const chapter2: Chapter = {
           type: 'theorem',
           title: 'Set Equality',
           content: [
-            'Two methods to show the quality of two sets:',
+            'Two methods to show the equality of two sets:',
             '1. Show that each set is a subset of the other (A ⊆ B and B ⊆ A ⇔ A = B).',
             '2. Use Membership table (similar to truth table in logic).'
           ]
@@ -258,10 +264,11 @@ export const chapter2: Chapter = {
           content: {
             headers: ['Type', 'Formula', 'Condition'],
             rows: [
-              ['Total functions', 'nᵐ', 'Always'],
-              ['One-to-one (Injective)', 'P(n,m) = n! / (n-m)!', 'm ≤ n'],
-              ['Onto (Surjective)', 'nᵐ - C(n,1)(n-1)ᵐ + C(n,2)(n-2)ᵐ - ...', 'm ≥ n'],
-              ['Bijection', 'n!', 'm = n']
+              ['Total functions', 'nᵐ', 'm, n ≥ 1 trong bảng này'],
+              ['One-to-one (Injective)', 'n!/(n−m)!', 'm ≤ n'],
+              ['One-to-one (Injective)', '0', 'm > n'],
+              ['Onto (Surjective)', 'Σᵢ₌₀ⁿ (−1)ⁱ C(n,i)(n−i)ᵐ', 'm ≥ n; nếu m < n thì có 0 hàm'],
+              ['Bijection', 'n!', 'm = n; nếu m ≠ n thì có 0 hàm']
             ]
           }
         },
@@ -301,7 +308,7 @@ export const chapter2: Chapter = {
           type: 'example',
           title: 'Existence Questions',
           content: [
-            '(a) 7 elements → 5 elements: No 1-1 (Pidergon hole), Yes Onto. 5 elements → 7 elements: Yes 1-1, No Onto.',
+            '(a) 7 elements → 5 elements: No 1-1 (Pigeonhole principle), Yes Onto. 5 elements → 7 elements: Yes 1-1, No Onto.',
             '(b) Even integers → Odd integers: Yes (f(n) = n + 1) is a bijection.',
             '(c) Odd integers → All integers: Yes (Infinite sets can have bijections with proper subsets).',
             '(d) Real numbers → Positive real numbers: Yes (f(x) = eˣ) is a bijection.'
@@ -369,7 +376,10 @@ export const chapter2: Chapter = {
         {
           type: 'example',
           title: 'Basic Examples',
-          content: '⌊3.7⌋ = 3, ⌈3.7⌉ = 4 | ⌊-2.3⌋ = -3, ⌈-2.3⌉ = -2'
+          content: [
+            '⌊3.7⌋ = 3, ⌈3.7⌉ = 4',
+            '⌊-2.3⌋ = -3, ⌈-2.3⌉ = -2'
+          ]
         }
       ]
     },
@@ -406,23 +416,20 @@ export const chapter2: Chapter = {
           type: 'formula',
           title: 'Important Sums',
           content: [
-            '∑ i = n(n + 1)/2',
-            '∑ i² = n(n + 1)(2n + 1)/6',
-            '∑ i³ = [n(n + 1)/2]²',
-            '∑ arⁱ (Geometric) = a(rⁿ⁺¹ - 1)/(r - 1) (from i=0 to n)'
+            "Σᵢ₌₁ⁿ i = n(n+1)/2",
+            "Σᵢ₌₁ⁿ i² = n(n+1)(2n+1)/6",
+            "Σᵢ₌₁ⁿ i³ = [n(n+1)/2]²",
+            "Σᵢ₌₀ⁿ arⁱ = a(r^(n+1)−1)/(r−1), nếu r ≠ 1.",
+            "Nếu r = 1: Σᵢ₌₀ⁿ arⁱ = a(n+1)."
           ]
         },
         {
           type: 'example',
           title: 'Summation Examples',
           content: [
-            '1. Find ∑(i=1 to 100) 3ⁱ/4ⁱ⁺¹:',
-            '   = (1/4) ∑ (3/4)ⁱ = Geometric series with a=1/4, r=3/4',
-            '2. Find ∑ 1/(i(i+1)) (Telescoping sum):',
-            '   = ∑ (1/i - 1/(i+1)) = 1 - 1/101 = 100/101',
-            '3. Double Sum ∑(i=1 to 2) ∑(j=0 to 2) (i + 2j):',
-            '   Expand inner: (i+0) + (i+2) + (i+4) = 3i + 6',
-            '   Outer sum: (3(1)+6) + (3(2)+6) = 9 + 12 = 21'
+            "1. Tổng cấp số nhân — Σᵢ₌₁¹⁰⁰ 3ⁱ/4^(i+1)\n= (1/4) Σᵢ₌₁¹⁰⁰ (3/4)ⁱ\n= (1/4) × (3/4)[1−(3/4)¹⁰⁰]/(1−3/4)\n= (3/4)[1−(3/4)¹⁰⁰].",
+            "2. Tổng khử liên tiếp — Σᵢ₌₁¹⁰⁰ 1/[i(i+1)]\n1/[i(i+1)] = 1/i − 1/(i+1).\nTổng = (1−1/2) + (1/2−1/3) + … + (1/100−1/101)\n= 1−1/101 = 100/101.",
+            "3. Tổng kép — Σᵢ₌₁² Σⱼ₌₀² (i+2j)\nTổng bên trong = i + (i+2) + (i+4) = 3i+6.\nTổng bên ngoài = 9+12 = 21."
           ]
         },
         {

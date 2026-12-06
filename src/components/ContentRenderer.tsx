@@ -39,6 +39,18 @@ const hasExampleMarkers = (content: string | string[]): boolean => {
         (content.includes('|') && (content.includes('KHÔNG phải') || content.includes('→ Mệnh đề')));
 };
 
+const renderPseudocode = (content: string) => {
+    const [code, ...paragraphs] = content.split('\n\n');
+    return (
+        <div className="mt-3 min-w-0">
+            <pre className="overflow-x-auto rounded-lg bg-white/60 dark:bg-gray-950/30 p-4 text-sm leading-7 text-gray-800 dark:text-gray-200"><code>{code}</code></pre>
+            {paragraphs.map((paragraph, i) => (
+                <p key={i} className="mt-3 text-sm leading-6 text-gray-600 dark:text-gray-400 whitespace-pre-wrap">{paragraph}</p>
+            ))}
+        </div>
+    );
+};
+
 const ContentRenderer = ({ content }: ContentRendererProps) => {
     const [expandedImage, setExpandedImage] = useState<string | null>(null);
 
@@ -50,6 +62,7 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
         return (
             <div className="space-y-4 mt-3">
                 {items.map((item, i) => {
+                    if (item.startsWith('Procedure ')) return <div key={i}>{renderPseudocode(item)}</div>;
                     const [prompt, ...steps] = item.replace(/^•\s*/, '').split('\n');
                     return (
                         <div key={i} className="flex items-start gap-2">
@@ -76,7 +89,7 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
         return (
             <div className="space-y-1.5 mt-2">
                 {items.map((item, i) => (
-                    <div key={i} className="flex items-center text-sm">
+                    <div key={i} className="flex items-start text-sm leading-6">
                         {item.isCorrect === true && (
                             <Check className="w-4 h-4 text-green-600 dark:text-green-400 mr-2 flex-shrink-0" />
                         )}
@@ -134,6 +147,7 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
 
                 return (
                     <div key={index} className="formula-box mb-4">
+                        {block.title && <h4 className="mb-3 font-semibold text-primary-700 dark:text-primary-300">{block.title}</h4>}
                         {formulaItems.length > 1 ? (
                             <div className="space-y-1">
                                 {formulaItems.map((item, i) => (
@@ -170,7 +184,7 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
                                         {theoremItems.map((item, i) => (
                                             <li key={i} className="flex items-start gap-2.5">
                                                 <span aria-hidden="true" className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-primary-500" />
-                                                <span className="min-w-0 whitespace-pre-wrap break-words">{item.replace(/^•\s*/, '')}</span>
+                                                <div className="min-w-0 flex-1 whitespace-pre-wrap break-words">{item.startsWith('Procedure ') ? renderPseudocode(item) : item.replace(/^•\s*/, '')}</div>
                                             </li>
                                         ))}
                                     </ul>
@@ -235,12 +249,7 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
                                     <h4 className="text-green-700 dark:text-green-300 font-semibold mb-1">{block.title}</h4>
                                 )}
                                 {typeof exampleContent === 'string' && exampleContent.startsWith('Procedure ') ? (
-                                    <div className="mt-3">
-                                        <pre className="overflow-x-auto rounded-lg bg-white/60 dark:bg-gray-950/30 p-4 text-sm leading-7 text-gray-800 dark:text-gray-200"><code>{exampleContent.split('\n\n')[0]}</code></pre>
-                                        {exampleContent.split('\n\n').slice(1).map((paragraph, i) => (
-                                            <p key={i} className="mt-3 text-sm leading-6 text-gray-600 dark:text-gray-400 whitespace-pre-wrap">{paragraph}</p>
-                                        ))}
-                                    </div>
+                                    renderPseudocode(exampleContent)
                                 ) : hasExampleMarkers(exampleContent) ? (
                                     renderExampleItems(exampleContent)
                                 ) : (Array.isArray(exampleContent) || exampleContent.includes('|')) ? (
@@ -332,23 +341,22 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
             case 'image':
                 return (
                     <div key={index} className="mb-6 rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm">
-                        <div className="flex flex-col md:flex-row">
-                            <div className="md:w-1/2 flex-shrink-0 bg-gray-50 dark:bg-gray-900 flex items-center justify-center p-4 relative group">
+                        <div className="flex flex-col">
+                            <div className="w-full flex-shrink-0 bg-gray-50 dark:bg-gray-900 flex items-center justify-center p-4 relative group">
                                 <img
                                     src={block.imageSrc}
                                     alt={block.title || 'Diagram'}
-                                    className="max-w-full h-auto object-contain rounded-lg"
-                                    style={{ maxHeight: '220px' }}
+                                    className="w-full max-w-[900px] max-h-[560px] h-auto object-contain rounded-lg"
                                 />
                                 <button
                                     onClick={() => setExpandedImage(block.imageSrc || null)}
-                                    className="absolute top-2 right-2 p-2 bg-white/80 dark:bg-gray-800/80 rounded-full shadow-md opacity-0 group-hover:opacity-100 transition-opacity hover:bg-primary-100 dark:hover:bg-primary-900"
+                                    className="absolute top-2 right-2 p-2 bg-white/80 dark:bg-gray-800/80 rounded-full shadow-md transition-colors hover:bg-primary-100 dark:hover:bg-primary-900"
                                     title="Phóng to ảnh"
                                 >
                                     <Maximize2 className="w-4 h-4 text-gray-700 dark:text-gray-300" />
                                 </button>
                             </div>
-                            <div className="md:w-1/2 p-4 flex flex-col justify-center">
+                            <div className="w-full p-4 flex flex-col justify-center">
                                 {block.title && (
                                     <h4 className="text-primary-700 dark:text-primary-400 font-bold text-base mb-2">
                                         {block.title}

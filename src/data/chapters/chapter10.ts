@@ -364,6 +364,12 @@ export const chapter10: Chapter = {
           ]
         },
         {
+          "type": "image",
+          "title": "DFS và BFS — Cùng đồ thị, khác thứ tự khám phá",
+          "imageSrc": "/images/chapter10/dfs-bfs.svg",
+          "content": "Bắt đầu A, xét các đỉnh kề theo thứ tự chữ cái. DFS: A→B→D→E→C; BFS: A→B→C→D→E. Cạnh xanh là cạnh cây tìm kiếm, cạnh xám là cạnh không được chọn vào cây. Thứ tự này là thứ tự thăm đỉnh, không phải một đường đi liên tục của BFS."
+        },
+        {
           type: 'note',
           title: 'Applications',
           content: [

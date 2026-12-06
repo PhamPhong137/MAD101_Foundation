@@ -216,6 +216,12 @@ export const chapter9: Chapter = {
           ]
         },
         {
+          "type": "image",
+          "title": "Đẳng cấu — Đổi hình vẽ, giữ quan hệ kề",
+          "imageSrc": "/images/chapter9/isomorphism.svg",
+          "content": "Ánh xạ A↔1, B↔2, C↔3, D↔4 giữ mọi cạnh: AB↔12, BC↔23, CD↔34, DA↔41. Cần chỉ ra ánh xạ bảo toàn quan hệ kề, không chỉ đếm đỉnh và cạnh."
+        },
+        {
           type: 'theorem',
           title: 'Graph Invariants',
           content: [
@@ -280,6 +286,12 @@ export const chapter9: Chapter = {
           type: 'theorem',
           title: 'Weakly Connected (Directed)',
           content: 'A directed graph is weakly connected if the underlying undirected graph is connected.'
+        },
+        {
+          "type": "image",
+          "title": "Liên thông mạnh và liên thông yếu",
+          "imageSrc": "/images/chapter9/directed-connectivity.svg",
+          "content": "Trái: từ mọi đỉnh đều đi theo mũi tên đến mọi đỉnh khác. Phải: bỏ hướng thì đồ thị liên thông, nhưng từ B không có đường đi về A nên chỉ liên thông yếu."
         },
         {
           type: 'theorem',

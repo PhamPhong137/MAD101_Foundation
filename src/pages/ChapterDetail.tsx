@@ -105,6 +105,8 @@ const ChapterDetail = () => {
                         >
                             <button
                                 onClick={() => toggleTopic(topic.id)}
+                                aria-expanded={expandedTopics.includes(topic.id)}
+                                aria-controls={`topic-${topic.id}`}
                                 className="w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
                             >
                                 <div className="flex items-center space-x-4">
@@ -121,7 +123,7 @@ const ChapterDetail = () => {
                             </button>
 
                             {expandedTopics.includes(topic.id) && (
-                                <div className="px-6 pb-6 border-t border-gray-200 dark:border-white/5 pt-4">
+                                <div id={`topic-${topic.id}`} className="px-6 pb-6 border-t border-gray-200 dark:border-white/5 pt-4">
                                     <ContentRenderer content={topic.content} />
                                 </div>
                             )}
@@ -131,7 +133,7 @@ const ChapterDetail = () => {
 
                 {/* Quiz Section */}
                 {chapter.quiz && chapter.quiz.length > 0 && (
-                    <Quiz questions={chapter.quiz} chapterNumber={chapter.number} />
+                    <Quiz key={chapter.id} questions={chapter.quiz} chapterNumber={chapter.number} />
                 )}
 
                 {/* Navigation */}

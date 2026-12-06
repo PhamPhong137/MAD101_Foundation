@@ -86,6 +86,12 @@ export const chapter5: Chapter = {
           ]
         },
         {
+          "type": "image",
+          "title": "Mỗi phần tử nguồn chọn đúng một ảnh",
+          "imageSrc": "/images/chapter5/function-counting.svg",
+          "content": "A = {a,b,c}, B = {1,2,3}. Hàm bất kỳ cho phép hai đầu vào cùng ảnh. Đơn ánh phải chọn ảnh khác nhau. Hình cuối không phải hàm vì a có hai ảnh; đây không phải “thêm một loại hàm”."
+        },
+        {
           type: 'table',
           title: 'Number of Functions\nf: A → B, |A| = m, |B| = n',
           content: {
@@ -129,6 +135,78 @@ export const chapter5: Chapter = {
             'Sum Rule: Use when choices are mutually exclusive (OR)',
             'Product Rule: Use when making a sequence of independent choices (AND)',
             'Inclusion-Exclusion: Use when sets overlap'
+          ]
+        }
+      ]
+    },
+    {
+      "id": "permutations-combinations",
+      "title": "Permutations and Combinations (Hoán vị, chỉnh hợp và tổ hợp)",
+      "content": [
+        {
+          "type": "theorem",
+          "title": "Xác định bài toán trước khi đếm",
+          "content": [
+            "Có n phần tử phân biệt; chọn r phần tử, với 0 ≤ r ≤ n.",
+            "Hỏi hai điều: thứ tự có quan trọng không, và có được chọn lặp không?"
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Bảng chọn công thức",
+          "content": {
+            "headers": [
+              "Bài toán",
+              "Formula",
+              "Điều kiện"
+            ],
+            "rows": [
+              [
+                "Sắp xếp toàn bộ n phần tử",
+                "n!",
+                "Mỗi phần tử dùng đúng một lần"
+              ],
+              [
+                "Chọn r phần tử có thứ tự, không lặp",
+                "P(n,r) = n!/(n−r)!",
+                "0 ≤ r ≤ n"
+              ],
+              [
+                "Chọn r phần tử không xét thứ tự, không lặp",
+                "C(n,r) = n!/[r!(n−r)!]",
+                "0 ≤ r ≤ n"
+              ],
+              [
+                "Chọn r vị trí có thứ tự, được lặp",
+                "nʳ",
+                "n ≥ 1, r ≥ 0"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "title": "Ví dụ — Chọn 3 người từ 5 người",
+          "content": [
+            "(a) Chọn chủ tịch, phó chủ tịch, thư ký\nBa vai trò khác nhau, không ai giữ hai vai trò.\nP(5,3) = 5 × 4 × 3 = 60.",
+            "(b) Chọn một nhóm 3 người ngang vai trò\nĐổi thứ tự không tạo nhóm mới.\nC(5,3) = P(5,3)/3! = 60/6 = 10.",
+            "(c) Xếp cả 5 người thành một hàng\n5! = 120."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Vì sao tổ hợp chia cho r!?",
+          "content": [
+            "Mỗi nhóm r người bị đếm r! lần nếu xét thứ tự. Vì vậy C(n,r) = P(n,r)/r!.",
+            "Quy ước 0! = 1; C(n,0) = C(n,n) = 1. Công thức C(n,r) ở đây không dùng cho chọn lặp."
+          ]
+        },
+        {
+          "type": "theorem",
+          "title": "Pigeonhole Principle (Nguyên lý chuồng bồ câu)",
+          "content": [
+            "Nếu đưa nhiều hơn n vật vào n hộp thì có ít nhất một hộp chứa ít nhất hai vật.",
+            "Áp dụng vào đơn ánh: m > n thì không thể chọn m ảnh đôi một khác nhau trong tập chỉ có n phần tử."
           ]
         }
       ]
@@ -224,6 +302,18 @@ export const chapter5: Chapter = {
       question: 'The number of functions from an m-element set to an n-element set is mⁿ.',
       answer: false,
       explanation: 'It\'s nᵐ (each of m elements maps to one of n elements).'
+    },
+    {
+      "id": "q5-16",
+      "question": "Choosing 3 people from 5 for an unordered committee gives C(5,3) = 10 choices.",
+      "answer": true,
+      "explanation": "The roles are identical, so order does not matter. C(5,3) = 5!/(3!2!) = 10."
+    },
+    {
+      "id": "q5-17",
+      "question": "Assigning 3 distinct roles to 3 of 5 people gives the same count as choosing an unordered committee of 3.",
+      "answer": false,
+      "explanation": "Distinct roles make order matter: P(5,3) = 60, while C(5,3) = 10."
     }
   ]
 };

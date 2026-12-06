@@ -34,7 +34,7 @@ export const chapter3: Chapter = {
           type: 'example',
           title: 'Finding Maximum Element',
           content: [
-            'Procedure Max(a₁, a₂, ..., aₙ: integers)\n  max := a₁\n  for i := 2 to n\n    if max < aᵢ then max := aᵢ\n  return max\n\nComplexity: 2(n-1) + 1 = 2n - 1 = O(n) comparisons'
+            'Procedure Max(a₁, a₂, ..., aₙ: integers)\n  max := a₁\n  for i := 2 to n\n    if max < aᵢ then max := aᵢ\n  return max\n\nKey comparisons: n−1 (max < aᵢ).\nLoop tests: n, including the final failed test.\nTotal comparison tests in this counting model: 2n−1; time Θ(n).'
           ]
         },
         {
@@ -50,6 +50,12 @@ export const chapter3: Chapter = {
           content: [
             'Procedure BinarySearch(a₁ < a₂ < ... < aₙ, x: integers)\n  i := 1, j := n\n  while (i < j)\n    m := ⌊(i + j)/2⌋\n    if x > aₘ then i := m + 1\n    else j := m\n  if x = aᵢ then location := i\n  else location := 0\n\nComplexity: O(log n) - much better than linear search!'
           ]
+        },
+        {
+          "type": "image",
+          "title": "Binary search — Thu hẹp khoảng tìm kiếm",
+          "imageSrc": "/images/chapter3/binary-search.svg",
+          "content": "Tìm 11 trong dãy 1…15: xét 8 → 12 → 10 → 11. Ô xanh nhạt còn được xét; ô xám bị loại. Mỗi bước giữ lại khoảng một nửa miền tìm kiếm."
         },
         {
           type: 'example',
@@ -91,6 +97,16 @@ export const chapter3: Chapter = {
           ]
         },
         {
+          type: 'note',
+          title: 'O, Ω và Θ — Cận trên khác cận chặt',
+          content: [
+            'O(g(n)) — Cận trên\nf không tăng nhanh hơn một hằng số nhân g khi n đủ lớn.',
+            'Ω(g(n)) — Cận dưới\nf không nhỏ hơn một hằng số dương nhân g khi n đủ lớn.',
+            'Θ(g(n)) — Cận chặt\nVừa O(g(n)) vừa Ω(g(n)); mô tả đúng bậc tăng trưởng.',
+            'Ví dụ binary search\nThời gian trường hợp xấu nhất là Θ(log n).\nO(log n), O(n) và O(n²) đều là cận trên hợp lệ; chỉ cận đầu là chặt.'
+          ]
+        },
+        {
           type: 'example',
           title: 'Example: Polynomial',
           content: [
@@ -117,7 +133,7 @@ export const chapter3: Chapter = {
           title: 'Example: Big-O Estimates',
           content: [
             '(a) n² log n + 3n² + 5 = O(n² log n)',
-            '(b) (n³ + 2n)(n! + n²5ⁿ) = O(n³·n!) = O(n·n!)'
+            '(b) (n³ + 2n)(n! + n²5ⁿ) = Θ(n³·n!).\nVì n²5ⁿ/n! → 0, thừa số thứ hai có bậc Θ(n!); không thể bỏ n² để thành O(n·n!).'
           ]
         },
         {
@@ -154,12 +170,12 @@ export const chapter3: Chapter = {
           type: 'table',
           title: 'Algorithm Complexity Analysis',
           content: {
-            headers: ['Algorithm', 'Comparisons', 'Complexity'],
+            headers: ['Algorithm', 'What is counted', 'Worst-case time'],
             rows: [
-              ['Finding Maximum', '2n - 1', 'O(n)'],
-              ['Linear Search (not found)', '2n + 2', 'O(n)'],
-              ['Linear Search (at position i)', '2i + 1', 'O(n)'],
-              ['Binary Search', '2⌈log n⌉ + 2', 'O(log n)'],
+              ['Finding Maximum', 'n−1 key comparisons; 2n−1 including loop tests', 'Θ(n)'],
+              ['Linear Search (not found)', 'n key comparisons; Θ(n) total operations', 'Θ(n)'],
+              ['Linear Search (at position i)', 'i key comparisons; Θ(i) work', 'Θ(n) over all positions'],
+              ['Binary Search', 'Θ(log n) key comparisons in the worst case', 'Θ(log n)'],
               ['Bubble Sort', 'O(n²)', 'O(n²)'],
               ['Insertion Sort', 'O(n²)', 'O(n²)'],
               ['Merge Sort', 'O(n log n)', 'O(n log n)']
@@ -346,13 +362,56 @@ export const chapter3: Chapter = {
           ]
         },
         {
+          "type": "table",
+          "title": "Ví dụ Euclid — gcd(252, 105)",
+          "content": {
+            "headers": [
+              "Bước",
+              "a",
+              "b",
+              "Phép chia",
+              "Số dư r"
+            ],
+            "rows": [
+              [
+                "1",
+                "252",
+                "105",
+                "252 = 2 × 105 + 42",
+                "42"
+              ],
+              [
+                "2",
+                "105",
+                "42",
+                "105 = 2 × 42 + 21",
+                "21"
+              ],
+              [
+                "3",
+                "42",
+                "21",
+                "42 = 2 × 21 + 0",
+                "0"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "note",
+          "title": "Kết luận Euclid",
+          "content": [
+            "Mỗi bước thay (a,b) bằng (b,r). Khi r = 0, ước chung lớn nhất là số chia cuối cùng: gcd(252,105) = 21."
+          ]
+        },
+        {
           type: 'example',
           title: 'Modular Exponentiation',
           content: [
-            'Problem: Compute bⁿ mod m efficiently.',
-            'Example: Compute 3⁷¹ mod 13',
-            'Write 71 = (1000111)₂',
-            'Use repeated squaring: 3¹ ≡ 3, 3² ≡ 9, 3⁴ ≡ 81 ≡ 3, 3⁸ ≡ 9, ... (mod 13)'
+            "Mục tiêu — Tính 3⁷¹ mod 13\n71 = 64+4+2+1 = (1000111)₂.",
+            "1. Bình phương liên tiếp\n3¹ ≡ 3; 3² ≡ 9; 3⁴ ≡ 3; 3⁸ ≡ 9 (mod 13).\nTiếp tục: 3¹⁶ ≡ 3; 3³² ≡ 9; 3⁶⁴ ≡ 3 (mod 13).",
+            "2. Ghép các lũy thừa được chọn\n3⁷¹ = 3⁶⁴ × 3⁴ × 3² × 3¹\n≡ 3 × 3 × 9 × 3 = 243 ≡ 9 (mod 13).",
+            "3. Kết quả\n3⁷¹ mod 13 = 9."
           ]
         }
       ]
@@ -367,9 +426,9 @@ export const chapter3: Chapter = {
     },
     {
       id: 'q3-2',
-      question: 'Binary search has complexity O(n).',
-      answer: false,
-      explanation: 'Binary search has complexity O(log n), which is much better than O(n).'
+      question: 'Binary search on a sorted array has worst-case time complexity Θ(log n).',
+      answer: true,
+      explanation: 'Binary search halves the remaining interval at each step. Θ(log n) is the tight worst-case bound; O(n) is also a valid, looser upper bound.'
     },
     {
       id: 'q3-3',

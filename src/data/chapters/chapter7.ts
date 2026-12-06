@@ -20,22 +20,45 @@ export const chapter7: Chapter = {
         {
           type: 'example',
           title: 'Example 1: Compound Interest',
-          content: 'A person deposited $10,000 in a saving account at 11% annual interest compounded annually. How much after 30 years? | Let Pₙ = amount after n years | P₀ = 10000 | Pₙ = Pₙ₋₁ + 0.11Pₙ₋₁ = 1.11Pₙ₋₁ | Solution: Pₙ = 10000(1.11)ⁿ | P₃₀ = 10000(1.11)³⁰'
+          content: [
+            "1. Dữ kiện\nGửi 10.000, lãi suất 11%/năm, ghép lãi hằng năm trong 30 năm; không thêm hoặc rút tiền.",
+            "2. Lập truy hồi\nP₀ = 10000; Pₙ = Pₙ₋₁ + 0,11Pₙ₋₁ = 1,11Pₙ₋₁.",
+            "3. Công thức và kết quả\nPₙ = 10000 × 1,11ⁿ.\nP₃₀ ≈ 228.922,97 (cùng đơn vị với khoản gửi ban đầu)."
+          ]
         },
         {
           type: 'example',
           title: 'Example 2: Rabbit Problem (Fibonacci)',
-          content: 'A young pair of rabbits (one of each sex) is placed on an island. A pair does not breed until 2 months old. After 2 months, each month they produce a new pair. Find recurrence relation for number of pairs after n months. | Let fₙ = number of pairs after n months | f₁ = 1, f₂ = 1 | fₙ = fₙ₋₁ + fₙ₋₂ (new pairs = pairs from last month + new births from pairs ≥ 2 months old) | Sequence: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, ...'
+          content: [
+            "1. Mô hình\nBan đầu có một cặp thỏ non; mỗi cặp từ 2 tháng tuổi sinh một cặp mỗi tháng; không có thỏ chết.",
+            "2. Giá trị cơ sở\nf₁ = 1, f₂ = 1.",
+            "3. Lập truy hồi\nfₙ = fₙ₋₁ + fₙ₋₂ (n ≥ 3).\nCặp cũ: fₙ₋₁; cặp mới do những cặp đã có hai tháng trước sinh ra: fₙ₋₂.",
+            "4. Dãy kết quả\n1, 1, 2, 3, 5, 8, 13, 21, 34, 55, …"
+          ]
         },
         {
           type: 'example',
           title: 'Example 3: Tower of Hanoi',
-          content: '64 disks on first peg in order of size. Move all to another peg, never placing larger disk on smaller. Find minimum moves. | Let Hₙ = minimum moves for n disks | H₁ = 1 | Hₙ = 2Hₙ₋₁ + 1 (move n-1 to spare, move largest, move n-1 back) | Solution: Hₙ = 2ⁿ - 1 | H₆₄ = 2⁶⁴ - 1 ≈ 1.8 × 10¹⁹ moves!'
+          content: [
+            "1. Quy tắc\nChuyển n đĩa từ cọc A sang C, dùng B làm trung gian. Mỗi lần chuyển một đĩa; không đặt đĩa lớn lên đĩa nhỏ.",
+            "2. Phân rã bài toán\nChuyển n−1 đĩa từ A sang B: Hₙ₋₁ bước.\nChuyển đĩa lớn nhất từ A sang C: 1 bước.\nChuyển n−1 đĩa từ B sang C: Hₙ₋₁ bước.",
+            "3. Truy hồi và nghiệm\nH₀ = 0; Hₙ = 2Hₙ₋₁+1.\nHₙ = 2ⁿ−1; H₆₄ = 18.446.744.073.709.551.615 bước."
+          ]
+        },
+        {
+          "type": "image",
+          "title": "Hanoi — Ba pha của một bước đệ quy",
+          "imageSrc": "/images/chapter7/hanoi.svg",
+          "content": "Hình minh họa n=3. Sau pha 1, hai đĩa nhỏ ở B. Pha 2 chuyển đĩa lớn nhất sang C. Pha 3 chuyển hai đĩa nhỏ từ B sang C. Mỗi pha H(n−1) tiếp tục dùng cùng quy tắc."
         },
         {
           type: 'example',
           title: 'Example 4: Bit Strings Without Consecutive 0s',
-          content: 'How many bit strings of length 10 have no two consecutive 0s? | Let aₙ = number of such strings of length n | a₁ = 2 (0, 1) | a₂ = 3 (01, 10, 11) | aₙ = aₙ₋₁ + aₙ₋₂ (strings ending in 1: aₙ₋₁ ways, ending in 10: aₙ₋₂ ways) | This is Fibonacci! a₁₀ = 144'
+          content: [
+            "1. Mục tiêu và cơ sở\naₙ là số chuỗi n bit không có hai số 0 liên tiếp.\na₀ = 1 (chuỗi rỗng); a₁ = 2; a₂ = 3.",
+            "2. Chia theo phần cuối — n ≥ 2\nKết thúc bằng 1: nối 1 vào một chuỗi hợp lệ dài n−1 → aₙ₋₁ cách.\nKết thúc bằng 0: phải kết thúc bằng 10 → aₙ₋₂ cách.",
+            "3. Kết quả\naₙ = aₙ₋₁ + aₙ₋₂ = Fₙ₊₂.\na₁₀ = F₁₂ = 144."
+          ]
         }
       ]
     },
@@ -46,36 +69,62 @@ export const chapter7: Chapter = {
         {
           type: 'theorem',
           title: 'Divide-and-Conquer Recurrence',
-          content: 'A divide-and-conquer recurrence relation has the form: f(n) = af(n/b) + g(n) | where a, b are constants and g(n) is some function.'
+          content: [
+            'A divide-and-conquer recurrence relation has the form: f(n) = af(n/b) + g(n)',
+            'where a, b are constants and g(n) is some function.'
+          ]
         },
         {
           type: 'example',
           title: 'Merge Sort Recurrence',
-          content: 'Recall merge sort algorithm divides list in half, sorts each, then merges. | Let f(n) = number of comparisons for list of size n | f(1) = 0 | f(n) = 2f(n/2) + n (divide into 2 halves, merge takes n comparisons) | By Master Theorem: f(n) = O(n log n)'
+          content: [
+            "1. Mô hình thời gian\nT(1) = Θ(1). Hai bài toán con cỡ n/2, cộng thời gian trộn Θ(n).\nT(n) = 2T(n/2) + Θ(n) ⇒ T(n) = Θ(n log n).",
+            "2. Đếm chính xác phép so sánh khóa trong trường hợp xấu nhất\nVới n = 2ᵏ: C(1) = 0; C(n) = 2C(n/2) + n−1.\nTrộn hai danh sách tổng n phần tử cần nhiều nhất n−1 phép so sánh khóa.",
+            "3. Kết quả\nC(n) = n log₂ n − n + 1 khi n là lũy thừa của 2.\nKhông dùng cộng n như một số phép so sánh chính xác."
+          ]
         },
         {
           type: 'example',
           title: 'Example: Simple Recurrence',
-          content: 'Let f(1) = 2 and f(n) = f(n/3) + 1. Find f(81), f(3ᵏ). | f(3) = f(1) + 1 = 3 | f(9) = f(3) + 1 = 4 | f(27) = f(9) + 1 = 5 | f(81) = f(27) + 1 = 6 | Pattern: f(3ᵏ) = k + 2'
+          content: [
+            "1. Dữ kiện\nf(1)=2; f(n)=f(n/3)+1, xét n=3ᵏ.",
+            "2. Tính lần lượt\nf(3)=3; f(9)=4; f(27)=5; f(81)=6.",
+            "3. Công thức tổng quát\nSau k lần chia 3, về f(1): f(3ᵏ)=k+2."
+          ]
         },
         {
           type: 'theorem',
           title: 'Master Theorem',
-          content: 'Let f be an increasing function satisfying f(n) = af(n/b) + cnᵈ for n = bᵏ, where k is a positive integer, a ≥ 1, b > 1, c, d > 0. Then:'
+          content: ['Xét T(n) = aT(n/b) + cnᵈ, với T(1) là hằng số dương, a ≥ 1, b > 1, c > 0, d ≥ 0.', 'Dạng dưới xét n = bᵏ (k nguyên không âm; b nguyên ≥ 2). Các phép làm tròn cần được xử lý khi mở rộng ra mọi n.']
         },
         {
           type: 'formula',
-          content: 'f(n) = O(nᵈ) if a < bᵈ | f(n) = O(nᵈ log n) if a = bᵈ | f(n) = O(n^(log_b a)) if a > bᵈ'
+          content: [
+            'T(n) = Θ(nᵈ) if a < bᵈ',
+            'T(n) = Θ(nᵈ log n) if a = bᵈ',
+            'T(n) = Θ(n^(log_b a)) if a > bᵈ'
+          ]
         },
         {
           type: 'example',
           title: 'Master Theorem Examples',
-          content: '(a) f(n) = 2f(n/2) + n: a=2, b=2, d=1 → a = bᵈ → f(n) = O(n log n) | (b) f(n) = 4f(n/2) + n: a=4, b=2, d=1 → a > bᵈ → f(n) = O(n²) | (c) f(n) = 2f(n/2) + n²: a=2, b=2, d=2 → a < bᵈ → f(n) = O(n²)'
+          content: [
+            "(a) T(n)=2T(n/2)+n\na=2, b=2, d=1 ⇒ a=bᵈ.\nT(n)=Θ(n log n).",
+            "(b) T(n)=4T(n/2)+n\na=4, b=2, d=1 ⇒ a>bᵈ.\nT(n)=Θ(n²).",
+            "(c) T(n)=2T(n/2)+n²\na=2, b=2, d=2 ⇒ a<bᵈ.\nT(n)=Θ(n²)."
+          ]
         },
         {
           type: 'theorem',
           title: 'Fast Multiplication Algorithm',
-          content: 'Conventional multiplication of two n-bit integers: O(n²). | Fast algorithm: Let a = 2ⁿA₁ + A₀, b = 2ⁿB₁ + B₀ | ab = (2²ⁿ + 2ⁿ)A₁B₁ + 2ⁿ(A₁-A₀)(B₀-B₁) + (2ⁿ + 1)A₀B₀ | Only 3 multiplications instead of 4! | Recurrence: f(2n) = 3f(n) + Cn | By Master Theorem: f(n) = O(n^(log₂ 3)) ≈ O(n^1.6)'
+          content: [
+            'Conventional multiplication of two n-bit integers: O(n²).',
+            'Fast algorithm: Let a = 2ⁿA₁ + A₀, b = 2ⁿB₁ + B₀',
+            'ab = (2²ⁿ + 2ⁿ)A₁B₁ + 2ⁿ(A₁-A₀)(B₀-B₁) + (2ⁿ + 1)A₀B₀',
+            'Only 3 multiplications instead of 4!',
+            'Recurrence: f(2n) = 3f(n) + Cn',
+            'By Master Theorem: f(n) = O(n^(log₂ 3)) (log₂ 3 ≈ 1,585; O(n^1.6) là một cận trên rộng hơn)'
+          ]
         }
       ]
     }
@@ -95,9 +144,9 @@ export const chapter7: Chapter = {
     },
     {
       id: 'q7-3',
-      question: 'Merge sort has time complexity O(n²).',
-      answer: false,
-      explanation: 'Merge sort has O(n log n) complexity, much better than O(n²).'
+      question: 'Merge sort has worst-case time complexity Θ(n log n).',
+      answer: true,
+      explanation: 'Θ(n log n) is the tight bound. O(n²) is also a valid but looser upper bound; it should not be marked false as a Big-O statement.'
     },
     {
       id: 'q7-4',
@@ -109,7 +158,7 @@ export const chapter7: Chapter = {
       id: 'q7-5',
       question: 'The fast multiplication algorithm reduces complexity from O(n²) to approximately O(n^1.6).',
       answer: true,
-      explanation: 'By using 3 multiplications instead of 4, we get O(n^(log₂ 3)) ≈ O(n^1.6).'
+      explanation: 'By using 3 multiplications instead of 4, we get O(n^(log₂ 3)) (log₂ 3 ≈ 1,585; O(n^1.6) là một cận trên rộng hơn).'
     },
     {
       id: 'q7-6',
@@ -139,7 +188,7 @@ export const chapter7: Chapter = {
       id: 'q7-10',
       question: 'The Master Theorem can be applied to any recurrence relation.',
       answer: false,
-      explanation: 'Master Theorem only applies to divide-and-conquer recurrences of the form f(n) = af(n/b) + cnᵈ.'
+      explanation: 'Master Theorem requires divide-and-conquer structure and assumptions on the nonrecursive term. This chapter uses the polynomial-term version; more general versions also exist.'
     }
   ]
 };

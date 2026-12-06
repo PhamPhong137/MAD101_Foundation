@@ -73,6 +73,12 @@ export const chapter4: Chapter = {
             "3. Bước quy nạp — Bàn cờ 2^(k+1) × 2^(k+1)\nChia bàn cờ thành 4 phần, mỗi phần có kích thước 2ᵏ × 2ᵏ.\nMột phần chứa ô đã bỏ. Đặt một miếng chữ L ở tâm, phủ một ô của mỗi phần còn lại.\nMỗi phần lúc này có đúng một ô bị bỏ hoặc đã được phủ.\nÁp dụng giả thiết quy nạp cho cả 4 phần.",
             "4. Kết luận\nLát được bàn cờ lớn; mệnh đề đúng với mọi n ≥ 1."
           ]
+        },
+        {
+          "type": "image",
+          "title": "Lát bàn cờ — Vì sao đặt một miếng L ở tâm?",
+          "imageSrc": "/images/chapter4/checkerboard.svg",
+          "content": "Ô tối là ô bị bỏ. Miếng L xanh phủ một ô của mỗi phần còn lại, giúp cả bốn phần đều có đúng một ô không cần lát. Sau đó áp dụng giả thiết quy nạp cho từng phần."
         }
       ]
     },
@@ -302,6 +308,12 @@ export const chapter4: Chapter = {
           type: 'example',
           title: 'Recursive Fibonacci (Inefficient)',
           content: 'Procedure fib(n)\n  if n = 0 then return 0\n  else if n = 1 then return 1\n  else\n    return fib(n-1) + fib(n-2)\n\nBase: F₀ = 0, F₁ = 1.\nRecursive: Fₙ = Fₙ₋₁ + Fₙ₋₂; nhiều lời gọi tính lại cùng số hạng.\n\nComplexity: Exponential O(2ⁿ) due to repeated calculations'
+        },
+        {
+          "type": "image",
+          "title": "Cây lời gọi F₄ — Các phép tính bị lặp",
+          "imageSrc": "/images/chapter4/recursion-tree.svg",
+          "content": "Fₖ ký hiệu fib(k). Hai nút F₂ tô đỏ là cùng một bài toán bị tính lại. Với n lớn, số lời gọi tăng nhanh; ghi nhớ kết quả hoặc dùng vòng lặp sẽ tránh tính lặp."
         },
         {
           type: 'note',

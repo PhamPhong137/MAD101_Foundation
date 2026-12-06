@@ -305,6 +305,7 @@ const Formulas = () => {
                     </div>
                     <div className="flex flex-wrap gap-2">
                         <button
+                            aria-pressed={selectedCategory === null}
                             onClick={() => setSelectedCategory(null)}
                             className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${!selectedCategory
                                     ? 'bg-primary-500 text-white'
@@ -316,6 +317,7 @@ const Formulas = () => {
                         {categories.map(category => (
                             <button
                                 key={category}
+                                aria-pressed={selectedCategory === category}
                                 onClick={() => setSelectedCategory(category)}
                                 className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${selectedCategory === category
                                         ? 'bg-primary-500 text-white'

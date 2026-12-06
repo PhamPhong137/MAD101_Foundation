@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { ContentBlock, TableData } from '../types';
 import { Info, Lightbulb, BookOpen, CheckCircle, Check, X, Maximize2 } from 'lucide-react';
@@ -52,6 +52,7 @@ const renderPseudocode = (content: string) => {
 };
 
 const ContentRenderer = ({ content }: ContentRendererProps) => {
+    const contentId = useId();
     const [expandedImage, setExpandedImage] = useState<string | null>(null);
     const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -297,9 +298,9 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
                 return (
                     <div key={index} className="mb-4 overflow-x-auto">
                         {block.title && (
-                            <div className="mb-3">
+                            <div id={`${contentId}-table-${index}`} className="mb-3">
                                 <div className="text-gray-700 dark:text-gray-300 font-semibold flex items-start text-sm">
-                                    <Info className="w-4 h-4 mr-2 mt-0.5 text-primary-600 dark:text-primary-400 flex-shrink-0" />
+                                    <Info aria-hidden="true" className="w-4 h-4 mr-2 mt-0.5 text-primary-600 dark:text-primary-400 flex-shrink-0" />
                                     <div className="space-y-2 leading-6">
                                         {block.title.split('\n').map((line, i) => (
                                             <div key={i} className={i === 0 ? 'font-semibold' : 'font-normal text-gray-600 dark:text-gray-400'}>{line}</div>
@@ -308,11 +309,11 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
                                 </div>
                             </div>
                         )}
-                        <table className={`truth-table ${tableData.headers.includes('Formula') ? 'formula-reference-table' : ''}`}>
+                        <table aria-labelledby={block.title ? `${contentId}-table-${index}` : undefined} aria-label={block.title ? undefined : `Bảng: ${tableData.headers.join(', ')}`} className={`truth-table ${tableData.headers.includes('Formula') ? 'formula-reference-table' : ''}`}>
                             <thead>
                                 <tr>
                                     {tableData.headers.map((header, i) => (
-                                        <th key={i}>{header}</th>
+                                        <th key={i} scope="col">{header}</th>
                                     ))}
                                 </tr>
                             </thead>

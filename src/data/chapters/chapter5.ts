@@ -82,19 +82,20 @@ export const chapter5: Chapter = {
           type: 'theorem',
           title: 'Counting Functions',
           content: [
-            'Let A and B be finite nonempty sets with |A| = m and |B| = n (m, n ≥ 1).\nm là số phần tử tập nguồn A; n là số phần tử tập đích B.'
+            'Xét hàm f: A → B, với A có m phần tử và B có n phần tử (m, n ≥ 1).\nA là tập nguồn: |A| = m. B là tập đích: |B| = n.'
           ]
         },
         {
           type: 'table',
-          title: 'Number of Functions',
+          title: 'Number of Functions\nf: A → B, |A| = m, |B| = n',
           content: {
             headers: ['Type', 'Formula', 'Condition'],
             rows: [
-              ['All functions f: A → B', 'nᵐ', 'Mỗi phần tử nguồn có n cách chọn ảnh'],
-              ['One-to-one / Injective (Đơn ánh)', 'n!/(n−m)!', 'm ≤ n; nếu m > n thì có 0 hàm'],
-              ['Onto / Surjective (Toàn ánh)', 'Σᵢ₌₀ⁿ (−1)ⁱ C(n,i)(n−i)ᵐ', 'm ≥ n; nếu m < n thì có 0 hàm'],
-              ['Bijective (Song ánh)', 'n! = m!', 'm = n; nếu m ≠ n thì có 0 hàm']
+              ['Hàm bất kỳ', 'nᵐ', 'Mỗi phần tử A có n cách chọn ảnh'],
+              ['Đơn ánh\nOne-to-one / Injective', 'n!/(n−m)!', 'm ≤ n'],
+              ['Đơn ánh\nOne-to-one / Injective', '0', 'm > n'],
+              ['Toàn ánh\nOnto / Surjective', 'Σᵢ₌₀ⁿ (−1)ⁱ C(n,i)(n−i)ᵐ', 'm ≥ n; nếu m < n thì có 0 hàm'],
+              ['Song ánh (Bijective)', 'n! = m!', 'm = n; nếu m ≠ n thì có 0 hàm']
             ]
           }
         },
@@ -102,12 +103,11 @@ export const chapter5: Chapter = {
           type: 'note',
           title: 'Cách chọn công thức đếm hàm',
           content: [
-            'Không có ràng buộc: nᵐ, vì mỗi phần tử nguồn có n cách chọn ảnh.',
-            'One-to-one (đơn ánh): các phần tử nguồn khác nhau có ảnh khác nhau.\nChọn lần lượt n, n−1, …, n−m+1 cách rồi nhân lại.',
-            'Onto (toàn ánh): mọi phần tử của B đều được dùng làm ảnh.\nDùng nguyên lý bù trừ để loại các hàm bỏ sót phần tử đích.',
-            'Công thức toàn ánh:\nnᵐ − C(n,1)(n−1)ᵐ + C(n,2)(n−2)ᵐ − … + (−1)ⁿ C(n,n)0ᵐ.\nC(n,i) = n!/[i!(n−i)!] là số cách chọn i phần tử đích bị bỏ sót.',
-            'Bijection (song ánh): vừa đơn ánh vừa toàn ánh.\nChỉ có khi m = n; mỗi hàm tương ứng một hoán vị của n phần tử, nên có n! hàm.',
-            'Kiểm tra m và n trước khi tính: đơn ánh cần m ≤ n, toàn ánh cần m ≥ n, song ánh cần m = n.'
+            'Hàm bất kỳ — Không ràng buộc\nSố hàm: nᵐ.\nMỗi phần tử nguồn có n cách chọn ảnh.',
+            'One-to-one — Đơn ánh\nĐiều kiện: m ≤ n. Số hàm: n!/(n−m)!.\nChọn ảnh khác nhau: n × (n−1) × … × (n−m+1).',
+            'Onto — Toàn ánh\nĐiều kiện: m ≥ n; mọi phần tử tập đích đều có ảnh ngược.\nSố hàm: Σᵢ₌₀ⁿ (−1)ⁱ C(n,i)(n−i)ᵐ.\nDùng bù trừ để loại các hàm bỏ sót phần tử đích.',
+            'Bijection — Song ánh\nĐiều kiện: m = n. Số hàm: n!.\nVừa đơn ánh vừa toàn ánh; tương ứng một hoán vị của tập đích.',
+            'Ký hiệu và cách kiểm tra\nC(n,i) = n!/[i!(n−i)!]: số cách chọn i phần tử đích bị bỏ sót.\nNếu không thỏa điều kiện của loại hàm, số hàm bằng 0.'
           ]
         },
         {

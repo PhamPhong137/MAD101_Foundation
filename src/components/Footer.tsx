@@ -60,15 +60,6 @@ const Footer = () => {
                                 <span>Liên hệ thắc mắc kiến thức</span>
                                 <ExternalLink className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                             </a>
-                            <a
-                                href="https://docs.google.com/document/d/1RQ3GGTMcQBfnWIyQoHhRjwwDlNApB1q7htZArJwLBRA"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center space-x-2 text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors text-sm group"
-                            >
-                                <ExternalLink className="w-4 h-4" />
-                                <span>Final Exam Resources</span>
-                            </a>
                         </div>
 
                         <div className="flex items-center space-x-3 pt-4">

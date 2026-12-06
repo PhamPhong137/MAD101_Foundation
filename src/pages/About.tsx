@@ -123,54 +123,6 @@ const About = () => {
                                 </div>
                                 <ExternalLink className="w-4 h-4 text-gray-400 dark:text-gray-500" />
                             </a>
-
-                            <a
-                                href="https://docs.google.com/document/d/1RQ3GGTMcQBfnWIyQoHhRjwwDlNApB1q7htZArJwLBRA"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center space-x-4 p-4 bg-gray-100 dark:bg-white/5 rounded-xl hover:bg-gray-200 dark:hover:bg-white/10 transition-all group"
-                            >
-                                <div className="w-10 h-10 rounded-lg bg-green-100 dark:bg-green-500/20 flex items-center justify-center text-green-600 dark:text-green-400">
-                                    📄
-                                </div>
-                                <div className="flex-1">
-                                    <h3 className="text-gray-900 dark:text-white font-medium group-hover:text-primary-600 dark:group-hover:text-primary-400">PT 1: Các câu khó</h3>
-                                    <p className="text-gray-500 dark:text-gray-400 text-sm">Google Docs - Bộ đề khó phần 1</p>
-                                </div>
-                                <ExternalLink className="w-4 h-4 text-gray-400 dark:text-gray-500" />
-                            </a>
-
-                            <a
-                                href="https://docs.google.com/document/d/1xMJi4j9Fh-y0U-vuQBomeP005G8WZY0uDCfEpljbK1g"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center space-x-4 p-4 bg-gray-100 dark:bg-white/5 rounded-xl hover:bg-gray-200 dark:hover:bg-white/10 transition-all group"
-                            >
-                                <div className="w-10 h-10 rounded-lg bg-purple-100 dark:bg-purple-500/20 flex items-center justify-center text-purple-600 dark:text-purple-400">
-                                    📄
-                                </div>
-                                <div className="flex-1">
-                                    <h3 className="text-gray-900 dark:text-white font-medium group-hover:text-primary-600 dark:group-hover:text-primary-400">PT 2: Các câu khó</h3>
-                                    <p className="text-gray-500 dark:text-gray-400 text-sm">Google Docs - Bộ đề khó phần 2</p>
-                                </div>
-                                <ExternalLink className="w-4 h-4 text-gray-400 dark:text-gray-500" />
-                            </a>
-
-                            <a
-                                href="https://docs.google.com/document/d/1wq_5-cCxi3TOWr3E81K-Q_Be6vjF-joQNu4t9bmOg14"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center space-x-4 p-4 bg-gray-100 dark:bg-white/5 rounded-xl hover:bg-gray-200 dark:hover:bg-white/10 transition-all group"
-                            >
-                                <div className="w-10 h-10 rounded-lg bg-yellow-100 dark:bg-yellow-500/20 flex items-center justify-center text-yellow-600 dark:text-yellow-400">
-                                    📄
-                                </div>
-                                <div className="flex-1">
-                                    <h3 className="text-gray-900 dark:text-white font-medium group-hover:text-primary-600 dark:group-hover:text-primary-400">PT 3: Các câu khó</h3>
-                                    <p className="text-gray-500 dark:text-gray-400 text-sm">Google Docs - Bộ đề khó phần 3</p>
-                                </div>
-                                <ExternalLink className="w-4 h-4 text-gray-400 dark:text-gray-500" />
-                            </a>
                         </div>
                     </div>
 

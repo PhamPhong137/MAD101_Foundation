@@ -106,13 +106,6 @@ fptaiez-mad101/
 └── package.json
 ```
 
-## 📚 Tài nguyên học tập
-
-- 📄 [PT 1: Các câu khó](https://docs.google.com/document/d/1RQ3GGTMcQBfnWIyQoHhRjwwDlNApB1q7htZArJwLBRA)
-- 📄 [PT 2: Các câu khó](https://docs.google.com/document/d/1xMJi4j9Fh-y0U-vuQBomeP005G8WZY0uDCfEpljbK1g)
-- 📄 [PT 3: Các câu khó](https://docs.google.com/document/d/1wq_5-cCxi3TOWr3E81K-Q_Be6vjF-joQNu4t9bmOg14)
-- 📄 [BTVN Collection](https://docs.google.com/document/d/1SbUR4mtYO6P1IHgQ5G37Rt9LK4tF4hnltlvixU1tDIY)
-
 ## 👥 FPTAIEZ
 
 **FPTAIEZ** là nhóm sinh viên FPT University với mục tiêu tạo ra các tài liệu học tập chất lượng cao, giúp sinh viên tiếp cận kiến thức một cách dễ dàng và hiệu quả hơn.

@@ -108,13 +108,13 @@ export const chapter4: Chapter = {
         },
         {
           type: 'example',
-          title: 'Example 1: Fundamental Theorem of Arithmetic',
+          title: 'Example 1: Prime Factorization — Chứng minh phần tồn tại',
           content: [
             "Mục tiêu\nMọi số nguyên n > 1 đều biểu diễn được thành tích các số nguyên tố.",
             "1. Base step — n = 2\n2 là số nguyên tố, nên tự nó là một tích gồm một thừa số nguyên tố.",
             "2. Giả thiết quy nạp mạnh\nMọi số nguyên từ 2 đến k đều viết được thành tích các số nguyên tố.",
             "3. Bước quy nạp — Xét k+1\nNếu k+1 là số nguyên tố: kết quả đúng ngay.\nNếu k+1 là hợp số: k+1 = a × b với 2 ≤ a, b ≤ k.\nTheo giả thiết, a và b đều là tích các số nguyên tố.\nGhép hai tích lại, ta có biểu diễn của k+1.",
-            "4. Kết luận\nTheo quy nạp mạnh, kết quả đúng với mọi n ≥ 2."
+            "4. Kết luận\nTheo quy nạp mạnh, mọi n ≥ 2 đều có phân tích thành tích các số nguyên tố.\nVí dụ này chỉ chứng minh phần tồn tại; tính duy nhất của phân tích cần một chứng minh riêng."
           ]
         },
         {

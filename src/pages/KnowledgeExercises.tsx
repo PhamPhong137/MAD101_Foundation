@@ -31,10 +31,15 @@ function Exercise({ exercise }: { exercise: KnowledgeExercise }) {
                     );
                 })}
             </fieldset>
-            <button type="button" aria-expanded={revealed} aria-controls={`solution-${exercise.id}`} onClick={() => setRevealed(!revealed)} className="exercise-solution-toggle">
-                {revealed ? 'Ẩn lời giải' : 'Xem đáp án và lời giải'}
-                <ChevronDown size={16} aria-hidden="true" />
-            </button>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <button type="button" aria-expanded={revealed} aria-controls={`solution-${exercise.id}`} onClick={() => setRevealed(!revealed)} className="exercise-solution-toggle">
+                    {revealed ? 'Ẩn lời giải' : 'Xem đáp án và lời giải'}
+                    <ChevronDown size={16} aria-hidden="true" />
+                </button>
+                {(selected !== undefined || revealed) && (
+                    <button type="button" onClick={() => { setSelected(undefined); setRevealed(false); }} className="exercise-solution-toggle">Làm lại câu này</button>
+                )}
+            </div>
             {revealed && (
                 <section id={`solution-${exercise.id}`} className="exercise-solution" aria-label="Đáp án và lời giải">
                     <div className="exercise-solution-heading">
@@ -84,7 +89,7 @@ export default function KnowledgeExercises() {
                 <section className="mb-8" aria-label="Thông tin chương">
                     <h2 className="text-xl font-bold mb-3">{chapter ? `Chương ${chapter.number}: ${chapter.titleVi}` : 'Không tìm thấy chương'}</h2>
                     {chapterExercises.length > 0 && <>
-                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">Quy ước: 1 = T (đúng), 0 = F (sai). Độ ưu tiên: ¬, ∧, ∨, ⊕, →, ↔. Ký hiệu ⊂ là tập con thực sự.</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">{chapterId === 1 ? 'Quy ước: 1 = T (đúng), 0 = F (sai). Độ ưu tiên: ¬, ∧, ∨, ⊕, →, ↔.' : chapterId === 2 ? 'Ký hiệu ⊂ là tập con thực sự. Với f: A → B, A là tập nguồn và B là tập đích; phân biệt ảnh ngược của tập với hàm ngược.' : 'Đếm: xác định thứ tự có quan trọng và có được lặp không. Với f: A → B, |A| = m, |B| = n: hàm bất kỳ có nᵐ cách; đơn ánh cần m ≤ n, toàn ánh cần m ≥ n, song ánh cần m = n.'}</p>
                     </>}
                 </section>
                 <div className="exercise-list">

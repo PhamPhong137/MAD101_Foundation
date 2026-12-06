@@ -1,4 +1,4 @@
-import { useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
     Menu,
@@ -37,6 +37,48 @@ const Sidebar = ({ isCollapsed, onToggle }: SidebarProps) => {
     const compact = isCollapsed && !isMobileOpen;
     const location = useLocation();
     const { theme, toggleTheme } = useTheme();
+    const sidebarRef = useRef<HTMLElement>(null);
+    const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+    useEffect(() => {
+        if (!isMobileOpen || isDesktop) return;
+        const sidebar = sidebarRef.current;
+        if (!sidebar) return;
+        const previousOverflow = document.body.style.overflow;
+        const menuButton = menuButtonRef.current;
+        const focusable = () => Array.from(sidebar.querySelectorAll<HTMLElement>('a[href], button, input, select, textarea, [tabindex]'))
+            .filter(element => element.tabIndex >= 0 && !element.matches(':disabled') && element.getClientRects().length > 0);
+        const focusFirst = () => focusable()[0]?.focus();
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                setIsMobileOpen(false);
+            } else if (event.key === 'Tab') {
+                const elements = focusable();
+                const first = elements[0];
+                const last = elements[elements.length - 1];
+                if (event.shiftKey && document.activeElement === first) {
+                    event.preventDefault(); last?.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault(); first?.focus();
+                }
+            }
+        };
+        const onFocusIn = (event: FocusEvent) => {
+            if (event.target instanceof Node && !sidebar.contains(event.target)) focusFirst();
+        };
+        document.body.style.overflow = 'hidden';
+        focusFirst();
+        document.addEventListener('keydown', onKeyDown);
+        document.addEventListener('focusin', onFocusIn);
+        return () => {
+            document.removeEventListener('keydown', onKeyDown);
+            document.removeEventListener('focusin', onFocusIn);
+            document.body.style.overflow = previousOverflow;
+            if (menuButton?.getClientRects().length) menuButton.focus();
+        };
+    }, [isMobileOpen, isDesktop]);
+
 
     const navItems = [
         { path: '/', label: 'Trang chủ', icon: Home },
@@ -66,6 +108,7 @@ const Sidebar = ({ isCollapsed, onToggle }: SidebarProps) => {
                         {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
                     </button>
                     <button
+                        ref={menuButtonRef}
                         aria-label={isMobileOpen ? 'Đóng menu' : 'Mở menu'}
                         aria-expanded={isMobileOpen}
                         aria-controls="main-sidebar"
@@ -87,7 +130,11 @@ const Sidebar = ({ isCollapsed, onToggle }: SidebarProps) => {
 
             {/* Sidebar */}
             <aside
+                ref={sidebarRef}
                 id="main-sidebar"
+                role={!isDesktop && isMobileOpen ? 'dialog' : undefined}
+                aria-modal={!isDesktop && isMobileOpen ? true : undefined}
+                aria-label="Điều hướng chính"
                 inert={!isDesktop && !isMobileOpen}
                 className={`
           fixed top-0 left-0 z-50 h-dvh flex flex-col bg-white/95 dark:bg-dark-900/95 backdrop-blur-xl border-r border-gray-200 dark:border-white/5
@@ -97,6 +144,7 @@ const Sidebar = ({ isCollapsed, onToggle }: SidebarProps) => {
           ${compact ? 'w-20' : 'w-72'}
         `}
             >
+                <button type="button" aria-label="Đóng menu" onClick={() => setIsMobileOpen(false)} className="lg:hidden absolute top-5 right-3 p-2 rounded-lg bg-gray-100 dark:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-500"><X className="w-5 h-5" /></button>
                 {/* Sidebar Header */}
                 <div className={`h-20 shrink-0 flex items-center border-b border-gray-200 dark:border-white/5 ${compact ? 'justify-center px-2' : 'justify-between px-6'}`}>
                     <Link to="/" className="flex items-center space-x-3" onClick={() => setIsMobileOpen(false)}>
@@ -136,7 +184,7 @@ const Sidebar = ({ isCollapsed, onToggle }: SidebarProps) => {
                     )}
 
                     {navItems.map((item) => {
-                        const isActive = location.pathname === item.path;
+                        const isActive = location.pathname === item.path || (item.path === '/chapters' && location.pathname.startsWith('/chapter/'));
                         return (
                             <Link
                                 key={item.path}
@@ -150,6 +198,7 @@ const Sidebar = ({ isCollapsed, onToggle }: SidebarProps) => {
                                     }
                   ${compact ? 'justify-center' : ''}
                 `}
+                                aria-current={isActive ? 'page' : undefined}
                                 title={compact ? item.label : undefined}
                             >
                                 <item.icon className={`w-5 h-5 flex-shrink-0 ${isActive ? 'text-primary-600 dark:text-primary-400' : 'group-hover:text-primary-600 dark:group-hover:text-primary-400'} transition-colors`} />

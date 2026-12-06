@@ -314,6 +314,42 @@ export const chapter5: Chapter = {
       "question": "Assigning 3 distinct roles to 3 of 5 people gives the same count as choosing an unordered committee of 3.",
       "answer": false,
       "explanation": "Distinct roles make order matter: P(5,3) = 60, while C(5,3) = 10."
+    },
+    {
+      "id": "q5-18",
+      "question": "There are 6 onto functions from a 3-element set to a 2-element set.",
+      "answer": true,
+      "explanation": "Dùng bù trừ: 2³ − C(2,1)1³ + C(2,2)0³ = 8−2 = 6."
+    },
+    {
+      "id": "q5-19",
+      "question": "There exists an onto function from a 2-element set to a 3-element set.",
+      "answer": false,
+      "explanation": "m = 2 < n = 3: không đủ phần tử nguồn để phủ hết tập đích."
+    },
+    {
+      "id": "q5-20",
+      "question": "The number of onto functions from a 3-element set to a 3-element set is 27.",
+      "answer": false,
+      "explanation": "Khi hai tập hữu hạn cùng số phần tử, toàn ánh cũng là song ánh: 3! = 6. Số 27 = 3³ đếm mọi hàm, chưa yêu cầu toàn ánh."
+    },
+    {
+      "id": "q5-21",
+      "question": "There are 24 bijections between two sets with 4 elements each.",
+      "answer": true,
+      "explanation": "Hai tập cùng 4 phần tử: số song ánh là 4! = 24."
+    },
+    {
+      "id": "q5-22",
+      "question": "A bijection can exist between a 3-element set and a 5-element set.",
+      "answer": false,
+      "explanation": "Song ánh giữa hai tập hữu hạn cần m = n; ở đây 3 ≠ 5 nên có 0 hàm."
+    },
+    {
+      "id": "q5-23",
+      "question": "An injective function between two finite sets of the same size is also surjective.",
+      "answer": true,
+      "explanation": "m ảnh phân biệt trong tập đích có đúng m phần tử sẽ dùng hết tập đích. Hàm vừa đơn ánh vừa toàn ánh là song ánh."
     }
   ]
 };

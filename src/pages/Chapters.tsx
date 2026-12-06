@@ -2,16 +2,17 @@ import { chapters } from '../data/chapters';
 import ChapterCard from '../components/ChapterCard';
 import { BookOpen, Search } from 'lucide-react';
 import { useState } from 'react';
+import { normalizeSearchText } from '../utils/search';
 
 const Chapters = () => {
     const [searchTerm, setSearchTerm] = useState('');
 
-    const filteredChapters = chapters.filter(
-        (chapter) =>
-            chapter.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            chapter.titleVi.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            chapter.description.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+    const normalizedQuery = normalizeSearchText(searchTerm);
+    const filteredChapters = chapters.filter(chapter => normalizeSearchText([
+        chapter.title, chapter.titleVi, chapter.description,
+        `Chapter ${chapter.number}`, `Chapter${chapter.number}`,
+        `Chương ${chapter.number}`, `Chương${chapter.number}`,
+    ].join(' ')).includes(normalizedQuery));
 
     return (
         <div className="min-h-screen py-12">
@@ -34,7 +35,8 @@ const Chapters = () => {
                         <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                         <input
                             type="text"
-                            placeholder="Tìm kiếm chương..."
+                            placeholder="Tìm theo tên hoặc số chương..."
+                            aria-label="Tìm chương theo tên hoặc số"
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                             className="w-full pl-12 pr-4 py-3 bg-white dark:bg-white/5 border border-gray-300 dark:border-white/10 rounded-xl text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:border-primary-500 dark:focus:border-primary-500/50 focus:ring-2 focus:ring-primary-500/20 transition-all"
@@ -44,7 +46,7 @@ const Chapters = () => {
 
                 {/* Chapters Grid */}
                 {filteredChapters.length > 0 ? (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-6">
                         {filteredChapters.map((chapter, index) => (
                             <ChapterCard key={chapter.id} chapter={chapter} index={index} />
                         ))}

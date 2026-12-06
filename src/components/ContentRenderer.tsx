@@ -127,7 +127,7 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
                     </div>
                 );
 
-            case 'formula':
+            case 'formula': {
                 const formulaItems = Array.isArray(block.content)
                     ? block.content
                     : (block.content as string).split('|').map(s => s.trim()).filter(Boolean);
@@ -150,7 +150,9 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
                     </div>
                 );
 
-            case 'theorem':
+            }
+
+            case 'theorem': {
                 const theoremItems = Array.isArray(block.content)
                     ? block.content
                     : (block.content as string).split('|').map(s => s.trim()).filter(Boolean);
@@ -159,7 +161,7 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
                     <div key={index} className="theorem-box mb-4">
                         <div className="flex items-start space-x-3">
                             <BookOpen className="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5" />
-                            <div className="flex-1">
+                            <div className="flex-1 min-w-0">
                                 {block.title && (
                                     <h4 className="text-primary-700 dark:text-primary-300 font-semibold mb-2">{block.title}</h4>
                                 )}
@@ -180,7 +182,9 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
                     </div>
                 );
 
-            case 'note':
+            }
+
+            case 'note': {
                 const noteItems = Array.isArray(block.content)
                     ? block.content
                     : (block.content as string).split('|').map(s => s.trim()).filter(Boolean);
@@ -189,17 +193,25 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
                     <div key={index} className="note-box mb-4">
                         <div className="flex items-start space-x-3">
                             <Lightbulb className="w-5 h-5 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
-                            <div className="flex-1">
+                            <div className="flex-1 min-w-0">
                                 {block.title && (
                                     <h4 className="text-amber-700 dark:text-amber-300 font-semibold mb-2">{block.title}</h4>
                                 )}
                                 {noteItems.length > 1 ? (
-                                    <div className="space-y-1">
-                                        {noteItems.map((item, i) => (
-                                            <div key={i} className="text-gray-700 dark:text-gray-300 text-sm whitespace-pre-line">
-                                                {item.startsWith('•') ? item : `• ${item}`}
-                                            </div>
-                                        ))}
+                                    <div className="space-y-4 text-sm leading-6">
+                                        {noteItems.map((item, i) => {
+                                            const [heading, ...details] = item.replace(/^•\s*/, '').split('\n');
+                                            return (
+                                                <div key={i}>
+                                                    <div className={details.length > 0 ? 'font-semibold text-gray-800 dark:text-gray-200' : 'text-gray-700 dark:text-gray-300'}>{heading}</div>
+                                                    {details.length > 0 && (
+                                                        <div className="mt-1.5 space-y-1 pl-3 border-l-2 border-amber-200 dark:border-amber-800 text-gray-600 dark:text-gray-400">
+                                                            {details.map((detail, j) => <div key={j} className="whitespace-pre-wrap break-words">{detail}</div>)}
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            );
+                                        })}
                                     </div>
                                 ) : (
                                     <p className="text-gray-700 dark:text-gray-300 whitespace-pre-line">{block.content as string}</p>
@@ -209,18 +221,27 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
                     </div>
                 );
 
-            case 'example':
+            }
+
+            case 'example': {
                 const exampleContent = block.content as string | string[];
 
                 return (
                     <div key={index} className="example-box mb-4">
                         <div className="flex items-start space-x-3">
                             <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400 flex-shrink-0 mt-0.5" />
-                            <div className="flex-1">
+                            <div className="flex-1 min-w-0">
                                 {block.title && (
                                     <h4 className="text-green-700 dark:text-green-300 font-semibold mb-1">{block.title}</h4>
                                 )}
-                                {hasExampleMarkers(exampleContent) ? (
+                                {typeof exampleContent === 'string' && exampleContent.startsWith('Procedure ') ? (
+                                    <div className="mt-3">
+                                        <pre className="overflow-x-auto rounded-lg bg-white/60 dark:bg-gray-950/30 p-4 text-sm leading-7 text-gray-800 dark:text-gray-200"><code>{exampleContent.split('\n\n')[0]}</code></pre>
+                                        {exampleContent.split('\n\n').slice(1).map((paragraph, i) => (
+                                            <p key={i} className="mt-3 text-sm leading-6 text-gray-600 dark:text-gray-400 whitespace-pre-wrap">{paragraph}</p>
+                                        ))}
+                                    </div>
+                                ) : hasExampleMarkers(exampleContent) ? (
                                     renderExampleItems(exampleContent)
                                 ) : (Array.isArray(exampleContent) || exampleContent.includes('|')) ? (
                                     renderSimpleList(exampleContent)
@@ -231,6 +252,8 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
                         </div>
                     </div>
                 );
+
+            }
 
             case 'list':
                 return (
@@ -244,7 +267,7 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
                     </ul>
                 );
 
-            case 'table':
+            case 'table': {
                 const tableData = block.content as TableData;
                 return (
                     <div key={index} className="mb-4 overflow-x-auto">
@@ -252,11 +275,15 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
                             <div className="mb-3">
                                 <div className="text-gray-700 dark:text-gray-300 font-semibold flex items-start text-sm">
                                     <Info className="w-4 h-4 mr-2 mt-0.5 text-primary-600 dark:text-primary-400 flex-shrink-0" />
-                                    <div className="whitespace-pre-line">{block.title}</div>
+                                    <div className="space-y-2 leading-6">
+                                        {block.title.split('\n').map((line, i) => (
+                                            <div key={i} className={i === 0 ? 'font-semibold' : 'font-normal text-gray-600 dark:text-gray-400'}>{line}</div>
+                                        ))}
+                                    </div>
                                 </div>
                             </div>
                         )}
-                        <table className="truth-table">
+                        <table className={`truth-table ${tableData.headers.includes('Formula') ? 'formula-reference-table' : ''}`}>
                             <thead>
                                 <tr>
                                     {tableData.headers.map((header, i) => (
@@ -299,6 +326,8 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
                         </table>
                     </div>
                 );
+
+            }
 
             case 'image':
                 return (

@@ -1448,5 +1448,314 @@ export const knowledgeExercises: KnowledgeExercise[] = [
         "text": "Số học ít nhất một môn là |M ∪ P| = 40 − 8 = 32. Từ |M ∪ P| = |M| + |P| − |M ∩ P| suy ra |M ∩ P| = 25 + 20 − 32 = 13."
       }
     ]
+  },
+  {
+    "id": 63,
+    "chapterId": 5,
+    "title": "Sum rule",
+    "prompt": "A club has 18 juniors and 14 seniors, and nobody is in both groups. In how many ways can one member be chosen as the club representative?",
+    "options": [
+      "252",
+      "32",
+      "4",
+      "14"
+    ],
+    "answer": "B",
+    "explanation": [
+      {
+        "type": "text",
+        "text": "Chọn một người từ một trong hai nhóm rời nhau thì dùng quy tắc cộng: 18 + 14 = 32. A là 18 · 14 (số cách chọn một cặp, dùng quy tắc nhân), C là hiệu 18 − 14."
+      }
+    ]
+  },
+  {
+    "id": 64,
+    "chapterId": 5,
+    "title": "Product rule",
+    "prompt": "A set menu consists of one appetizer, one main course and one dessert. There are 5 appetizers, 4 main courses and 3 desserts. How many different set menus are possible?",
+    "options": [
+      "12",
+      "20",
+      "60",
+      "15"
+    ],
+    "answer": "C",
+    "explanation": [
+      {
+        "type": "text",
+        "text": "Ba lựa chọn độc lập nối tiếp nhau nên nhân: 5 · 4 · 3 = 60. A là tổng 5 + 4 + 3 (nhầm với quy tắc cộng), B và D chỉ nhân hai trong ba số."
+      }
+    ]
+  },
+  {
+    "id": 65,
+    "chapterId": 5,
+    "title": "Inclusion–exclusion: neither",
+    "prompt": "In a survey of 120 people, 70 like tea, 65 like coffee and 30 like both. How many people like neither?",
+    "options": [
+      "15",
+      "35",
+      "55",
+      "105"
+    ],
+    "answer": "A",
+    "explanation": [
+      {
+        "type": "text",
+        "text": "Số người thích ít nhất một loại: |T ∪ C| = 70 + 65 − 30 = 105. Số người không thích loại nào: 120 − 105 = 15. D là số người thích ít nhất một loại, chưa trừ ra khỏi 120."
+      }
+    ]
+  },
+  {
+    "id": 66,
+    "chapterId": 5,
+    "title": "Counting multiples",
+    "prompt": "How many positive integers not exceeding 2026 are divisible by 7?",
+    "options": [
+      "290",
+      "288",
+      "286",
+      "289"
+    ],
+    "answer": "D",
+    "explanation": [
+      {
+        "type": "text",
+        "text": "Số bội của 7 không vượt quá n là ⌊n/7⌋: ⌊2026/7⌋ = ⌊289,43…⌋ = 289 (kiểm tra: 7 · 289 = 2023 ≤ 2026 còn 7 · 290 = 2030 > 2026). A là kết quả làm tròn lên."
+      }
+    ]
+  },
+  {
+    "id": 67,
+    "chapterId": 5,
+    "title": "Counting multiples in an interval",
+    "prompt": "How many three-digit positive integers (100 to 999) are divisible by 7?",
+    "options": [
+      "142",
+      "128",
+      "129",
+      "127"
+    ],
+    "answer": "B",
+    "explanation": [
+      {
+        "type": "text",
+        "text": "Đếm các bội của 7 từ 1 đến 999 rồi trừ các bội từ 1 đến 99: ⌊999/7⌋ − ⌊99/7⌋ = 142 − 14 = 128. A quên trừ các số có ít hơn ba chữ số. C và D lệch một đơn vị do xử lý sai cận."
+      }
+    ]
+  },
+  {
+    "id": 68,
+    "chapterId": 5,
+    "title": "Divisible by either number",
+    "prompt": "How many positive integers not exceeding 500 are divisible by 6 or by 15?",
+    "options": [
+      "116",
+      "99",
+      "100",
+      "83"
+    ],
+    "answer": "C",
+    "explanation": [
+      {
+        "type": "text",
+        "text": "Bao hàm – loại trừ. Chia hết cho cả 6 và 15 nghĩa là chia hết cho BCNN(6, 15) = 30."
+      },
+      {
+        "type": "text",
+        "text": "|A| = ⌊500/6⌋  = 83   (chia hết cho 6)\n|B| = ⌊500/15⌋ = 33   (chia hết cho 15)\n|A ∩ B| = ⌊500/30⌋ = 16\n|A ∪ B| = 83 + 33 − 16 = 100"
+      },
+      {
+        "type": "text",
+        "text": "A = 83 + 33 quên trừ phần chung; D chỉ đếm bội của 6."
+      }
+    ]
+  },
+  {
+    "id": 69,
+    "chapterId": 5,
+    "title": "Divisible by one but not the other",
+    "prompt": "How many positive integers not exceeding 300 are divisible by 6 but not by 9?",
+    "options": [
+      "34",
+      "50",
+      "16",
+      "66"
+    ],
+    "answer": "A",
+    "explanation": [
+      {
+        "type": "text",
+        "text": "Số chia hết cho 6 là ⌊300/6⌋ = 50. Trong đó, các số cũng chia hết cho 9 là các số chia hết cho BCNN(6, 9) = 18, có ⌊300/18⌋ = 16 số. Vậy đáp án là 50 − 16 = 34. B chưa loại các số chia hết cho 9, D cộng thay vì trừ."
+      }
+    ]
+  },
+  {
+    "id": 70,
+    "chapterId": 5,
+    "title": "Bit strings with fixed positions",
+    "prompt": "How many bit strings of length 10 start with 11 and end with 0?",
+    "options": [
+      "1024",
+      "256",
+      "64",
+      "128"
+    ],
+    "answer": "D",
+    "explanation": [
+      {
+        "type": "text",
+        "text": "Ba bit đã cố định (hai bit đầu và bit cuối), còn 10 − 3 = 7 bit tự do, mỗi bit 2 lựa chọn: 2⁷ = 128."
+      }
+    ]
+  },
+  {
+    "id": 71,
+    "chapterId": 5,
+    "title": "Bit strings: inclusion–exclusion",
+    "prompt": "How many bit strings of length 8 start with 1 or end with 01?",
+    "options": [
+      "192",
+      "160",
+      "128",
+      "32"
+    ],
+    "answer": "B",
+    "explanation": [
+      {
+        "type": "text",
+        "text": "Gọi A: chuỗi bắt đầu bằng 1; B: chuỗi kết thúc bằng 01."
+      },
+      {
+        "type": "text",
+        "text": "|A|     = 2⁷ = 128   (cố định 1 bit)\n|B|     = 2⁶ = 64    (cố định 2 bit)\n|A ∩ B| = 2⁵ = 32    (cố định 3 bit)\n|A ∪ B| = 128 + 64 − 32 = 160"
+      },
+      {
+        "type": "text",
+        "text": "A = 128 + 64 quên trừ phần chung; D chỉ là |A ∩ B|."
+      }
+    ]
+  },
+  {
+    "id": 72,
+    "chapterId": 5,
+    "title": "Counting functions",
+    "prompt": "How many functions are there from a set with 4 elements to a set with 3 elements?",
+    "options": [
+      "64",
+      "12",
+      "81",
+      "24"
+    ],
+    "answer": "C",
+    "explanation": [
+      {
+        "type": "text",
+        "text": "Mỗi trong 4 phần tử của tập nguồn có 3 lựa chọn ảnh, các lựa chọn độc lập nên có 3⁴ = 81 hàm. A = 4³ là nhầm vai trò hai tập, B = 4 · 3, D = 4!."
+      }
+    ]
+  },
+  {
+    "id": 73,
+    "chapterId": 5,
+    "title": "Counting injective functions",
+    "prompt": "How many one-to-one functions are there from a set with 3 elements to a set with 6 elements?",
+    "options": [
+      "120",
+      "216",
+      "18",
+      "720"
+    ],
+    "answer": "A",
+    "explanation": [
+      {
+        "type": "text",
+        "text": "Phần tử thứ nhất có 6 lựa chọn ảnh, phần tử thứ hai còn 5 (khác ảnh trước), phần tử thứ ba còn 4: 6 · 5 · 4 = 120. B = 6³ là số hàm bất kỳ (cho phép trùng ảnh), không phải hàm đơn ánh."
+      }
+    ]
+  },
+  {
+    "id": 74,
+    "chapterId": 5,
+    "title": "Impossible injection",
+    "prompt": "How many one-to-one functions are there from a set with 6 elements to a set with 4 elements?",
+    "options": [
+      "360",
+      "4096",
+      "24",
+      "0"
+    ],
+    "answer": "D",
+    "explanation": [
+      {
+        "type": "text",
+        "text": "Một hàm đơn ánh cần các ảnh đôi một khác nhau, nhưng tập đích chỉ có 4 phần tử cho 6 phần tử nguồn, nên theo nguyên lý chuồng bồ câu không tồn tại hàm đơn ánh. Khi m > n, số hàm đơn ánh bằng 0; công thức n!/(n−m)! chỉ áp dụng khi m ≤ n. B = 4⁶ là số hàm bất kỳ."
+      }
+    ]
+  },
+  {
+    "id": 75,
+    "chapterId": 5,
+    "title": "Sum and product rules",
+    "prompt": "A password is either one letter followed by two digits, or two letters followed by one digit. There are 26 letters and 10 digits, and repetition is allowed. How many passwords are possible?",
+    "options": [
+      "6,760",
+      "9,360",
+      "2,600",
+      "676,000"
+    ],
+    "answer": "B",
+    "explanation": [
+      {
+        "type": "text",
+        "text": "Hai dạng mật khẩu rời nhau nên dùng quy tắc cộng; mỗi dạng dùng quy tắc nhân:"
+      },
+      {
+        "type": "text",
+        "text": "Dạng 1: 26 · 10 · 10 = 2,600\nDạng 2: 26 · 26 · 10 = 6,760\nTổng:   2,600 + 6,760 = 9,360"
+      },
+      {
+        "type": "text",
+        "text": "A và C chỉ tính một dạng."
+      }
+    ]
+  },
+  {
+    "id": 76,
+    "chapterId": 5,
+    "title": "License plates with repetition",
+    "prompt": "A license plate has three letters followed by three digits. Letters and digits may repeat. How many plates are possible?",
+    "options": [
+      "17,576",
+      "1,000,000",
+      "17,576,000",
+      "15,600,000"
+    ],
+    "answer": "C",
+    "explanation": [
+      {
+        "type": "text",
+        "text": "26³ · 10³ = 17,576 · 1,000 = 17,576,000. A chỉ tính phần chữ, B chỉ tính phần số. D là kết quả khi chữ cái không được lặp (26 · 25 · 24 · 1000), trái với đề."
+      }
+    ]
+  },
+  {
+    "id": 77,
+    "chapterId": 5,
+    "title": "Subsets containing a fixed element",
+    "prompt": "How many subsets of a 9-element set contain a particular element x?",
+    "options": [
+      "256",
+      "512",
+      "128",
+      "9"
+    ],
+    "answer": "A",
+    "explanation": [
+      {
+        "type": "text",
+        "text": "Mỗi tập con tương ứng một chuỗi bit độ dài 9 (bit thứ i bằng 1 nếu phần tử thứ i thuộc tập). Tập con chứa x thì bit của x cố định bằng 1, còn 8 bit còn lại tự do: 2⁸ = 256. B = 2⁹ là tổng số tập con (kể cả không chứa x)."
+      }
+    ]
   }
 ];

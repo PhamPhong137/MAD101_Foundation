@@ -20,32 +20,50 @@ export const chapter3: Chapter = {
         {
           type: 'theorem',
           title: 'Properties of Algorithms',
-          content: 'Input: Has input values from a specified set | Output: Produces output values (solutions) | Definiteness: Steps must be defined precisely | Correctness: Should produce correct output | Finiteness: Should produce output after finite steps | Effectiveness: Each step can be performed exactly in finite time | Generality: Applicable for all problems of desired form'
+          content: [
+            'Input: Has input values from a specified set',
+            'Output: Produces output values (solutions)',
+            'Definiteness: Steps must be defined precisely',
+            'Correctness: Should produce correct output',
+            'Finiteness: Should produce output after finite steps',
+            'Effectiveness: Each step can be performed exactly in finite time',
+            'Generality: Applicable for all problems of desired form'
+          ]
         },
         {
           type: 'example',
           title: 'Finding Maximum Element',
-          content: 'Procedure Max(a₁, a₂, ..., aₙ: integers)\n  max := a₁\n  for i := 2 to n\n    if max < aᵢ then max := aᵢ\n  return max\n\nComplexity: 2(n-1) + 1 = 2n - 1 = O(n) comparisons'
+          content: [
+            'Procedure Max(a₁, a₂, ..., aₙ: integers)\n  max := a₁\n  for i := 2 to n\n    if max < aᵢ then max := aᵢ\n  return max\n\nComplexity: 2(n-1) + 1 = 2n - 1 = O(n) comparisons'
+          ]
         },
         {
           type: 'example',
           title: 'Linear Search',
-          content: 'Procedure LinearSearch(a₁, ..., aₙ: distinct integers, x: integer)\n  i := 1\n  while (i ≤ n) and (x ≠ aᵢ)\n    i := i + 1\n  if i ≤ n then location := i\n  else location := 0\n\nComplexity: O(n) - worst case when x not found or at end'
+          content: [
+            'Procedure LinearSearch(a₁, ..., aₙ: distinct integers, x: integer)\n  i := 1\n  while (i ≤ n) and (x ≠ aᵢ)\n    i := i + 1\n  if i ≤ n then location := i\n  else location := 0\n\nComplexity: O(n) - worst case when x not found or at end'
+          ]
         },
         {
           type: 'example',
           title: 'Binary Search',
-          content: 'Procedure BinarySearch(a₁ < a₂ < ... < aₙ, x: integers)\n  i := 1, j := n\n  while (i < j)\n    m := ⌊(i + j)/2⌋\n    if x > aₘ then i := m + 1\n    else j := m\n  if x = aᵢ then location := i\n  else location := 0\n\nComplexity: O(log n) - much better than linear search!'
+          content: [
+            'Procedure BinarySearch(a₁ < a₂ < ... < aₙ, x: integers)\n  i := 1, j := n\n  while (i < j)\n    m := ⌊(i + j)/2⌋\n    if x > aₘ then i := m + 1\n    else j := m\n  if x = aᵢ then location := i\n  else location := 0\n\nComplexity: O(log n) - much better than linear search!'
+          ]
         },
         {
           type: 'example',
           title: 'Bubble Sort',
-          content: 'Procedure BubbleSort(a₁, a₂, ..., aₙ: integers)\n  for i := 1 to n-1\n    for j := 1 to n-i\n      if aⱼ > aⱼ₊₁ then swap(aⱼ, aⱼ₊₁)\n\nComplexity: O(n²)'
+          content: [
+            'Procedure BubbleSort(a₁, a₂, ..., aₙ: integers)\n  for i := 1 to n-1\n    for j := 1 to n-i\n      if aⱼ > aⱼ₊₁ then swap(aⱼ, aⱼ₊₁)\n\nComplexity: O(n²)'
+          ]
         },
         {
           type: 'example',
           title: 'Insertion Sort',
-          content: 'Procedure InsertionSort(a₁, a₂, ..., aₙ: integers)\n  for j := 2 to n\n    i := 1\n    while aⱼ > aᵢ\n      i := i + 1\n    m := aⱼ\n    k := j\n    while k > i\n      aₖ := aₖ₋₁\n      k := k - 1\n    aᵢ := m\n\nComplexity: O(n²)'
+          content: [
+            'Procedure InsertionSort(a₁, a₂, ..., aₙ: integers)\n  for j := 2 to n\n    i := 1\n    while aⱼ > aᵢ\n      i := i + 1\n    m := aⱼ\n    k := j\n    while k > i\n      aₖ := aₖ₋₁\n      k := k - 1\n    aᵢ := m\n\nComplexity: O(n²)'
+          ]
         }
       ]
     },
@@ -59,17 +77,26 @@ export const chapter3: Chapter = {
         },
         {
           type: 'formula',
-          content: 'lim(n→∞) nᵏ/log n = ∞ | lim(n→∞) aⁿ/nᵏ = ∞ | lim(n→∞) n!/aⁿ = ∞'
+          content: [
+            'lim(n→∞) nᵏ/log n = ∞',
+            'lim(n→∞) aⁿ/nᵏ = ∞',
+            'lim(n→∞) n!/aⁿ = ∞'
+          ]
         },
         {
           type: 'theorem',
           title: 'Big-O Definition',
-          content: 'f(x) is O(g(x)) if there exists a constant C such that |f(x)| ≤ C|g(x)| for all x large enough (x > k for some k).'
+          content: [
+            'f(x) is O(g(x)) if there exists a constant C such that |f(x)| ≤ C|g(x)| for all x large enough (x > k for some k).'
+          ]
         },
         {
           type: 'example',
           title: 'Example: Polynomial',
-          content: '(a) Show that x⁵ - 2x² + 7 is O(x⁵): Choose C = 1, then for x > 2: x⁵ - 2x² + 7 ≤ x⁵ ✓ | (b) x⁵ - 2x² + 7 is NOT O(x⁴): The ratio grows without bound'
+          content: [
+            '(a) Show that x⁵ - 2x² + 7 is O(x⁵): Choose C = 1, then for x > 2: x⁵ - 2x² + 7 ≤ x⁵ ✓',
+            '(b) x⁵ - 2x² + 7 is NOT O(x⁴): The ratio grows without bound'
+          ]
         },
         {
           type: 'theorem',
@@ -79,22 +106,36 @@ export const chapter3: Chapter = {
         {
           type: 'theorem',
           title: 'Theorem 2',
-          content: 'If f₁(x) is O(g₁(x)) and f₂(x) is O(g₂(x)), then: | • f₁(x) + f₂(x) is O(max(g₁(x), g₂(x))) | • f₁(x)·f₂(x) is O(g₁(x)·g₂(x))'
+          content: [
+            'If f₁(x) is O(g₁(x)) and f₂(x) is O(g₂(x)), then:',
+            'f₁(x) + f₂(x) is O(max(g₁(x), g₂(x)))',
+            'f₁(x)·f₂(x) is O(g₁(x)·g₂(x))'
+          ]
         },
         {
           type: 'example',
           title: 'Example: Big-O Estimates',
-          content: '(a) n² log n + 3n² + 5 = O(n² log n) | (b) (n³ + 2n)(n! + n²5ⁿ) = O(n³·n!) = O(n·n!)'
+          content: [
+            '(a) n² log n + 3n² + 5 = O(n² log n)',
+            '(b) (n³ + 2n)(n! + n²5ⁿ) = O(n³·n!) = O(n·n!)'
+          ]
         },
         {
           type: 'theorem',
           title: 'Big-Theta (Θ)',
-          content: 'f(x) is Θ(g(x)) if f(x) is O(g(x)) AND g(x) is O(f(x)). | Equivalently: C₁|g(x)| ≤ |f(x)| ≤ C₂|g(x)| for all x large enough. | Note: If f(x) is Θ(g(x)) then g(x) is also Θ(f(x))'
+          content: [
+            'f(x) is Θ(g(x)) if f(x) is O(g(x)) AND g(x) is O(f(x)).',
+            'Equivalently: C₁|g(x)| ≤ |f(x)| ≤ C₂|g(x)| for all x large enough.',
+            'Note: If f(x) is Θ(g(x)) then g(x) is also Θ(f(x))'
+          ]
         },
         {
           type: 'example',
           title: 'Example: Big-Theta',
-          content: '(a) Show that 2x³ + x² + 3 is Θ(x³): Need C₁x³ ≤ 2x³ + x² + 3 ≤ C₂x³. Choose C₁ = 1, C₂ = 3 for x ≥ 2 ✓ | (b) Is x² log x + 3x + 1 big-theta of x³? NO, because x² log x grows slower than x³'
+          content: [
+            '(a) Show that 2x³ + x² + 3 is Θ(x³): Need C₁x³ ≤ 2x³ + x² + 3 ≤ C₂x³. Choose C₁ = 1, C₂ = 3 for x ≥ 2 ✓',
+            '(b) Is x² log x + 3x + 1 big-theta of x³? NO, because x² log x grows slower than x³'
+          ]
         }
       ]
     },
@@ -104,7 +145,10 @@ export const chapter3: Chapter = {
       content: [
         {
           type: 'text',
-          content: 'Space complexity: Computer memory required | Time complexity: Time required (measured by number of operations)'
+          content: [
+            'Space complexity: Computer memory required',
+            'Time complexity: Time required (measured by number of operations)'
+          ]
         },
         {
           type: 'table',
@@ -147,37 +191,66 @@ export const chapter3: Chapter = {
         {
           type: 'theorem',
           title: 'Division',
-          content: 'Let a, b be integers with a ≠ 0. We say a divides b (notation: a | b) if there is an integer m such that b = am.'
+          content: [
+            'Let a, b be integers with a ≠ 0. We say a divides b (notation: a | b) if there is an integer m such that b = am.'
+          ]
         },
         {
           type: 'theorem',
           title: 'Properties of Divisibility',
-          content: 'Let a, b, c be integers: | • If a | b and a | c then a | (b + c) | • If a | b then a | bc for all c | • If a | b and b | c then a | c'
+          content: [
+            'Let a, b, c be integers:',
+            'If a | b and a | c, then a | (b + c).',
+            'If a | b, then a | bc for every integer c.',
+            'If a | b and b | c, then a | c.'
+          ]
         },
         {
           type: 'theorem',
           title: 'The Division Algorithm',
-          content: 'Let a be an integer and d a positive integer. Then there are unique integers q and r with 0 ≤ r < d such that a = dq + r. | • a: dividend | • d: divisor | • q: quotient (q = a div d) | • r: remainder (r = a mod d)'
+          content: [
+            'Let a be an integer and d a positive integer. Then there are unique integers q and r with 0 ≤ r < d such that a = dq + r.',
+            'a: dividend',
+            'd: divisor',
+            'q: quotient (q = a div d)',
+            'r: remainder (r = a mod d)'
+          ]
         },
         {
           type: 'example',
           title: 'Example: Division',
-          content: '(a) -23 divided by 7: -23 = 7(-4) + 5, so q = -4, r = 5 | (b) -125 divided by 11: -125 = 11(-12) + 7, so q = -12, r = 7'
+          content: [
+            '(a) -23 divided by 7: -23 = 7(-4) + 5, so q = -4, r = 5',
+            '(b) -125 divided by 11: -125 = 11(-12) + 7, so q = -12, r = 7'
+          ]
         },
         {
           type: 'theorem',
           title: 'Modular Arithmetic',
-          content: 'a ≡ b (mod m) if they have the same remainders when divided by m. | Equivalently: a ≡ b (mod m) ⟺ a - b ≡ 0 (mod m) ⟺ a = b + km for some integer k'
+          content: [
+            'a ≡ b (mod m) if they have the same remainders when divided by m.',
+            'Equivalently: a ≡ b (mod m) ⟺ a - b ≡ 0 (mod m) ⟺ a = b + km for some integer k'
+          ]
         },
         {
           type: 'theorem',
           title: 'Properties of Congruences',
-          content: 'If a ≡ b (mod m) and c ≡ d (mod m) then: | • a + c ≡ b + d (mod m) | • ac ≡ bd (mod m)'
+          content: [
+            'If a ≡ b (mod m) and c ≡ d (mod m) then:',
+            'a + c ≡ b + d (mod m)',
+            'ac ≡ bd (mod m)'
+          ]
         },
         {
           type: 'example',
           title: 'Application: Pseudorandom Numbers',
-          content: 'Linear congruential method: xₙ = axₙ₋₁ + c (mod m) | • m: modulus | • a: multiplier | • c: increment | • x₀: seed'
+          content: [
+            'Linear congruential method: xₙ = axₙ₋₁ + c (mod m)',
+            'm: modulus',
+            'a: multiplier',
+            'c: increment',
+            'x₀: seed'
+          ]
         }
       ]
     },
@@ -188,7 +261,10 @@ export const chapter3: Chapter = {
         {
           type: 'theorem',
           title: 'Prime Numbers',
-          content: 'A positive integer p > 1 is prime if its only positive factors are 1 and p. | An integer > 1 that is not prime is composite.'
+          content: [
+            'A positive integer p > 1 is prime if its only positive factors are 1 and p.',
+            'An integer > 1 that is not prime is composite.'
+          ]
         },
         {
           type: 'theorem',
@@ -203,7 +279,14 @@ export const chapter3: Chapter = {
         {
           type: 'theorem',
           title: 'GCD and LCM',
-          content: 'Let a, b be integers (not both 0). | • gcd(a, b): greatest common divisor | • lcm(a, b): least common multiple | If a = p₁^a₁ p₂^a₂ ... pₙ^aₙ and b = p₁^b₁ p₂^b₂ ... pₙ^bₙ then: | • gcd(a, b) = p₁^min(a₁,b₁) p₂^min(a₂,b₂) ... pₙ^min(aₙ,bₙ) | • lcm(a, b) = p₁^max(a₁,b₁) p₂^max(a₂,b₂) ... pₙ^max(aₙ,bₙ)'
+          content: [
+            'Let a, b be integers (not both 0).',
+            'gcd(a, b): greatest common divisor',
+            'lcm(a, b): least common multiple',
+            'If a = p₁^a₁ p₂^a₂ ... pₙ^aₙ and b = p₁^b₁ p₂^b₂ ... pₙ^bₙ then:',
+            'gcd(a, b) = p₁^min(a₁,b₁) p₂^min(a₂,b₂) ... pₙ^min(aₙ,bₙ)',
+            'lcm(a, b) = p₁^max(a₁,b₁) p₂^max(a₂,b₂) ... pₙ^max(aₙ,bₙ)'
+          ]
         },
         {
           type: 'theorem',
@@ -213,7 +296,10 @@ export const chapter3: Chapter = {
         {
           type: 'theorem',
           title: 'Relatively Prime',
-          content: 'Two integers a, b are relatively prime if gcd(a, b) = 1. | A set of integers is pairwise relatively prime if any two integers in the set are relatively prime.'
+          content: [
+            'Two integers a, b are relatively prime if gcd(a, b) = 1.',
+            'A set of integers is pairwise relatively prime if any two integers in the set are relatively prime.'
+          ]
         }
       ]
     },
@@ -224,7 +310,11 @@ export const chapter3: Chapter = {
         {
           type: 'theorem',
           title: 'Base b Representation',
-          content: 'Let b > 1 be an integer. Any positive integer n can be expressed uniquely as: | n = aₖbᵏ + aₖ₋₁bᵏ⁻¹ + ... + a₀ | where 0 ≤ aᵢ < b. Notation: n = (aₖaₖ₋₁...a₀)ᵦ'
+          content: [
+            'Let b > 1 be an integer. Any positive integer n can be expressed uniquely as:',
+            'n = aₖbᵏ + aₖ₋₁bᵏ⁻¹ + ... + a₀',
+            'where 0 ≤ aᵢ < b. Notation: n = (aₖaₖ₋₁...a₀)ᵦ'
+          ]
         },
         {
           type: 'table',
@@ -242,17 +332,28 @@ export const chapter3: Chapter = {
         {
           type: 'example',
           title: 'Example: Base Conversion',
-          content: '(a) Find binary expansion of 35: 35 = 32 + 2 + 1 = 2⁵ + 2¹ + 2⁰ = (100011)₂ | (b) Convert (132)₅ to hexadecimal: (132)₅ = 1·25 + 3·5 + 2 = 42₁₀ = (2A)₁₆'
+          content: [
+            '(a) Find binary expansion of 35: 35 = 32 + 2 + 1 = 2⁵ + 2¹ + 2⁰ = (100011)₂',
+            '(b) Convert (132)₅ to hexadecimal: (132)₅ = 1·25 + 3·5 + 2 = 42₁₀ = (2A)₁₆'
+          ]
         },
         {
           type: 'theorem',
           title: 'Euclidean Algorithm',
-          content: 'Let a > b be positive integers. Put r = a mod b. Then gcd(a, b) = gcd(b, r). | Procedure GCD(a, b: positive integers)\n  x := a, y := b\n  while y ≠ 0\n    r := x mod y\n    x := y\n    y := r\n  return x'
+          content: [
+            'Let a > b be positive integers. Put r = a mod b. Then gcd(a, b) = gcd(b, r).',
+            'Procedure GCD(a, b: positive integers)\n  x := a, y := b\n  while y ≠ 0\n    r := x mod y\n    x := y\n    y := r\n  return x'
+          ]
         },
         {
           type: 'example',
           title: 'Modular Exponentiation',
-          content: 'Problem: Compute bⁿ mod m efficiently. | Example: Compute 3⁷¹ mod 13 | Write 71 = (1000111)₂ | Use repeated squaring: 3¹ ≡ 3, 3² ≡ 9, 3⁴ ≡ 81 ≡ 3, 3⁸ ≡ 9, ... (mod 13)'
+          content: [
+            'Problem: Compute bⁿ mod m efficiently.',
+            'Example: Compute 3⁷¹ mod 13',
+            'Write 71 = (1000111)₂',
+            'Use repeated squaring: 3¹ ≡ 3, 3² ≡ 9, 3⁴ ≡ 81 ≡ 3, 3⁸ ≡ 9, ... (mod 13)'
+          ]
         }
       ]
     }

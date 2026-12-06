@@ -21,7 +21,9 @@ export const chapter2: Chapter = {
         {
           type: 'text',
           title: 'Cardinality',
-          content: 'The cardinality of the set A is the number of distinct elements of A, denoted by |A|. The empty set, denoted by Ø, is the set whose cardinality is 0.'
+          content: [
+            'The cardinality of the set A is the number of distinct elements of A, denoted by |A|. The empty set, denoted by Ø, is the set whose cardinality is 0.'
+          ]
         },
         {
           type: 'example',

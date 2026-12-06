@@ -48,13 +48,25 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
             : content.split('|').map(s => s.trim()).filter(Boolean);
 
         return (
-            <div className="space-y-1">
-                {items.map((item, i) => (
-                    <div key={i} className="flex items-start">
-                        <span className="text-primary-500 mr-2">•</span>
-                        <span className="text-gray-700 dark:text-gray-300 text-sm">{item.replace(/^•\s*/, '')}</span>
-                    </div>
-                ))}
+            <div className="space-y-4 mt-3">
+                {items.map((item, i) => {
+                    const [prompt, ...steps] = item.replace(/^•\s*/, '').split('\n');
+                    return (
+                        <div key={i} className="flex items-start gap-2">
+                            <span className="text-primary-500 leading-6">•</span>
+                            <div className="min-w-0 flex-1 text-sm leading-6">
+                                <div className="text-gray-700 dark:text-gray-300 font-medium">{prompt}</div>
+                                {steps.length > 0 && (
+                                    <div className="mt-1 border-l-2 border-green-200 dark:border-green-800 pl-3 space-y-1 text-gray-600 dark:text-gray-400">
+                                        {steps.map((step, stepIndex) => (
+                                            <div key={stepIndex} className="whitespace-pre-wrap">{step}</div>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    );
+                })}
             </div>
         );
     };
@@ -152,15 +164,16 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
                                     <h4 className="text-primary-700 dark:text-primary-300 font-semibold mb-2">{block.title}</h4>
                                 )}
                                 {theoremItems.length > 1 ? (
-                                    <div className="space-y-1">
+                                    <ul className="space-y-2.5 text-sm leading-6 text-gray-700 dark:text-gray-300">
                                         {theoremItems.map((item, i) => (
-                                            <div key={i} className="text-gray-700 dark:text-gray-300 text-sm">
-                                                {item.startsWith('•') ? item : `• ${item}`}
-                                            </div>
+                                            <li key={i} className="flex items-start gap-2.5">
+                                                <span aria-hidden="true" className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-primary-500" />
+                                                <span className="min-w-0 whitespace-pre-wrap break-words">{item.replace(/^•\s*/, '')}</span>
+                                            </li>
                                         ))}
-                                    </div>
+                                    </ul>
                                 ) : (
-                                    <p className="text-gray-700 dark:text-gray-300">{block.content as string}</p>
+                                    <p className="text-gray-700 dark:text-gray-300 whitespace-pre-line">{block.content as string}</p>
                                 )}
                             </div>
                         </div>
@@ -183,13 +196,13 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
                                 {noteItems.length > 1 ? (
                                     <div className="space-y-1">
                                         {noteItems.map((item, i) => (
-                                            <div key={i} className="text-gray-700 dark:text-gray-300 text-sm">
+                                            <div key={i} className="text-gray-700 dark:text-gray-300 text-sm whitespace-pre-line">
                                                 {item.startsWith('•') ? item : `• ${item}`}
                                             </div>
                                         ))}
                                     </div>
                                 ) : (
-                                    <p className="text-gray-700 dark:text-gray-300">{block.content as string}</p>
+                                    <p className="text-gray-700 dark:text-gray-300 whitespace-pre-line">{block.content as string}</p>
                                 )}
                             </div>
                         </div>
@@ -212,7 +225,7 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
                                 ) : (Array.isArray(exampleContent) || exampleContent.includes('|')) ? (
                                     renderSimpleList(exampleContent)
                                 ) : (
-                                    <p className="text-gray-700 dark:text-gray-300 text-sm">{exampleContent}</p>
+                                    <p className="text-gray-700 dark:text-gray-300 text-sm whitespace-pre-line">{exampleContent}</p>
                                 )}
                             </div>
                         </div>

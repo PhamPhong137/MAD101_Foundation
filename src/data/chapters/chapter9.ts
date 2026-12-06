@@ -62,7 +62,11 @@ export const chapter9: Chapter = {
         {
           type: 'theorem',
           title: 'Directed Graph Terminology',
-          content: 'In-degree deg⁻(v): number of edges with v as terminal vertex | Out-degree deg⁺(v): number of edges with v as initial vertex | Handshaking: Σ deg⁺(v) = Σ deg⁻(v) = |E|'
+          content: [
+            'In-degree deg⁻(v): number of edges with v as terminal vertex',
+            'Out-degree deg⁺(v): number of edges with v as initial vertex',
+            'Handshaking: Σ deg⁺(v) = Σ deg⁻(v) = |E|'
+          ]
         },
         {
           type: 'theorem',

@@ -134,7 +134,11 @@ export const chapter4: Chapter = {
         {
           type: 'example',
           title: 'Example: Set S defined by',
-          content: 'Base step: 3 ∈ S | Recursive step: If x, y ∈ S then x + y ∈ S | Solution: S = {3, 6, 9, 12, 15, ...} = {3k | k ≥ 1} (positive multiples of 3)'
+          content: [
+            'Base step: 3 ∈ S',
+            'Recursive step: If x, y ∈ S then x + y ∈ S',
+            'Solution: S = {3, 6, 9, 12, 15, ...} = {3k ∣ k ≥ 1} (positive multiples of 3)'
+          ]
         },
         {
           type: 'example',

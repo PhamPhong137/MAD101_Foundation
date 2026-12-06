@@ -9,17 +9,18 @@ interface ThemeProviderProps {
 
 export const ThemeProvider = ({ children }: ThemeProviderProps) => {
     const [theme, setThemeState] = useState<Theme>(() => {
-        // Check localStorage first
-        if (typeof window !== 'undefined') {
-            const saved = localStorage.getItem('theme') as Theme;
-            if (saved) return saved;
-
-            // Check system preference
-            if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                return 'dark';
-            }
+        if (typeof window === 'undefined') return 'light';
+        try {
+            const saved = window.localStorage.getItem('theme');
+            if (saved === 'light' || saved === 'dark') return saved;
+        } catch {
+            // Storage can be unavailable; the current session still supports themes.
         }
-        return 'light'; // Default to light mode
+        try {
+            return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        } catch {
+            return 'light';
+        }
     });
 
     useEffect(() => {
@@ -31,7 +32,11 @@ export const ThemeProvider = ({ children }: ThemeProviderProps) => {
             root.classList.remove('dark');
         }
 
-        localStorage.setItem('theme', theme);
+        try {
+            window.localStorage.setItem('theme', theme);
+        } catch {
+            // Applying the theme does not depend on persistence succeeding.
+        }
     }, [theme]);
 
     const toggleTheme = () => {

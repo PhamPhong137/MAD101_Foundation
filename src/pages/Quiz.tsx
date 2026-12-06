@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Brain, CheckCircle, XCircle, RotateCcw, Trophy, ArrowRight, Lightbulb } from 'lucide-react';
 
 interface Question {
@@ -146,6 +146,16 @@ const Quiz = () => {
     const [answered, setAnswered] = useState<boolean[]>(new Array(questions.length).fill(false));
     const [showExplanation, setShowExplanation] = useState(false);
 
+    const questionHeadingRef = useRef<HTMLHeadingElement>(null);
+    const shouldMoveFocus = useRef(false);
+
+    useEffect(() => {
+        if (!shouldMoveFocus.current) return;
+        shouldMoveFocus.current = false;
+        questionHeadingRef.current?.focus({ preventScroll: true });
+        questionHeadingRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }, [currentQuestion, showResult]);
+
     const question = questions[currentQuestion];
 
     const handleAnswer = (index: number) => {
@@ -164,6 +174,7 @@ const Quiz = () => {
     };
 
     const nextQuestion = () => {
+        shouldMoveFocus.current = true;
         if (currentQuestion < questions.length - 1) {
             setCurrentQuestion(currentQuestion + 1);
             setSelectedAnswer(null);
@@ -174,6 +185,7 @@ const Quiz = () => {
     };
 
     const resetQuiz = () => {
+        shouldMoveFocus.current = true;
         setCurrentQuestion(0);
         setSelectedAnswer(null);
         setShowResult(false);
@@ -193,7 +205,7 @@ const Quiz = () => {
                             <Trophy className="w-12 h-12 text-white" />
                         </div>
 
-                        <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">Hoàn thành!</h2>
+                        <h2 ref={questionHeadingRef} tabIndex={-1} className="scroll-mt-24 lg:scroll-mt-6 text-3xl font-bold text-gray-900 dark:text-white mb-4">Hoàn thành!</h2>
 
                         <div className="text-6xl font-bold gradient-text mb-4">
                             {score}/{questions.length}
@@ -258,7 +270,7 @@ const Quiz = () => {
                         {question.chapter}
                     </span>
 
-                    <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-6">{question.question}</h2>
+                    <h2 ref={questionHeadingRef} tabIndex={-1} className="scroll-mt-24 lg:scroll-mt-6 text-xl font-semibold text-gray-900 dark:text-white mb-6">{question.question}</h2>
 
                     <div className="space-y-3">
                         {question.options.map((option, index) => {

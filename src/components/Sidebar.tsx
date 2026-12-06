@@ -34,7 +34,7 @@ interface SidebarProps {
 const Sidebar = ({ isCollapsed, onToggle }: SidebarProps) => {
     const [isMobileOpen, setIsMobileOpen] = useState(false);
     const isDesktop = useSyncExternalStore(subscribeDesktop, getDesktopSnapshot, getDesktopServerSnapshot);
-    const compact = isCollapsed && !isMobileOpen;
+    const compact = isCollapsed && (isDesktop || !isMobileOpen);
     const location = useLocation();
     const { theme, toggleTheme } = useTheme();
     const sidebarRef = useRef<HTMLElement>(null);

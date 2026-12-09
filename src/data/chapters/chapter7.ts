@@ -64,6 +64,207 @@ export const chapter7: Chapter = {
       ]
     },
     {
+      id: 'banking-problems',
+      title: 'Bài toán ngân hàng — Công thức tổng quát dễ hiểu',
+      content: [
+        {
+          type: 'text',
+          title: 'Cách học phần này',
+          content: 'Học trước lãi đơn, lãi kép, hiện giá, gửi góp và trả góp. Tag [Nâng cao] đánh dấu phần mở rộng: khai triển công thức, dư nợ sau nhiều kỳ, ghép lãi trong năm, EAR, ghép liên tục và logarit. Các ví dụ bên dưới được đánh số để đối chiếu từng dạng.'
+        },
+        {
+          type: 'text',
+          title: 'Ký hiệu và giả thiết',
+          content: 'P là vốn ban đầu; r là lãi suất mỗi kỳ dạng thập phân (8% = 0,08); n là số kỳ; Aₙ là số dư sau n kỳ; M là khoản gửi hoặc trả đều mỗi kỳ. Các công thức dưới giả sử lãi suất cố định, không tính phí và thuế.'
+        },
+        {
+          type: 'theorem',
+          title: 'Một truy hồi dùng cho nhiều bài toán',
+          content: [
+            'A₀ = P; Aₖ = (1 + r)Aₖ₋₁ + C, với C là dòng tiền cố định vào cuối mỗi kỳ.',
+            'Hiểu đơn giản: số dư mới = số dư cũ + lãi của kỳ đó + tiền gửi thêm (hoặc trừ tiền trả).',
+            'C = 0: gửi một lần. C = M: gửi thêm cuối kỳ. C = −M: vay và trả góp cuối kỳ.'
+          ]
+        },
+        {
+          type: 'formula',
+          title: 'Công thức tổng quát (r ≠ 0)',
+          content: [
+            'Aₙ = P(1 + r)ⁿ + C · [(1 + r)ⁿ − 1] / r',
+            'Nếu r = 0: Aₙ = P + nC.'
+          ]
+        },
+        {
+          type: 'example',
+          title: '[Nâng cao] Vì sao có công thức này?',
+          content: [
+            'Khai triển vài kỳ\nĐặt q = 1 + r. A₁ = Pq + C; A₂ = Pq² + Cq + C; A₃ = Pq³ + Cq² + Cq + C.',
+            'Nhận ra tổng cấp số nhân\nAₙ = Pqⁿ + C(1 + q + ⋯ + qⁿ⁻¹).\nVới q ≠ 1, tổng trong ngoặc bằng (qⁿ − 1)/(q − 1). Thay q = 1 + r được công thức trên.',
+            'Liên hệ quy nạp ở Chương 4\nCơ sở n = 0 cho A₀ = P. Giả sử công thức đúng ở k; thay vào Aₖ₊₁ = (1 + r)Aₖ + C rồi thu gọn sẽ được công thức ở k + 1.'
+          ]
+        },
+        {
+          type: 'table',
+          title: 'Chọn công thức theo đề bài',
+          content: {
+            headers: ['Dạng bài', 'Công thức', 'Cách hiểu'],
+            rows: [
+              ['Lãi đơn', 'I = Prn; Aₙ = P(1 + rn)', 'Mỗi kỳ chỉ nhận lãi Pr trên vốn gốc; không nhập lãi vào vốn.'],
+              ['Lãi kép, gửi một lần', 'Aₙ = P(1 + r)ⁿ', 'Mỗi kỳ nhân số dư với 1 + r.'],
+              ['Hiện giá', 'P = Aₙ / (1 + r)ⁿ', 'Muốn có Aₙ sau n kỳ thì hiện tại cần gửi P.'],
+              ['Gửi M cuối mỗi kỳ, vốn đầu bằng 0', 'Aₙ = M[(1 + r)ⁿ − 1] / r', 'Đo số dư ngay sau lần gửi thứ n; lần gửi cuối chưa hưởng lãi.'],
+              ['Gửi M đầu mỗi kỳ, vốn đầu bằng 0', 'Aₙ = M[(1 + r)ⁿ − 1](1 + r) / r', 'Đo ở cuối kỳ n; mỗi khoản gửi hưởng thêm một kỳ lãi.'],
+              ['Vay P, trả M cuối mỗi kỳ', 'M = Pr / [1 − (1 + r)⁻ⁿ]', 'Trả đều n kỳ để dư nợ cuối cùng bằng 0.'],
+              ['Tìm vốn vay theo khoản trả M', 'P = M[1 − (1 + r)⁻ⁿ] / r', 'Giá trị hiện tại của n khoản trả cuối kỳ.'],
+              ['Dư nợ sau k lần trả', 'Bₖ = P(1 + r)ᵏ − M[(1 + r)ᵏ − 1] / r', 'B₀ = P; Bₖ = (1 + r)Bₖ₋₁ − M; 0 ≤ k ≤ n.']
+            ]
+          }
+        },
+        {
+          type: 'note',
+          title: 'Trường hợp không có lãi',
+          content: 'Các công thức có phép chia cho r ở bảng trên dùng khi r ≠ 0. Nếu r = 0: gửi góp Aₙ = nM (cộng P nếu có vốn đầu); trả góp M = P/n với n > 0; vốn vay P = nM; dư nợ Bₖ = P − kM.'
+        },
+        {
+          type: 'formula',
+          title: '[Nâng cao] Ghép lãi nhiều lần trong năm',
+          content: [
+            'Gọi j là lãi suất danh nghĩa năm, m là số lần ghép mỗi năm, t là số năm: r = j/m; n = mt.',
+            'A = P(1 + j/m)^(mt)',
+            'Lãi suất thực hiệu dụng năm: EAR = (1 + j/m)^m − 1',
+            'Ghép liên tục: A = Pe^(jt)'
+          ]
+        },
+        {
+          type: 'formula',
+          title: '[Nâng cao] Bao lâu để đạt số tiền mục tiêu?',
+          content: [
+            'Gửi một lần, r > 0, A ≥ P > 0: n = ln(A/P) / ln(1 + r).',
+            'Nếu chỉ ghép lãi theo kỳ nguyên: làm tròn n lên để đạt ít nhất A.',
+            'Quy tắc 72: thời gian gấp đôi ≈ 72 / lãi suất % mỗi năm. Đây là mẹo ước lượng; công thức logarit cho kết quả chính xác theo mô hình.'
+          ]
+        },
+        {
+          type: 'example',
+          title: 'Ví dụ 1: Gửi 100 triệu, 6%/năm trong 5 năm',
+          content: [
+            'Lãi đơn\nA = 100(1 + 0,06 × 5) = 130 triệu đồng.',
+            'Lãi kép hằng năm\nA = 100(1,06)⁵ ≈ 133,82 triệu đồng. Tiền lãi ≈ 33,82 triệu đồng.'
+          ]
+        },
+        {
+          type: 'example',
+          title: 'Ví dụ 2: Có 100 triệu và gửi thêm 2 triệu cuối mỗi tháng',
+          content: [
+            'Chọn đúng kỳ\nGiả sử lãi suất danh nghĩa năm 6%, ghép hằng tháng: r = 0,06/12 = 0,005; n = 12; P = 100; C = 2 (đơn vị triệu đồng).',
+            'Áp dụng công thức chung\nA₁₂ = 100(1,005)¹² + 2[(1,005)¹² − 1]/0,005 ≈ 130,84 triệu đồng.',
+            'Tách gốc và lãi\nTổng tiền tự gửi = 100 + 12 × 2 = 124 triệu. Tiền lãi ≈ 6,84 triệu đồng.'
+          ]
+        },
+        {
+          type: 'example',
+          title: 'Ví dụ 3: Vay 100 triệu, trả đều trong 12 tháng',
+          content: [
+            'Dữ kiện\nGiả sử lãi 0,5%/tháng trên dư nợ, trả cuối tháng: P = 100; r = 0,005; n = 12.',
+            'Khoản trả hằng tháng\nM = 100 × 0,005 / [1 − (1,005)⁻¹²] ≈ 8,607 triệu đồng/tháng.',
+            'Kiểm tra tháng đầu\nLãi = 100 × 0,005 = 0,5 triệu. Gốc trả ≈ 8,607 − 0,5 = 8,107 triệu. Dư nợ B₁ ≈ 91,893 triệu. Tính bằng M chưa làm tròn sẽ cho B₁₂ = 0.'
+          ]
+        },
+        {
+          type: 'example',
+          title: "Ví dụ 4: Hiện giá — Muốn có 200 triệu sau 5 năm",
+          content: [
+            "Dữ kiện\nGửi một lần, ghép lãi hằng năm 6%: A = 200; r = 0,06; n = 5 (đơn vị triệu đồng).",
+            "Tìm vốn cần gửi\nP = A/(1 + r)ⁿ = 200/(1,06)⁵ ≈ 149,45 triệu đồng.",
+            "Hiểu kết quả\nTheo mô hình, gửi khoảng 149,45 triệu hôm nay sẽ đạt khoảng 200 triệu sau 5 năm. Khi cần đạt ít nhất mục tiêu, dùng kết quả chưa làm tròn để xác định khoản gửi."
+          ]
+        },
+        {
+          type: 'example',
+          title: "Ví dụ 5: Gửi đầu kỳ và cuối kỳ — Mỗi tháng 2 triệu",
+          content: [
+            "Dữ kiện\nKhông có vốn ban đầu; M = 2 triệu; r = 0,005/tháng; n = 12 tháng. So sánh số dư tại cuối tháng 12.",
+            "Gửi cuối tháng\nGửi tại cuối các tháng 1 đến 12: A = 2[(1,005)¹² − 1]/0,005 ≈ 24,671 triệu đồng. Khoản gửi cuối cùng chưa hưởng lãi.",
+            "Gửi đầu tháng\nGửi tại đầu các tháng 1 đến 12: A = 2[(1,005)¹² − 1](1,005)/0,005 ≈ 24,794 triệu đồng.",
+            "So sánh\nCùng gửi tổng cộng 24 triệu; gửi đầu kỳ nhận thêm khoảng 0,123 triệu (123.356 đồng) vì mỗi khoản hưởng thêm một tháng lãi."
+          ]
+        },
+        {
+          type: 'example',
+          title: "Ví dụ 6: Mỗi tháng trả được 5 triệu thì vay được bao nhiêu?",
+          content: [
+            "Dữ kiện\nTrả cuối tháng, M = 5 triệu; lãi r = 0,005/tháng; n = 24 tháng.",
+            "Tìm vốn vay\nP = M[1 − (1 + r)⁻ⁿ]/r = 5[1 − (1,005)⁻²⁴]/0,005 ≈ 112,81 triệu đồng.",
+            "Hiểu kết quả\nTheo mô hình không phí, khoản vay khoảng 112,81 triệu được trả hết bằng 24 khoản trả 5 triệu cuối tháng. Tổng trả là 120 triệu, gồm khoảng 7,19 triệu tiền lãi."
+          ]
+        },
+        {
+          type: 'example',
+          title: "[Nâng cao] Ví dụ 7: Dư nợ sau 6 lần trả",
+          content: [
+            "Dùng khoản vay ở ví dụ 3\nP = 100 triệu; r = 0,005/tháng; M = 100 × 0,005/[1 − (1,005)⁻¹²]. Giữ M chưa làm tròn khi tính.",
+            "Áp dụng công thức đóng\nB₆ = 100(1,005)⁶ − M[(1,005)⁶ − 1]/0,005 ≈ 50,748 triệu đồng.",
+            "Thời điểm đo\nĐây là dư nợ ngay sau lần trả thứ 6. Có thể kiểm tra bằng cách lặp Bₖ = 1,005Bₖ₋₁ − M sáu lần từ B₀ = 100."
+          ]
+        },
+        {
+          type: 'example',
+          title: "[Nâng cao] Ví dụ 8: Ghép lãi hằng tháng và EAR",
+          content: [
+            "Dữ kiện\nGửi P = 100 triệu; lãi suất danh nghĩa năm j = 6%; ghép m = 12 lần/năm; t = 1 năm.",
+            "Tổng tiền\nA = 100(1 + 0,06/12)¹² ≈ 106,168 triệu đồng.",
+            "Lãi suất hiệu dụng năm\nEAR = (1 + 0,06/12)¹² − 1 ≈ 0,061678 = 6,1678%/năm. EAR lớn hơn 6% vì lãi được nhập vốn mỗi tháng."
+          ]
+        },
+        {
+          type: 'example',
+          title: "[Nâng cao] Ví dụ 9: Ghép lãi liên tục",
+          content: [
+            "Dữ kiện\nP = 100 triệu; lãi suất ghép liên tục j = 0,06/năm; t = 5 năm.",
+            "Áp dụng công thức\nA = Pe^(jt) = 100e^(0,06 × 5) ≈ 134,99 triệu đồng.",
+            "So sánh cùng mức lãi suất 6%\nGhép hằng năm ở ví dụ 1 cho khoảng 133,82 triệu. Ghép liên tục là mô hình giới hạn khi số lần ghép mỗi năm tăng vô hạn."
+          ]
+        },
+        {
+          type: 'example',
+          title: "[Nâng cao] Ví dụ 10: Bao lâu để 100 triệu thành 200 triệu?",
+          content: [
+            "Dữ kiện\nGửi một lần; P = 100; A = 200 triệu; r = 0,06/năm; ghép lãi hằng năm.",
+            "Giải bằng logarit\nn = ln(200/100)/ln(1,06) ≈ 11,896 kỳ. Vì chỉ ghép vào cuối mỗi năm, cần 12 năm để đạt ít nhất 200 triệu.",
+            "Kiểm tra làm tròn\nSau 11 năm: 100(1,06)¹¹ ≈ 189,83 triệu. Sau 12 năm: 100(1,06)¹² ≈ 201,22 triệu.",
+            "Quy tắc 72\nThời gian gấp đôi ước lượng ≈ 72/6 = 12 năm; gần với kết quả logarit. Đây là phép ước lượng, không thay cho bước kiểm tra kỳ nguyên."
+          ]
+        },
+        {
+          type: 'example',
+          title: "Ví dụ 11: Khi lãi suất bằng 0",
+          content: [
+            "Gửi góp\nP = 10 triệu; M = 2 triệu mỗi tháng; n = 12; r = 0. A₁₂ = P + nM = 10 + 12 × 2 = 34 triệu. Gửi đầu hay cuối kỳ cho cùng kết quả vì không có lãi.",
+            "Trả góp\nVay P = 120 triệu trong n = 12 tháng, không lãi và không phí: M = P/n = 10 triệu/tháng. Ngược lại, trả 10 triệu/tháng trong 12 tháng tương ứng vốn vay P = nM = 120 triệu.",
+            "Dư nợ\nSau k = 5 lần trả: B₅ = P − kM = 120 − 5 × 10 = 70 triệu. Không thay r = 0 vào các biểu thức có chia cho r."
+          ]
+        },
+        {
+          type: 'example',
+          title: "[Nâng cao] Ví dụ 12: Đổi lãi suất hiệu dụng năm sang tháng",
+          content: [
+            "Dữ kiện\nLãi suất hiệu dụng năm i = 6%. Tìm lãi suất tháng tương đương khi ghép hằng tháng.",
+            "Đổi đúng công thức\nr = (1 + i)^(1/12) − 1 = (1,06)^(1/12) − 1 ≈ 0,00486755 = 0,486755%/tháng.",
+            "Kiểm tra\n(1 + r)¹² = 1,06: gửi 100 triệu sẽ thành 106 triệu sau một năm. Dùng 6%/12 = 0,5%/tháng sẽ cho khoảng 106,168 triệu, tương ứng lãi suất hiệu dụng khác."
+          ]
+        },
+        {
+          type: 'note',
+          title: 'Cách đọc đề để tránh nhầm',
+          content: [
+            'r và n phải cùng đơn vị kỳ. Chỉ lấy lãi năm chia 12 khi đề cho lãi suất danh nghĩa năm ghép hằng tháng. Nếu đề cho lãi suất hiệu dụng năm i, lãi tháng tương đương là (1 + i)^(1/12) − 1.',
+            'Xác định tiền được gửi hoặc trả đầu kỳ hay cuối kỳ, và thời điểm đo số dư. Có vốn ban đầu và gửi đầu kỳ: cộng P(1 + r)ⁿ vào công thức gửi đầu kỳ trong bảng.',
+            'Các mô hình trên không bao gồm quy ước tính lãi theo ngày hay phí của hợp đồng cụ thể. Khi tính toán, giữ đủ chữ số trung gian và chỉ làm tròn kết quả cuối.'
+          ]
+        }
+      ]
+    },
+    {
       id: 'divide-and-conquer',
       title: 'Divide-and-Conquer and Recurrence Relations',
       content: [

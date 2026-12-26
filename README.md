@@ -34,6 +34,8 @@ Website tổng hợp kiến thức môn **Discrete Mathematics (MAD101)** - Toá
 
 ## 🎯 Tính năng
 
+Nội dung dùng tiếng Việt để giải thích, kèm thuật ngữ tiếng Anh; câu hỏi quiz có cả hai ngôn ngữ. Xem [quy ước biên soạn nội dung](docs/content-guide.md) khi bổ sung hoặc chỉnh sửa chương.
+
 - ✅ **Tổng hợp kiến thức** - 8 chương với đầy đủ lý thuyết, định lý và ví dụ
 - ✅ **Công thức quan trọng** - Tất cả công thức cần nhớ, có thể copy nhanh
 - ✅ **Luyện tập trắc nghiệm** - Quiz với giải thích chi tiết

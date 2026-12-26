@@ -1,7 +1,7 @@
 export interface TrueFalseQuestion {
   id: string;
   question: string;
-  questionVi?: string;
+  questionVi: string;
   answer: boolean;
   explanation: string;
 }

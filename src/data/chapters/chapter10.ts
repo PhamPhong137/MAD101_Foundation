@@ -5,44 +5,44 @@ export const chapter10: Chapter = {
   number: 10,
   title: 'Trees',
   titleVi: 'Cây',
-  description: 'Cấu trúc cây, duyệt cây, Huffman coding, và cây khung',
+  description: "Cấu trúc cây, duyệt cây, mã Huffman và cây khung",
   icon: '🌳',
   color: 'from-emerald-500 to-green-500',
   topics: [
     {
       id: 'introduction-trees',
-      title: 'Introduction to Trees',
+      title: "Nhập môn cây (Introduction to Trees)",
       content: [
         {
           type: 'theorem',
-          title: 'Definition',
-          content: 'A tree is a connected undirected simple graph with no simple circuits.'
+          title: "Định nghĩa (Definition)",
+          content: "Cây (Tree) là một đồ thị đơn vô hướng, liên thông và không có chu trình. Chương này xét cây hữu hạn, có ít nhất một đỉnh."
         },
         {
           type: 'theorem',
-          title: 'Fundamental Theorem',
+          title: "Tính chất cơ bản của cây (Fundamental Properties)",
           content: [
-            'An undirected graph is a tree if and only if between any two vertices there is a unique simple path.',
-            'A tree with n vertices has n - 1 edges.'
+            "Một đồ thị đơn vô hướng là cây khi và chỉ khi giữa mỗi cặp đỉnh phân biệt có đúng một đường đi không lặp đỉnh (Simple Path).",
+            "Cây có n đỉnh thì có n − 1 cạnh, với n ≥ 1."
           ]
         },
         {
           type: 'theorem',
-          title: 'Rooted Tree',
-          content: 'A rooted tree is a tree in which one vertex is designated as the root and every edge is directed away from the root.'
+          title: "Cây có gốc (Rooted Tree)",
+          content: "Cây có gốc (Rooted Tree) là cây có một đỉnh được chọn làm gốc. Quan hệ cha–con được xác định theo hướng đi xa gốc; có thể vẽ các cạnh có hướng từ cha đến con."
         },
         {
           type: 'theorem',
-          title: 'Tree Terminology',
+          title: "Thuật ngữ về cây (Tree Terminology)",
           content: [
-            'Parent: vertex u is parent of v if there is edge from u to v',
-            'Child: v is child of u',
-            'Siblings: vertices with same parent',
-            'Ancestors: vertices on path from root to vertex (excluding vertex itself)',
-            'Descendants: vertices that have v as ancestor',
-            'Leaf: vertex with no children',
-            'Internal vertex: vertex with children',
-            'Subtree: subgraph consisting of vertex and all its descendants'
+            "Cha (Parent): đỉnh u là cha của v nếu u liền trước v trên đường từ gốc đến v.",
+            "Con (Child): v là con của cha u. Gốc không có cha; mọi đỉnh khác có đúng một cha.",
+            "Anh em (Siblings): các đỉnh có cùng cha.",
+            "Tổ tiên (Ancestors): các đỉnh trên đường từ gốc đến v, không gồm chính v.",
+            "Hậu duệ (Descendants): các đỉnh có v là tổ tiên.",
+            "Lá (Leaf): đỉnh không có con. Trong cây một đỉnh, gốc cũng là lá.",
+            "Đỉnh trong (Internal Vertex): đỉnh có ít nhất một con.",
+            "Cây con có gốc v (Subtree): gồm v, tất cả hậu duệ của v và các cạnh nối chúng."
           ]
         },
         {
@@ -53,16 +53,16 @@ export const chapter10: Chapter = {
         },
         {
           type: 'theorem',
-          title: 'm-ary Tree',
+          title: "Cây m-phân (m-ary Tree)",
           content: [
-            'A rooted tree is an m-ary tree if each vertex has at most m children.',
-            'Full m-ary tree: each internal vertex has exactly m children',
-            'Binary tree: 2-ary tree'
+            "Cây m-phân (m-ary Tree): cây có gốc mà mỗi đỉnh có nhiều nhất m con, với m ≥ 1.",
+            "Cây m-phân đầy đủ (Full m-ary Tree): mỗi đỉnh trong có đúng m con.",
+            "Cây nhị phân (Binary Tree): cây 2-phân; mỗi đỉnh có nhiều nhất hai con. Khi duyệt hoặc dùng làm BST, cần phân biệt con trái và con phải."
           ]
         },
         {
           type: 'theorem',
-          title: 'Full m-ary Tree Properties',
+          title: "Tính chất cây m-phân đầy đủ (Full m-ary Tree)",
           content: [
             "Ký hiệu: n là tổng số đỉnh; i là số đỉnh trong; ℓ là số lá; m ≥ 2. Cây đầy đủ (full) có đúng m con ở mỗi đỉnh trong.",
             "n = mi + 1; số cạnh = n − 1 = mi.",
@@ -78,7 +78,7 @@ export const chapter10: Chapter = {
         },
         {
           type: 'example',
-          title: 'Example 1: Full 4-ary Tree',
+          title: "Ví dụ 1: Cây 4-phân đầy đủ",
           content: [
             "Đề bài — Cây đầy đủ bậc 4 có thể có 80 lá không?",
             "1. Xác định dữ kiện\nm = 4, ℓ = 80.",
@@ -88,7 +88,7 @@ export const chapter10: Chapter = {
         },
         {
           type: 'example',
-          title: 'Example 2: Chain Letter',
+          title: "Ví dụ 2: Thư dây chuyền",
           content: [
             "Mô hình — Mỗi người gửi cho đúng 4 người mới hoặc không gửi tiếp\nGiả sử có một người khởi đầu; mỗi người còn lại chỉ nhận một lần.\n100 người không gửi tiếp là 100 lá, không phải tổng số đỉnh.",
             "1. Tính số người gửi\nm = 4, ℓ = 100.\ni = (ℓ−1)/(m−1) = 99/3 = 33.",
@@ -98,27 +98,27 @@ export const chapter10: Chapter = {
         },
         {
           type: 'theorem',
-          title: 'Level and Height',
+          title: "Mức và chiều cao (Level and Height)",
           content: [
-            "Level (mức): số cạnh từ gốc tới đỉnh; gốc ở mức 0.",
-            "Height h (chiều cao): mức lớn nhất của một đỉnh.",
-            "Theo quy ước của chương, cây balanced có mọi lá ở mức h hoặc h−1. “Full” và “balanced” là hai điều kiện khác nhau."
+            "Mức (Level) của một đỉnh là số cạnh trên đường từ gốc đến đỉnh đó; gốc ở mức 0.",
+            "Chiều cao h (Height) là mức lớn nhất trong cây; cây một đỉnh có h = 0.",
+            "Trong chương, cây cân bằng (Balanced) có mọi lá ở mức h hoặc h−1. Đây là quy ước riêng; các loại BST cân bằng có thể dùng tiêu chí khác. “Đầy đủ” (Full) và “cân bằng” là hai điều kiện khác nhau."
           ]
         },
         {
           type: 'theorem',
-          title: 'Bounds on Leaves',
+          title: "Cận số lá (Bounds on Leaves)",
           content: [
-            "Với cây m-ary, m ≥ 2, chiều cao h và ℓ lá: ℓ ≤ mʰ.",
+            "Với cây m-phân, m ≥ 2, chiều cao h và ℓ lá: ℓ ≤ mʰ.",
             "Suy ra h ≥ ⌈logₘ ℓ⌉.",
-            "Nếu cây vừa full vừa balanced thì h = ⌈logₘ ℓ⌉. Chỉ balanced thôi chưa đủ."
+            "Nếu cây vừa đầy đủ vừa cân bằng theo quy ước mọi lá ở mức h hoặc h−1 thì h = ⌈logₘ ℓ⌉. Chỉ cân bằng chưa đủ."
           ]
         },
         {
           type: 'example',
-          title: 'Example: Height Bounds',
+          title: "Ví dụ: Số lá và chiều cao",
           content: [
-            "Đề bài — Cây full m-ary cao 4 có 100 lá: m có thể bằng bao nhiêu?",
+            "Đề bài — Cây m-phân đầy đủ cao 4 có 100 lá: m có thể bằng bao nhiêu?",
             "1. Cận số lá\n100 ≤ m⁴ ⇒ m ≥ 4. Đây chỉ là điều kiện cần.",
             "2. Điều kiện nguyên\ni = 99/(m−1) phải là số nguyên.\nDo đó m−1 là ước dương của 99: 1, 3, 9, 11, 33, 99.\nKết hợp m ≥ 4: m ∈ {4, 10, 12, 34, 100}.",
             "3. Kiểm tra chiều cao đúng bằng 4\nMột đường từ gốc xuống mức 4 cần ít nhất 4 đỉnh trong ⇒ i ≥ 4.\nLoại m = 34 (i = 3) và m = 100 (i = 1).",
@@ -129,16 +129,16 @@ export const chapter10: Chapter = {
     },
     {
       id: 'applications',
-      title: 'Applications of Trees',
+      title: "Ứng dụng của cây (Applications of Trees)",
       content: [
         {
           type: 'theorem',
-          title: 'Binary Search Trees',
+          title: "Cây tìm kiếm nhị phân (Binary Search Trees — BST)",
           content: [
-            'A binary search tree stores data in a binary tree where for each vertex v:',
-            'All values in left subtree < value at v',
-            'All values in right subtree > value at v',
-            'Allows efficient searching, insertion, and deletion'
+            "Cây tìm kiếm nhị phân (BST) lưu các khóa phân biệt sao cho tại mỗi đỉnh v:",
+            "Mọi khóa trong cây con trái nhỏ hơn khóa tại v.",
+            "Mọi khóa trong cây con phải lớn hơn khóa tại v.",
+            "Tìm kiếm, chèn và xóa có thời gian O(h + 1), với h là chiều cao. Cây cân bằng cho O(log n); cây lệch có thể cần Θ(n)."
           ]
         },
         {
@@ -149,7 +149,7 @@ export const chapter10: Chapter = {
         },
         {
           type: 'example',
-          title: 'Example: Building BST',
+          title: "Ví dụ: Dựng cây tìm kiếm nhị phân",
           content: [
             "1. Thứ tự chèn\nmathematics, physics, geography, zoology, meteorology, geology, psychology, chemistry.",
             "2. Quy tắc\nSo sánh từ điển ở mỗi đỉnh: nhỏ hơn đi trái; lớn hơn đi phải.",
@@ -159,7 +159,7 @@ export const chapter10: Chapter = {
         },
         {
           type: 'theorem',
-          title: 'Minimum Comparisons',
+          title: "Cận dưới số phép so sánh",
           content: [
             "Trong mô hình mỗi phép so sánh khóa cho kết quả <, = hoặc >, một cây tìm kiếm cao h có nhiều nhất 2^(h+1) − 1 khóa.",
             "Với n khóa, số phép so sánh trong trường hợp xấu nhất ít nhất là ⌈log₂(n+1)⌉.",
@@ -168,7 +168,7 @@ export const chapter10: Chapter = {
         },
         {
           type: 'theorem',
-          title: 'Decision Trees',
+          title: "Cây quyết định (Decision Trees)",
           content: [
             "Mỗi đỉnh trong là một phép thử; các nhánh là kết quả có thể; mỗi lá biểu diễn một kết luận.",
             "Chiều cao là số phép thử lớn nhất của chiến lược đang xét; tối ưu hóa chiến lược là giảm chiều cao này.",
@@ -177,23 +177,23 @@ export const chapter10: Chapter = {
         },
         {
           type: 'theorem',
-          title: 'Sorting Complexity',
+          title: "Độ phức tạp sắp xếp (Sorting Complexity)",
           content: [
             "Để sắp xếp n phần tử phân biệt bằng phép so sánh nhị phân, cần phân biệt n! thứ tự.",
             "Cận dưới trong trường hợp xấu nhất: ⌈log₂(n!)⌉ phép so sánh, tức Ω(n log n).",
-            "Các thuật toán tối ưu như merge sort đạt O(n log n), nên độ phức tạp tối ưu là Θ(n log n)."
+            "Các thuật toán tối ưu như sắp xếp trộn (Merge Sort) đạt O(n log n), nên độ phức tạp tối ưu là Θ(n log n)."
           ]
         },
         {
           type: 'theorem',
-          title: 'Prefix Codes',
+          title: "Mã tiền tố (Prefix Codes)",
           content: [
-            'Prefix codes: bit strings where no string is prefix of another',
-            'Used to encode messages efficiently',
-            'Binary trees can create prefix codes:',
-            'Left edge = 0, right edge = 1',
-            'Each leaf represents a character',
-            'Path from root to leaf gives code for that character'
+            "Mã tiền tố (Prefix Code) là một tập mã mà không mã nào là tiền tố của mã khác.",
+            "Tính chất này cho phép giải mã duy nhất từ trái sang phải, không cần dấu phân cách giữa các ký tự.",
+            "Dựng mã nhị phân bằng cây có gốc:",
+            "Gán nhánh trái là 0, nhánh phải là 1.",
+            "Mỗi ký tự nằm ở một lá riêng.",
+            "Mã ký tự là chuỗi bit trên đường từ gốc đến lá đó."
           ]
         },
         {
@@ -204,7 +204,7 @@ export const chapter10: Chapter = {
         },
         {
           type: 'example',
-          title: 'Example: Encoding "good morning"',
+          title: "Ví dụ: Mã hóa “good morning”",
           content: [
             "1. Đếm ký tự\n“good morning” có 11 ký tự, tính cả dấu cách; có 8 ký tự phân biệt.",
             "2. Mã cố định\nCần log₂ 8 = 3 bit/ký tự ⇒ 11 × 3 = 33 bit.",
@@ -213,19 +213,20 @@ export const chapter10: Chapter = {
         },
         {
           type: 'theorem',
-          title: 'Huffman Coding Algorithm',
+          title: "Thuật toán mã Huffman (Huffman Coding)",
           content: [
-            '1. List all distinct characters with their frequencies',
-            '2. Consider each as a tree with one vertex (weight = frequency)',
-            '3. Repeatedly combine two trees with minimum total weight',
-            '4. Add new root, assign sum as weight',
-            '5. Continue until single tree remains',
-            '6. Assign 0 to left edges, 1 to right edges'
+            "1. Liệt kê các ký tự và tần suất dương của chúng.",
+            "2. Tạo một cây một đỉnh cho mỗi ký tự, trọng số bằng tần suất.",
+            "3. Chọn hai cây có trọng số nhỏ nhất trong các cây hiện có.",
+            "4. Ghép chúng dưới một gốc mới, trọng số gốc bằng tổng hai trọng số.",
+            "5. Lặp cho đến khi chỉ còn một cây.",
+            "6. Gán 0 cho cạnh trái, 1 cho cạnh phải; mã mỗi ký tự là đường tới lá.",
+            "Huffman tối thiểu hóa tổng tần suất × độ dài trong các mã tiền tố nhị phân cho các ký tự đã cho. Nếu chỉ có một ký tự, cần quy ước riêng như mã 0 và lưu độ dài thông điệp."
           ]
         },
         {
           type: 'example',
-          title: 'Example: Huffman for "good morning"',
+          title: "Ví dụ: Mã Huffman cho “good morning”",
           content: [
             "1. Tần suất\no: 3; g: 2; d, m, r, n, i và dấu cách: mỗi ký tự 1 lần.",
             "2. Ghép hai trọng số nhỏ nhất ở mỗi bước\n1+1=2; 1+1=2; 1+1=2; 2+2=4; 2+2=4; 3+4=7; 4+7=11.",
@@ -235,7 +236,7 @@ export const chapter10: Chapter = {
         },
         {
           type: 'example',
-          title: 'Example 2: Huffman Coding',
+          title: "Ví dụ 2: Lập mã Huffman",
           content: [
             "1. Tần suất\nA: 0,08; B: 0,10; C: 0,12; D: 0,15; E: 0,20; F: 0,35.",
             "2. Ghép đúng hai trọng số nhỏ nhất còn lại\nA+B = 0,18; C+D = 0,27.\n0,18 + E = 0,38; 0,27 + F = 0,62.\n0,38 + 0,62 = 1.",
@@ -253,114 +254,115 @@ export const chapter10: Chapter = {
     },
     {
       id: 'tree-traversal',
-      title: 'Tree Traversal',
+      title: "Duyệt cây (Tree Traversal)",
       content: [
         {
           type: 'text',
-          content: 'Tree traversal: systematic way to visit all vertices of a tree.'
+          content: "Duyệt cây (Tree Traversal) là thăm mọi đỉnh theo một thứ tự xác định. Các quy tắc dưới dùng cây có gốc có thứ tự; cây rỗng được bỏ qua."
         },
         {
           type: 'theorem',
-          title: 'Preorder Traversal',
+          title: "Duyệt tiền thứ tự (Preorder Traversal)",
           content: [
-            '1. Visit the root',
-            '2. Traverse each subtree T₁, T₂, ..., Tₙ in preorder',
-            'Used for: prefix notation, copying tree structure'
+            "1. Thăm gốc.",
+            "2. Duyệt tiền thứ tự lần lượt các cây con từ trái sang phải.",
+            "Ứng dụng: tạo ký pháp tiền tố (Prefix), sao chép cấu trúc cây."
           ]
         },
         {
           type: 'theorem',
-          title: 'Inorder Traversal (Binary Trees)',
+          title: "Duyệt trung thứ tự cho cây nhị phân (Inorder Traversal)",
           content: [
-            '1. Traverse left subtree T₁ in inorder',
-            '2. Visit the root',
-            '3. Traverse right subtree T₂ in inorder',
-            'Used for: infix notation, getting sorted order from BST'
+            "1. Duyệt trung thứ tự cây con trái.",
+            "2. Thăm gốc.",
+            "3. Duyệt trung thứ tự cây con phải.",
+            "Ứng dụng: đọc các khóa BST theo thứ tự tăng dần. Với cây biểu thức, cần thêm ngoặc phù hợp để giữ cấu trúc."
           ]
         },
         {
           type: 'theorem',
-          title: 'Postorder Traversal',
+          title: "Duyệt hậu thứ tự (Postorder Traversal)",
           content: [
-            '1. Traverse each subtree T₁, T₂, ..., Tₙ in postorder',
-            '2. Visit the root',
-            'Used for: postfix notation, deleting tree, evaluating expressions'
+            "1. Duyệt hậu thứ tự lần lượt các cây con từ trái sang phải.",
+            "2. Thăm gốc.",
+            "Ứng dụng: tạo ký pháp hậu tố (Postfix), xóa cây, tính biểu thức."
           ]
         },
         {
           type: 'image',
-          title: "Preorder, inorder và postorder trên cùng một cây",
+          title: "Tiền thứ tự, trung thứ tự và hậu thứ tự trên cùng một cây",
           imageSrc: '/images/chapter10/traversal.svg',
-          content: "Preorder: gốc → trái → phải. Inorder: trái → gốc → phải. Postorder: trái → phải → gốc. F là con phải của C; thứ tự các con ảnh hưởng kết quả."
+          content: "Tiền thứ tự (Preorder): gốc → trái → phải. Trung thứ tự (Inorder): trái → gốc → phải. Hậu thứ tự (Postorder): trái → phải → gốc. F là con phải của C; thứ tự con ảnh hưởng kết quả."
         },
         {
           type: 'theorem',
-          title: 'Infix, Prefix, and Postfix Notation',
+          title: "Ký pháp trung tố, tiền tố và hậu tố (Infix, Prefix and Postfix)",
           content: [
             "Biểu thức gốc (infix)\n((x + y) ↑ 2) + ((x − 4) / 3). Dấu ↑ là phép lũy thừa.",
-            "Prefix — Toán tử trước toán hạng\n+ ↑ + x y 2 / − x 4 3",
-            "Postfix — Toán tử sau toán hạng\nx y + 2 ↑ x 4 − 3 / +",
-            "Infix cần ngoặc để giữ đúng cấu trúc; prefix/postfix không cần ngoặc khi số toán hạng của mỗi toán tử đã biết."
+            "Tiền tố (Prefix) — Toán tử trước toán hạng\n+ ↑ + x y 2 / − x 4 3",
+            "Hậu tố (Postfix) — Toán tử sau toán hạng\nx y + 2 ↑ x 4 − 3 / +",
+            "Trung tố (Infix) cần ngoặc để giữ đúng cấu trúc; tiền tố/hậu tố không cần ngoặc khi số toán hạng của mỗi toán tử đã biết."
           ]
         },
         {
           type: 'image',
           title: "Cây biểu thức — (a+b) × c",
           imageSrc: '/images/chapter10/expression-tree.svg',
-          content: "Đỉnh trong là toán tử, lá là toán hạng. Preorder cho * + a b c; postorder cho a b + c *. Hình dùng biểu thức ngắn để làm rõ quy tắc."
+          content: "Đỉnh trong là toán tử, lá là toán hạng. Duyệt tiền thứ tự cho * + a b c; duyệt hậu thứ tự cho a b + c *. Hình dùng biểu thức ngắn để làm rõ quy tắc."
         },
         {
           type: 'example',
-          title: 'Evaluating Postfix',
+          title: "Tính giá trị biểu thức hậu tố (Evaluating Postfix)",
           content: [
             "Biểu thức\n7 2 3 * − 4 ↑ 9 3 / +",
-            "1. Đọc từ trái sang phải\nGặp số: đẩy vào stack. Gặp toán tử: lấy toán hạng phải ra trước, rồi toán hạng trái.",
+            "1. Đọc từ trái sang phải\nGặp số: đẩy vào ngăn xếp. Gặp toán tử: lấy toán hạng phải ra trước, rồi toán hạng trái.",
             "2. Các phép tính theo thứ tự\n2 × 3 = 6 → 7 − 6 = 1.\n1 ↑ 4 = 1; 9 / 3 = 3.\n1 + 3 = 4.",
             "3. Kết quả\n4."
           ]
         },
         {
           type: 'example',
-          title: 'Evaluating Prefix',
+          title: "Tính giá trị biểu thức tiền tố (Evaluating Prefix)",
           content: [
             "Biểu thức\n+ − * 2 3 5 / ↑ 2 3 4",
-            "1. Đọc từ phải sang trái\nGặp số: đẩy vào stack. Gặp toán tử: lấy toán hạng trái ra trước, rồi toán hạng phải.",
+            "1. Đọc từ phải sang trái\nGặp số: đẩy vào ngăn xếp. Gặp toán tử: lấy toán hạng trái ra trước, rồi toán hạng phải.",
             "2. Tính hai nhánh\nNhánh trái: (2 × 3) − 5 = 1.\nNhánh phải: (2 ↑ 3) / 4 = 2.",
             "3. Kết quả\n1 + 2 = 3."
           ]
         },
         {
           type: 'note',
-          title: '💡 Advantages of Prefix/Postfix',
+          title: "💡 Ưu điểm của tiền tố và hậu tố",
           content: [
-            'No parentheses needed!',
-            'No ambiguity about order of operations',
-            'Easy to evaluate using a stack',
-            'Used in calculators and compilers'
+            "Không cần ngoặc khi số toán hạng của mỗi toán tử được xác định.",
+            "Thứ tự tính được xác định bởi cấu trúc biểu thức.",
+            "Có thể tính bằng ngăn xếp (Stack).",
+            "Được dùng trong máy tính biểu thức và trình biên dịch."
           ]
         }
       ]
     },
     {
       id: 'spanning-trees',
-      title: 'Spanning Trees',
+      title: "Cây khung (Spanning Trees)",
       content: [
         {
           type: 'theorem',
-          title: 'Definition',
+          title: "Định nghĩa (Definition)",
           content: [
-            'A spanning tree of a connected graph G is a subgraph that:',
-            'Is a tree',
-            'Contains all vertices of G',
-            'Every connected graph has a spanning tree'
+            "Cây khung (Spanning Tree) của đồ thị vô hướng hữu hạn liên thông G là một đồ thị con:",
+            "Là cây.",
+            "Chứa toàn bộ các đỉnh của G.",
+            "Mọi đồ thị vô hướng hữu hạn liên thông đều có ít nhất một cây khung; một cây khung có |V| − 1 cạnh."
           ]
         },
         {
           type: 'theorem',
-          title: 'Finding Spanning Trees',
+          title: "Tìm cây khung bằng DFS và BFS",
           content: [
-            'Depth-First Search (DFS): Explore as far as possible along each branch before backtracking',
-            'Breadth-First Search (BFS): Explore all neighbors at current depth before moving to next depth'
+            "Tìm kiếm theo chiều sâu (Depth-First Search — DFS): đi sâu theo từng nhánh trước khi quay lui.",
+            "Tìm kiếm theo chiều rộng (Breadth-First Search — BFS): khám phá các đỉnh theo từng lớp khoảng cách số cạnh từ gốc.",
+            "Giữ cạnh dẫn tới mỗi đỉnh mới sẽ tạo cây khung khi đồ thị liên thông. Nếu đồ thị không liên thông, chạy từ từng thành phần để có rừng khung."
           ]
         },
         {
@@ -371,44 +373,44 @@ export const chapter10: Chapter = {
         },
         {
           type: 'note',
-          title: 'Applications',
+          title: "Ứng dụng",
           content: [
-            'Network design: minimum cable to connect all nodes',
-            'Circuit design: connecting components',
-            'Clustering algorithms',
-            'Maze generation'
+            "Thiết kế mạng kết nối các nút. Muốn tối thiểu tổng độ dài cáp cần thêm trọng số và tìm MST.",
+            "Thiết kế mạch và kết nối các thành phần.",
+            "Phân cụm dữ liệu.",
+            "Tạo mê cung."
           ]
         }
       ]
     },
     {
       id: 'minimum-spanning-trees',
-      title: 'Minimum Spanning Trees',
+      title: "Cây khung nhỏ nhất (Minimum Spanning Trees — MST)",
       content: [
         {
           type: 'theorem',
-          title: 'Definition',
-          content: 'In a weighted graph, a minimum spanning tree (MST) is a spanning tree with minimum total edge weight.'
+          title: "Định nghĩa (Definition)",
+          content: "Trong đồ thị vô hướng hữu hạn liên thông có trọng số, cây khung nhỏ nhất (Minimum Spanning Tree — MST) là cây khung có tổng trọng số cạnh nhỏ nhất. Trọng số có thể âm; nếu đồ thị không liên thông, xét rừng khung nhỏ nhất cho từng thành phần."
         },
         {
           type: 'theorem',
-          title: 'Prim\'s Algorithm',
+          title: "Thuật toán Prim (Prim’s Algorithm)",
           content: [
-            '1. Start with any vertex',
-            '2. Repeatedly add the minimum-weight edge that connects a vertex in the tree to a vertex outside',
-            '3. Continue until all vertices are included',
-            'Greedy algorithm: makes locally optimal choice at each step'
+            "1. Chọn một đỉnh bất kỳ làm cây ban đầu.",
+            "2. Chọn cạnh có trọng số nhỏ nhất nối một đỉnh trong cây với một đỉnh ngoài cây.",
+            "3. Thêm cạnh và đỉnh mới; lặp đến khi chứa mọi đỉnh.",
+            "Đây là thuật toán tham lam (Greedy); chỉ chọn cạnh đi qua ranh giới của tập đỉnh đã có."
           ]
         },
         {
           type: 'theorem',
-          title: 'Kruskal\'s Algorithm',
+          title: "Thuật toán Kruskal (Kruskal’s Algorithm)",
           content: [
-            '1. Sort all edges by weight (ascending)',
-            '2. Add edges one by one to spanning tree',
-            '3. Skip edge if it creates a cycle',
-            '4. Stop when n-1 edges added (n = number of vertices)',
-            'Also greedy: always picks minimum weight edge that doesn\'t create cycle'
+            "1. Sắp xếp các cạnh theo trọng số tăng dần.",
+            "2. Bắt đầu với mỗi đỉnh là một cây riêng.",
+            "3. Xét cạnh lần lượt; thêm nếu hai đầu thuộc hai thành phần khác nhau, bỏ nếu tạo chu trình.",
+            "4. Với đồ thị liên thông n đỉnh, dừng khi có n−1 cạnh.",
+            "Dùng cấu trúc tập hợp rời nhau (Disjoint Set Union — DSU) để kiểm tra và gộp thành phần."
           ]
         },
         {
@@ -428,24 +430,24 @@ export const chapter10: Chapter = {
         },
         {
           type: 'note',
-          title: '💡 Comparison',
+          title: "💡 So sánh Prim và Kruskal",
           content: [
-            'Prim\'s: Good for dense graphs, grows tree from one vertex',
-            'Kruskal\'s: Good for sparse graphs, builds forest that merges into tree',
-            'Both produce MST (may be different if multiple MSTs exist)',
-            'Both have complexity O(E log V) with good data structures'
+            "Prim mở rộng một cây từ một đỉnh. Với ma trận kề có thời gian O(V²), thường phù hợp đồ thị dày; với danh sách kề và đống nhị phân có O((V + E) log V).",
+            "Kruskal ghép một rừng thành cây. Sắp xếp cạnh tốn O(E log E), các thao tác DSU có tổng chi phí gần tuyến tính.",
+            "Với đồ thị đơn liên thông, E ≤ V(V−1)/2 nên cận O(E log E) của Kruskal có thể viết O(E log V).",
+            "Cả hai cho MST; nếu có nhiều MST thì kết quả có thể khác nhau nhưng tổng trọng số bằng nhau."
           ]
         },
         {
           type: 'example',
-          title: 'Applications of MST',
+          title: "Ứng dụng cây khung nhỏ nhất",
           content: [
-            'Network design: minimize cable length',
-            'Road networks: minimize construction cost',
-            'Clustering: group similar data points',
-            'Approximation algorithms: traveling salesman problem',
-            'Image segmentation',
-            'Circuit design'
+            "Thiết kế mạng với tổng độ dài cáp nhỏ nhất.",
+            "Thiết kế mạng đường với tổng chi phí kết nối nhỏ nhất theo mô hình.",
+            "Phân cụm: bỏ một số cạnh lớn của MST để tách nhóm.",
+            "Làm thành phần trong thuật toán xấp xỉ cho bài toán người du lịch có khoảng cách thỏa bất đẳng thức tam giác.",
+            "Phân đoạn ảnh.",
+            "Thiết kế mạch."
           ]
         }
       ]
@@ -455,92 +457,107 @@ export const chapter10: Chapter = {
     {
       id: 'q10-1',
       question: 'A tree with n vertices has exactly n-1 edges.',
+      questionVi: "Cây có n đỉnh thì có đúng n−1 cạnh.",
       answer: true,
-      explanation: 'This is a fundamental property of trees.'
+      explanation: "Cây hữu hạn liên thông, không chu trình luôn có n−1 cạnh, với n ≥ 1."
     },
     {
       id: 'q10-2',
       question: 'Between any two vertices in a tree, there are multiple simple paths.',
+      questionVi: "Giữa hai đỉnh bất kỳ của cây có nhiều đường đi không lặp đỉnh.",
       answer: false,
-      explanation: 'There is exactly ONE unique simple path between any two vertices in a tree.'
+      explanation: "Giữa hai đỉnh phân biệt của cây có đúng một đường đi không lặp đỉnh."
     },
     {
       id: 'q10-3',
       question: 'In a full m-ary tree with i internal vertices, the total number of vertices is n = mi + 1.',
+      questionVi: "Cây m-phân đầy đủ có i đỉnh trong thì tổng số đỉnh n = mi + 1.",
       answer: true,
-      explanation: 'Each internal vertex has exactly m children, plus the root.'
+      explanation: "Mỗi đỉnh trong có m cạnh tới các con, nên số cạnh là mi = n−1."
     },
     {
       id: 'q10-4',
-      question: 'A binary search tree allows searching in O(log n) time in the worst case.',
+      question: "Every binary search tree guarantees O(log n) search time in the worst case.",
+      questionVi: "Mọi cây tìm kiếm nhị phân đều bảo đảm tìm kiếm O(log n) trong trường hợp xấu nhất.",
       answer: false,
-      explanation: 'BST worst case is O(n) if tree is unbalanced. Balanced BST gives O(log n).'
+      explanation: "Cây lệch có thể cao n−1 và cần Θ(n) thời gian. Cần kiểm soát chiều cao O(log n) để bảo đảm cận logarit."
     },
     {
       id: 'q10-5',
-      question: 'Huffman coding assigns shorter codes to more frequent characters.',
+      question: "In a Huffman code with positive character frequencies, a more frequent character cannot have a strictly longer code than a less frequent character.",
+      questionVi: "Trong mã Huffman với tần suất dương, ký tự thường gặp hơn không thể có mã dài hơn nghiêm ngặt so với ký tự ít gặp hơn.",
       answer: true,
-      explanation: 'This is the key principle of Huffman coding for optimal compression.'
+      explanation: "Huffman tối ưu tổng độ dài có trọng số. Nếu ký tự thường gặp hơn có mã dài hơn, đổi hai mã sẽ giảm chi phí. Hai tần suất khác nhau vẫn có thể nhận mã cùng độ dài."
     },
     {
       id: 'q10-6',
       question: 'Preorder traversal visits the root before its children.',
+      questionVi: "Duyệt tiền thứ tự thăm gốc trước các đỉnh con.",
       answer: true,
-      explanation: 'Preorder: root first, then subtrees.'
+      explanation: "Quy tắc tiền thứ tự: thăm gốc, sau đó duyệt từng cây con."
     },
     {
       id: 'q10-7',
       question: 'Inorder traversal of a binary search tree gives elements in sorted order.',
+      questionVi: "Duyệt trung thứ tự BST cho các khóa theo thứ tự đã sắp xếp.",
       answer: true,
-      explanation: 'This is a key property of BST inorder traversal.'
+      explanation: "Với các khóa phân biệt: cây con trái < gốc < cây con phải, nên kết quả tăng dần."
     },
     {
       id: 'q10-8',
-      question: 'Postfix notation requires parentheses to avoid ambiguity.',
+      question: "Postfix notation with fixed operator arities requires parentheses to avoid ambiguity.",
+      questionVi: "Ký pháp hậu tố với số toán hạng của từng toán tử đã biết cần ngoặc để tránh nhập nhằng.",
       answer: false,
-      explanation: 'Postfix (and prefix) notation never needs parentheses!'
+      explanation: "Hậu tố xác định thứ tự tính mà không cần ngoặc khi biết số toán hạng của các toán tử."
     },
     {
       id: 'q10-9',
-      question: 'Every connected graph has at least one spanning tree.',
+      question: "Every finite connected undirected graph has at least one spanning tree.",
+      questionVi: "Mọi đồ thị vô hướng hữu hạn liên thông đều có ít nhất một cây khung.",
       answer: true,
-      explanation: 'Every connected graph has a spanning tree (possibly multiple).'
+      explanation: "Có thể lấy các cạnh khám phá đỉnh mới của DFS hoặc BFS để tạo cây khung."
     },
     {
       id: 'q10-10',
       question: 'Prim\'s and Kruskal\'s algorithms always produce the same minimum spanning tree.',
+      questionVi: "Prim và Kruskal luôn tạo đúng cùng một cây khung nhỏ nhất.",
       answer: false,
-      explanation: 'They both produce an MST, but it may be different if multiple MSTs exist.'
+      explanation: "Nếu có nhiều MST, hai thuật toán có thể chọn các cạnh khác nhau; tổng trọng số tối ưu vẫn bằng nhau."
     },
     {
       id: 'q10-11',
-      question: 'Every comparison-based sorting algorithm has a worst-case lower bound of Ω(n log n) comparisons.',
+      question: "Sorting n distinct items using binary comparisons requires Ω(n log n) comparisons in the worst case.",
+      questionVi: "Sắp xếp n phần tử phân biệt bằng so sánh nhị phân cần Ω(n log n) phép so sánh ở trường hợp xấu nhất.",
       answer: true,
-      explanation: 'For n distinct items, a binary decision tree needs at least n! leaves, giving a worst-case lower bound of ⌈log₂(n!)⌉ = Ω(n log n).'
+      explanation: "Cây quyết định cần ít nhất n! lá, nên chiều cao ít nhất ⌈log₂(n!)⌉ = Ω(n log n)."
     },
     {
       id: 'q10-12',
-      question: 'In a full and balanced m-ary tree (m ≥ 2) with ℓ leaves, the height is exactly ⌈logₘ ℓ⌉.',
+      question: "In a full m-ary tree (m ≥ 2) whose leaves are all at levels h or h−1, the height is h = ⌈logₘ ℓ⌉, where ℓ is the number of leaves.",
+      questionVi: "Với cây m-phân đầy đủ, m ≥ 2, mọi lá ở mức h hoặc h−1, chiều cao h = ⌈logₘ ℓ⌉, với ℓ là số lá.",
       answer: true,
-      explanation: 'Full and balanced together imply m^(h−1) < ℓ ≤ m^h for h ≥ 1; the single-root case has h = 0. Balanced alone is insufficient.'
+      explanation: "Nếu h ≥ 1 thì m^(h−1) < ℓ ≤ mʰ. Trường hợp cây một đỉnh có ℓ = 1, h = 0. Chỉ điều kiện cân bằng chưa đủ."
     },
     {
       id: 'q10-13',
       question: 'Prefix codes ensure that no code is a prefix of another code.',
+      questionVi: "Trong mã tiền tố, không mã nào là tiền tố của mã khác.",
       answer: true,
-      explanation: 'This property allows unambiguous decoding.'
+      explanation: "Vì vậy có thể nhận ra ranh giới từng ký tự và giải mã duy nhất."
     },
     {
       id: 'q10-14',
       question: 'A full 4-ary tree can have 80 leaves.',
+      questionVi: "Cây 4-phân đầy đủ có thể có 80 lá.",
       answer: false,
-      explanation: 'For full m-ary tree: l = [(m-1)n+1]/m. With m=4, l=80 gives non-integer n.'
+      explanation: "ℓ = 3i + 1, nên i = (80−1)/3 = 79/3 không nguyên; không tồn tại cây như vậy."
     },
     {
       id: 'q10-15',
       question: 'Kruskal\'s algorithm sorts edges by weight before building the MST.',
+      questionVi: "Kruskal sắp xếp cạnh theo trọng số trước khi dựng MST.",
       answer: true,
-      explanation: 'Kruskal\'s algorithm starts by sorting all edges in ascending order of weight.'
+      explanation: "Xét cạnh theo trọng số tăng dần, chỉ thêm cạnh không tạo chu trình."
     }
   ]
 };

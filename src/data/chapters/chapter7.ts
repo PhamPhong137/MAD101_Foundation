@@ -5,21 +5,21 @@ export const chapter7: Chapter = {
   number: 7,
   title: 'Advanced Counting Techniques',
   titleVi: 'Kỹ thuật đếm nâng cao',
-  description: 'Quan hệ đệ quy, divide-and-conquer, Master Theorem',
+  description: "Quan hệ truy hồi, chia để trị và định lý Master",
   icon: '🐰',
   color: 'from-pink-500 to-rose-500',
   topics: [
     {
       id: 'recurrence-relations',
-      title: 'Recurrence Relations (Quan hệ Đệ quy)',
+      title: "Quan hệ truy hồi (Recurrence Relations)",
       content: [
         {
           type: 'text',
-          content: 'A recurrence relation defines a sequence based on previous terms.'
+          content: "Quan hệ truy hồi (Recurrence Relation) xác định các số hạng của một dãy thông qua những số hạng trước đó. Cần cho đủ giá trị ban đầu để xác định dãy."
         },
         {
           type: 'example',
-          title: 'Example 1: Compound Interest',
+          title: "Ví dụ 1: Lãi kép (Compound Interest)",
           content: [
             "1. Dữ kiện\nGửi 10.000, lãi suất 11%/năm, ghép lãi hằng năm trong 30 năm; không thêm hoặc rút tiền.",
             "2. Lập truy hồi\nP₀ = 10000; Pₙ = Pₙ₋₁ + 0,11Pₙ₋₁ = 1,11Pₙ₋₁.",
@@ -28,7 +28,7 @@ export const chapter7: Chapter = {
         },
         {
           type: 'example',
-          title: 'Example 2: Rabbit Problem — Mỗi cặp sinh k cặp con',
+          title: "Ví dụ 2: Bài toán thỏ — Mỗi cặp sinh k cặp con",
           content: [
             "1. Mô hình tổng quát\nBan đầu có một cặp thỏ non; mỗi cặp từ 2 tháng tuổi sinh k cặp thỏ con mỗi tháng; không có thỏ chết.\nk là số nguyên dương, đếm số cặp con do mỗi cặp trưởng thành sinh ra trong một tháng.",
             "2. Đại lượng và giá trị cơ sở\nFₙ là tổng số cặp thỏ ở tháng n. Quy ước tháng 1 có một cặp mới sinh; tháng 2 chưa sinh sản; bắt đầu sinh ở tháng 3.\nF₁ = 1, F₂ = 1. Số cá thể thỏ là 2Fₙ.",
@@ -39,7 +39,7 @@ export const chapter7: Chapter = {
         },
         {
           type: 'example',
-          title: 'Example 3: Tower of Hanoi',
+          title: "Ví dụ 3: Tháp Hà Nội (Tower of Hanoi)",
           content: [
             "1. Quy tắc\nChuyển n đĩa từ cọc A sang C, dùng B làm trung gian. Mỗi lần chuyển một đĩa; không đặt đĩa lớn lên đĩa nhỏ.",
             "2. Phân rã bài toán\nChuyển n−1 đĩa từ A sang B: Hₙ₋₁ bước.\nChuyển đĩa lớn nhất từ A sang C: 1 bước.\nChuyển n−1 đĩa từ B sang C: Hₙ₋₁ bước.",
@@ -54,7 +54,7 @@ export const chapter7: Chapter = {
         },
         {
           type: 'example',
-          title: 'Example 4: Bit Strings Without Consecutive 0s',
+          title: "Ví dụ 4: Chuỗi bit không có hai số 0 liên tiếp",
           content: [
             "1. Mục tiêu và cơ sở\naₙ là số chuỗi n bit không có hai số 0 liên tiếp.\na₀ = 1 (chuỗi rỗng); a₁ = 2; a₂ = 3.",
             "2. Chia theo phần cuối — n ≥ 2\nKết thúc bằng 1: nối 1 vào một chuỗi hợp lệ dài n−1 → aₙ₋₁ cách.\nKết thúc bằng 0: phải kết thúc bằng 10 → aₙ₋₂ cách.",
@@ -65,12 +65,12 @@ export const chapter7: Chapter = {
     },
     {
       id: 'banking-problems',
-      title: 'Bài toán ngân hàng — Công thức tổng quát dễ hiểu',
+      title: "Mô hình ngân hàng (Banking Models) — Công thức và ví dụ",
       content: [
         {
           type: 'text',
           title: 'Cách học phần này',
-          content: 'Học trước lãi đơn, lãi kép, hiện giá, gửi góp và trả góp. Tag [Nâng cao] đánh dấu phần mở rộng: khai triển công thức, dư nợ sau nhiều kỳ, ghép lãi trong năm, EAR, ghép liên tục và logarit. Các ví dụ bên dưới được đánh số để đối chiếu từng dạng.'
+          content: "Học trước lãi đơn, lãi kép, hiện giá, gửi góp và trả góp. Nhãn [Nâng cao] đánh dấu phần mở rộng: khai triển công thức, dư nợ sau nhiều kỳ, ghép lãi trong năm, EAR, ghép liên tục và logarit. Các ví dụ bên dưới được đánh số để đối chiếu từng dạng."
         },
         {
           type: 'text',
@@ -266,19 +266,19 @@ export const chapter7: Chapter = {
     },
     {
       id: 'divide-and-conquer',
-      title: 'Divide-and-Conquer and Recurrence Relations',
+      title: "Chia để trị và quan hệ truy hồi (Divide-and-Conquer and Recurrence Relations)",
       content: [
         {
           type: 'theorem',
-          title: 'Divide-and-Conquer Recurrence',
+          title: "Truy hồi chia để trị (Divide-and-Conquer Recurrence)",
           content: [
-            'A divide-and-conquer recurrence relation has the form: f(n) = af(n/b) + g(n)',
-            'where a, b are constants and g(n) is some function.'
+            "Thuật toán chia để trị thường có truy hồi T(n) = aT(n/b) + g(n).",
+            "a là số bài toán con, b > 1 là hệ số giảm kích thước; g(n) là chi phí chia, ghép và xử lý ngoài các lời gọi con. Cần có trường hợp cơ sở và quy ước làm tròn kích thước."
           ]
         },
         {
           type: 'example',
-          title: 'Merge Sort Recurrence',
+          title: "Truy hồi sắp xếp trộn (Merge Sort)",
           content: [
             "1. Mô hình thời gian\nT(1) = Θ(1). Hai bài toán con cỡ n/2, cộng thời gian trộn Θ(n).\nT(n) = 2T(n/2) + Θ(n) ⇒ T(n) = Θ(n log n).",
             "2. Đếm chính xác phép so sánh khóa trong trường hợp xấu nhất\nVới n = 2ᵏ: C(1) = 0; C(n) = 2C(n/2) + n−1.\nTrộn hai danh sách tổng n phần tử cần nhiều nhất n−1 phép so sánh khóa.",
@@ -287,7 +287,7 @@ export const chapter7: Chapter = {
         },
         {
           type: 'example',
-          title: 'Example: Simple Recurrence',
+          title: "Ví dụ: Quan hệ truy hồi đơn giản",
           content: [
             "1. Dữ kiện\nf(1)=2; f(n)=f(n/3)+1, xét n=3ᵏ.",
             "2. Tính lần lượt\nf(3)=3; f(9)=4; f(27)=5; f(81)=6.",
@@ -296,20 +296,20 @@ export const chapter7: Chapter = {
         },
         {
           type: 'theorem',
-          title: 'Master Theorem',
+          title: "Định lý Master (Master Theorem)",
           content: ['Xét T(n) = aT(n/b) + cnᵈ, với T(1) là hằng số dương, a ≥ 1, b > 1, c > 0, d ≥ 0.', 'Dạng dưới xét n = bᵏ (k nguyên không âm; b nguyên ≥ 2). Các phép làm tròn cần được xử lý khi mở rộng ra mọi n.']
         },
         {
           type: 'formula',
           content: [
-            'T(n) = Θ(nᵈ) if a < bᵈ',
-            'T(n) = Θ(nᵈ log n) if a = bᵈ',
-            'T(n) = Θ(n^(log_b a)) if a > bᵈ'
+            "T(n) = Θ(nᵈ) nếu a < bᵈ",
+            "T(n) = Θ(nᵈ log n) nếu a = bᵈ",
+            "T(n) = Θ(n^(log_b a)) nếu a > bᵈ"
           ]
         },
         {
           type: 'example',
-          title: 'Master Theorem Examples',
+          title: "Ví dụ: Áp dụng định lý Master",
           content: [
             "(a) T(n)=2T(n/2)+n\na=2, b=2, d=1 ⇒ a=bᵈ.\nT(n)=Θ(n log n).",
             "(b) T(n)=4T(n/2)+n\na=4, b=2, d=1 ⇒ a>bᵈ.\nT(n)=Θ(n²).",
@@ -318,14 +318,14 @@ export const chapter7: Chapter = {
         },
         {
           type: 'theorem',
-          title: 'Fast Multiplication Algorithm',
+          title: "Nhân nhanh Karatsuba (Fast Multiplication)",
           content: [
-            'Conventional multiplication of two n-bit integers: O(n²).',
-            'Fast algorithm: Let a = 2ⁿA₁ + A₀, b = 2ⁿB₁ + B₀',
-            'ab = (2²ⁿ + 2ⁿ)A₁B₁ + 2ⁿ(A₁-A₀)(B₀-B₁) + (2ⁿ + 1)A₀B₀',
-            'Only 3 multiplications instead of 4!',
-            'Recurrence: f(2n) = 3f(n) + Cn',
-            'By Master Theorem: f(n) = O(n^(log₂ 3)) (log₂ 3 ≈ 1,585; O(n^1.6) là một cận trên rộng hơn)'
+            "Nhân thông thường hai số n bit có thời gian O(n²) theo mô hình phép toán bit.",
+            "Để nhân hai số có tối đa 2n bit, tách a = 2ⁿA₁ + A₀ và b = 2ⁿB₁ + B₀; mỗi khối có tối đa n bit.",
+            "ab = (2²ⁿ + 2ⁿ)A₁B₁ + 2ⁿ(A₁−A₀)(B₀−B₁) + (2ⁿ + 1)A₀B₀.",
+            "Chỉ cần ba tích A₁B₁, A₀B₀, (A₁−A₀)(B₀−B₁), thay vì bốn tích của cách chia khối trực tiếp. Các phép cộng và dịch bit tốn O(n).",
+            "Truy hồi thời gian: T(2n) = 3T(n) + Θ(n).",
+            "Theo định lý Master: T(n) = Θ(n^(log₂ 3)), với log₂ 3 ≈ 1,585. O(n^1.6) là cận trên rộng hơn."
           ]
         }
       ]
@@ -334,63 +334,73 @@ export const chapter7: Chapter = {
   quiz: [
     {
       id: 'q7-1',
-      question: 'The Fibonacci sequence is defined by fₙ = fₙ₋₁ + fₙ₋₂ with f₁ = f₂ = 1.',
+      question: "The Fibonacci sequence is defined by f₁ = f₂ = 1 and fₙ = fₙ₋₁ + fₙ₋₂ for n ≥ 3.",
+      questionVi: "Dãy Fibonacci có thể định nghĩa bằng f₁ = f₂ = 1 và fₙ = fₙ₋₁ + fₙ₋₂ với n ≥ 3.",
       answer: true,
-      explanation: 'This is the standard definition of the Fibonacci sequence.'
+      explanation: "Đây là cách đánh chỉ số từ 1; tương thích với quy ước F₀ = 0, F₁ = 1."
     },
     {
       id: 'q7-2',
-      question: 'The Tower of Hanoi with n disks requires exactly 2ⁿ - 1 moves.',
+      question: "For n ≥ 1, the minimum number of moves to solve the Tower of Hanoi with n disks is 2ⁿ − 1.",
+      questionVi: "Với n ≥ 1, số bước ít nhất để giải Tháp Hà Nội với n đĩa là 2ⁿ − 1.",
       answer: true,
-      explanation: 'The recurrence Hₙ = 2Hₙ₋₁ + 1 with H₁ = 1 gives Hₙ = 2ⁿ - 1.'
+      explanation: "H₀ = 0 và Hₙ = 2Hₙ₋₁ + 1 cho Hₙ = 2ⁿ − 1. Từ “ít nhất” phân biệt lời giải tối ưu với lời giải có bước thừa."
     },
     {
       id: 'q7-3',
       question: 'Merge sort has worst-case time complexity Θ(n log n).',
+      questionVi: "Sắp xếp trộn có thời gian xấu nhất Θ(n log n).",
       answer: true,
-      explanation: 'Θ(n log n) is the tight bound. O(n²) is also a valid but looser upper bound; it should not be marked false as a Big-O statement.'
+      explanation: "Đây là cận chặt. O(n²) vẫn là cận trên hợp lệ nhưng rộng hơn."
     },
     {
       id: 'q7-4',
-      question: 'In the Master Theorem, if a = bᵈ, then f(n) = O(nᵈ log n).',
+      question: "For T(n) = aT(n/b) + cnᵈ with the assumptions stated in this chapter, a = bᵈ implies T(n) = Θ(nᵈ log n).",
+      questionVi: "Với T(n) = aT(n/b) + cnᵈ thỏa các giả thiết trong chương, a = bᵈ suy ra T(n) = Θ(nᵈ log n).",
       answer: true,
-      explanation: 'This is the second case of the Master Theorem.'
+      explanation: "Đây là trường hợp cân bằng của định lý Master dạng số hạng đa thức."
     },
     {
       id: 'q7-5',
       question: 'The fast multiplication algorithm reduces complexity from O(n²) to approximately O(n^1.6).',
+      questionVi: "Nhân nhanh giảm thời gian từ O(n²) xuống một cận trên xấp xỉ O(n^1.6).",
       answer: true,
-      explanation: 'By using 3 multiplications instead of 4, we get O(n^(log₂ 3)) (log₂ 3 ≈ 1,585; O(n^1.6) là một cận trên rộng hơn).'
+      explanation: "Karatsuba có thời gian Θ(n^(log₂ 3)), số mũ khoảng 1,585 nên cũng thuộc O(n^1.6)."
     },
     {
       id: 'q7-6',
       question: 'A divide-and-conquer recurrence has the form f(n) = af(n/b) + g(n).',
+      questionVi: "Truy hồi chia để trị có dạng f(n) = af(n/b) + g(n).",
       answer: true,
-      explanation: 'This is the standard form for divide-and-conquer algorithms.'
+      explanation: "a bài toán con cỡ n/b và chi phí ngoài đệ quy g(n); cần thêm điều kiện cơ sở."
     },
     {
       id: 'q7-7',
-      question: 'The number of bit strings of length n without consecutive 0s follows the Fibonacci sequence.',
+      question: "For n ≥ 0, the number of length-n bit strings without consecutive zeros is Fₙ₊₂, where F₀ = 0 and F₁ = 1.",
+      questionVi: "Với n ≥ 0, số chuỗi n bit không có hai số 0 liên tiếp là Fₙ₊₂, với F₀ = 0, F₁ = 1.",
       answer: true,
-      explanation: 'The recurrence aₙ = aₙ₋₁ + aₙ₋₂ is the same as Fibonacci.'
+      explanation: "a₀ = 1, a₁ = 2 và aₙ = aₙ₋₁ + aₙ₋₂, nên là dãy Fibonacci dịch hai chỉ số."
     },
     {
       id: 'q7-8',
-      question: 'If f(n) = 4f(n/2) + n, then by Master Theorem f(n) = O(n log n).',
+      question: "If T(1) = 1 and T(n) = 4T(n/2) + n for n = 2ᵏ, then T(n) = O(n log n).",
+      questionVi: "Nếu T(1) = 1 và T(n) = 4T(n/2) + n với n = 2ᵏ thì T(n) = O(n log n).",
       answer: false,
-      explanation: 'Here a=4, b=2, d=1, so a > bᵈ. Therefore f(n) = O(n²).'
+      explanation: "a = 4 > 2¹, nên T(n) = Θ(n²). Tỉ số n²/(n log n) tăng vô hạn nên không thuộc O(n log n)."
     },
     {
       id: 'q7-9',
-      question: 'Compound interest with rate r follows the recurrence Pₙ = (1+r)Pₙ₋₁.',
+      question: "With a fixed per-period rate r and no deposits or withdrawals, compound interest follows Pₙ = (1+r)Pₙ₋₁.",
+      questionVi: "Với lãi suất mỗi kỳ r cố định và không gửi hoặc rút thêm, lãi kép có truy hồi Pₙ = (1+r)Pₙ₋₁.",
       answer: true,
-      explanation: 'Each year the amount is multiplied by (1+r).'
+      explanation: "Số dư mỗi kỳ bằng số dư kỳ trước cộng lãi rPₙ₋₁; r và chỉ số n phải dùng cùng đơn vị kỳ."
     },
     {
       id: 'q7-10',
       question: 'The Master Theorem can be applied to any recurrence relation.',
+      questionVi: "Định lý Master áp dụng được cho mọi quan hệ truy hồi.",
       answer: false,
-      explanation: 'Master Theorem requires divide-and-conquer structure and assumptions on the nonrecursive term. This chapter uses the polynomial-term version; more general versions also exist.'
+      explanation: "Định lý yêu cầu dạng chia để trị và các giả thiết về số hạng ngoài đệ quy. Chương này dùng phiên bản số hạng cnᵈ."
     }
   ]
 };

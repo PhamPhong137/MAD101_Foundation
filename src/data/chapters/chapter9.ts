@@ -5,74 +5,75 @@ export const chapter9: Chapter = {
   number: 9,
   title: 'Graphs',
   titleVi: 'Đồ thị',
-  description: 'Lý thuyết đồ thị, Euler, Hamilton paths, và thuật toán đường đi ngắn nhất',
+  description: "Lý thuyết đồ thị, đường đi Euler và Hamilton, thuật toán đường đi ngắn nhất",
   icon: '🔗',
   color: 'from-indigo-500 to-purple-500',
   topics: [
     {
       id: 'graphs-models',
-      title: 'Graphs and Graph Models',
+      title: "Đồ thị và mô hình đồ thị (Graphs and Graph Models)",
       content: [
         {
           type: 'theorem',
-          title: 'Definition',
-          content: 'A graph G = (V, E) consists of V, a non-empty set of vertices (or nodes), and E, a set of edges. Each edge has one or two vertices associated with it, called endpoints.'
+          title: "Định nghĩa (Definition)",
+          content: "Đồ thị (Graph) G = (V,E) gồm tập đỉnh V khác rỗng và tập cạnh E. Mỗi cạnh nối hai đầu mút (Endpoints), có thể trùng nhau nếu là khuyên. Với đồ thị có hướng, thứ tự đầu mút xác định hướng cạnh. Chương này xét các đồ thị hữu hạn."
         },
         {
           type: 'theorem',
-          title: 'Graph Classification',
+          title: "Phân loại đồ thị (Graph Classification)",
           content: [
-            'Undirected graphs: Simple graphs, Multigraphs, Pseudographs',
-            'Directed graphs: Simple directed graphs, Directed multigraphs'
+            "Đồ thị vô hướng (Undirected): đồ thị đơn, đa đồ thị, giả đồ thị.",
+            "Đồ thị có hướng (Directed): đồ thị có hướng đơn và đa đồ thị có hướng.",
+            "Quy ước trong chương: đa đồ thị cho phép cạnh song song nhưng không có khuyên; giả đồ thị cho phép cả hai. Một số tài liệu dùng thuật ngữ khác."
           ]
         },
         {
           type: 'theorem',
-          title: 'Simple Graph',
-          content: 'For any two vertices there is at most one edge connecting them, and there are no loops.'
+          title: "Đồ thị đơn (Simple Graph)",
+          content: "Đồ thị đơn vô hướng không có khuyên; giữa hai đỉnh phân biệt có nhiều nhất một cạnh."
         },
         {
           type: 'theorem',
-          title: 'Multigraph',
-          content: 'There are possibly multiple edges between vertices, but no loops.'
+          title: "Đa đồ thị (Multigraph)",
+          content: "Đa đồ thị có thể có nhiều cạnh song song giữa hai đỉnh, nhưng không có khuyên theo quy ước của chương."
         },
         {
           type: 'theorem',
-          title: 'Pseudograph',
-          content: 'There are possibly multiple edges and loops.'
+          title: "Giả đồ thị (Pseudograph)",
+          content: "Giả đồ thị có thể có cạnh song song và khuyên (Loop): cạnh nối một đỉnh với chính nó."
         }
       ]
     },
     {
       id: 'terminology',
-      title: 'Graph Terminology and Special Types',
+      title: "Thuật ngữ và các đồ thị đặc biệt (Graph Terminology and Special Types)",
       content: [
         {
           type: 'theorem',
-          title: 'Basic Terminology (Undirected)',
+          title: "Thuật ngữ cơ bản cho đồ thị vô hướng",
           content: [
-            'Adjacent vertices: Two vertices connected by an edge',
-            'Incident: An edge is incident with its endpoints',
-            'Degree of vertex v: deg(v) = number of edges incident with v (loop counts twice)'
+            "Hai đỉnh kề nhau (Adjacent) nếu có cạnh nối chúng.",
+            "Một cạnh liên thuộc (Incident) với các đỉnh đầu mút của nó.",
+            "Bậc (Degree) deg(v) là số đầu mút cạnh tại v; mỗi khuyên đóng góp 2 vào bậc."
           ]
         },
         {
           type: 'image',
           title: "Phân biệt ba loại đồ thị",
           imageSrc: '/images/chapter9/graph-types.svg',
-          content: "Đồ thị đơn không có cạnh song song hay khuyên; multigraph cho phép cạnh song song; pseudograph cho phép cả khuyên."
+          content: "Đồ thị đơn không có cạnh song song hoặc khuyên; đa đồ thị (Multigraph) cho phép cạnh song song; giả đồ thị (Pseudograph) cho phép cả khuyên."
         },
         {
           type: 'theorem',
-          title: 'Handshaking Theorem (Undirected)',
+          title: "Định lý bắt tay cho đồ thị vô hướng (Handshaking Theorem)",
           content: [
-            'In an undirected graph G with e edges: Σ deg(v) = 2e',
-            'Therefore, the number of vertices of odd degree is even.'
+            "Trong đồ thị vô hướng hữu hạn có e cạnh: Σ deg(v) = 2e, lấy tổng trên mọi v ∈ V. Mỗi cạnh đóng góp hai đầu mút, kể cả khuyên.",
+            "Hệ quả: số đỉnh có bậc lẻ luôn là số chẵn."
           ]
         },
         {
           type: 'example',
-          title: 'Example: Degree Sequences',
+          title: "Ví dụ: Dãy bậc (Degree Sequences)",
           content: [
             "Mục tiêu — Đồ thị đơn có 5 đỉnh\nKiểm tra tổng bậc chẵn là điều kiện cần; sau đó phải kiểm tra có dựng được đồ thị hay không.",
             "(a) 1, 2, 3, 3, 4 — Không tồn tại\nTổng bậc = 13 là số lẻ, trái định lý bắt tay.",
@@ -82,39 +83,39 @@ export const chapter9: Chapter = {
         },
         {
           type: 'theorem',
-          title: 'Directed Graph Terminology',
+          title: "Thuật ngữ cho đồ thị có hướng",
           content: [
-            'In-degree deg⁻(v): number of edges with v as terminal vertex',
-            'Out-degree deg⁺(v): number of edges with v as initial vertex',
-            'Handshaking: Σ deg⁺(v) = Σ deg⁻(v) = |E|'
+            "Bậc vào (In-degree) deg⁻(v): số cạnh kết thúc ở v.",
+            "Bậc ra (Out-degree) deg⁺(v): số cạnh bắt đầu ở v.",
+            "Σᵥ deg⁺(v) = Σᵥ deg⁻(v) = |E|. Một khuyên đóng góp 1 vào bậc vào và 1 vào bậc ra."
           ]
         },
         {
           type: 'theorem',
-          title: 'Complete Graph Kₙ',
+          title: "Đồ thị đầy đủ Kₙ (Complete Graph)",
           content: [
-            'n vertices, every pair of distinct vertices connected by exactly one edge.',
-            'Number of edges: n(n-1)/2',
-            'Each vertex has degree n-1'
+            "Có n ≥ 1 đỉnh; mỗi cặp đỉnh phân biệt nối bởi đúng một cạnh.",
+            "Số cạnh: n(n−1)/2.",
+            "Mỗi đỉnh có bậc n−1."
           ]
         },
         {
           type: 'theorem',
-          title: 'Cycle Cₙ (n ≥ 3)',
+          title: "Đồ thị chu trình Cₙ (Cycle), n ≥ 3",
           content: [
-            'n vertices v₁, v₂, ..., vₙ and edges v₁v₂, v₂v₃, ..., vₙ₋₁vₙ, vₙv₁',
-            'Number of edges: n',
-            'Each vertex has degree 2'
+            "Có n đỉnh v₁, …, vₙ và các cạnh v₁v₂, v₂v₃, …, vₙ₋₁vₙ, vₙv₁.",
+            "Số cạnh: n.",
+            "Mỗi đỉnh có bậc 2."
           ]
         },
         {
           type: 'theorem',
-          title: 'Wheel Wₙ (n ≥ 3)',
+          title: "Đồ thị bánh xe Wₙ (Wheel), n ≥ 3",
           content: [
-            'Add one vertex to Cₙ and connect it to all other vertices.',
-            'Number of vertices: n + 1',
-            'Number of edges: 2n',
-            'Center vertex has degree n, others have degree 3'
+            "Tạo Wₙ bằng cách thêm một đỉnh tâm vào Cₙ và nối tâm với mọi đỉnh của Cₙ.",
+            "Số đỉnh: n + 1. Quy ước chỉ số Wₙ ở đây dùng số đỉnh ngoài.",
+            "Số cạnh: 2n.",
+            "Đỉnh tâm có bậc n; các đỉnh ngoài có bậc 3."
           ]
         },
         {
@@ -125,11 +126,11 @@ export const chapter9: Chapter = {
         },
         {
           type: 'theorem',
-          title: 'n-Cube Qₙ (n ≥ 1)',
+          title: "Đồ thị siêu lập phương Qₙ (n-Cube), n ≥ 1",
           content: [
-            '2ⁿ vertices represented by bit strings of length n. Two vertices connected if their bit strings differ in exactly one position.',
-            'Number of edges: n·2ⁿ⁻¹',
-            'Each vertex has degree n'
+            "Có 2ⁿ đỉnh, biểu diễn bằng các chuỗi n bit. Hai đỉnh kề nhau khi hai chuỗi khác đúng một vị trí.",
+            "Số cạnh: n·2ⁿ⁻¹.",
+            "Mỗi đỉnh có bậc n."
           ]
         },
         {
@@ -140,15 +141,15 @@ export const chapter9: Chapter = {
         },
         {
           type: 'theorem',
-          title: 'Bipartite Graph',
-          content: 'A simple graph G is bipartite if vertex set can be divided into two disjoint subsets V₁ and V₂ such that each edge connects a vertex from V₁ to a vertex from V₂.'
+          title: "Đồ thị hai phía (Bipartite Graph)",
+          content: "Đồ thị đơn là đồ thị hai phía (Bipartite) nếu V chia được thành hai tập rời nhau V₁, V₂ sao cho mỗi cạnh nối một đỉnh V₁ với một đỉnh V₂; không có cạnh trong cùng một phía."
         },
         {
           type: 'theorem',
-          title: 'Complete Bipartite Graph Kₘ,ₙ',
+          title: "Đồ thị hai phía đầy đủ Kₘ,ₙ (Complete Bipartite Graph)",
           content: [
-            'Vertex set divided into subsets of m and n vertices. Two vertices connected if and only if they are in different subsets.',
-            'Number of edges: m × n'
+            "Hai phía có lần lượt m, n đỉnh, với m,n ≥ 1. Mỗi đỉnh phía này nối với mọi đỉnh phía kia, không có cạnh trong cùng phía.",
+            "Số đỉnh: m + n; số cạnh: mn."
           ]
         },
         {
@@ -159,28 +160,28 @@ export const chapter9: Chapter = {
         },
         {
           type: 'note',
-          title: 'Which special graphs are bipartite?',
+          title: "Đồ thị đặc biệt nào là đồ thị hai phía?",
           content: [
-            'Kₙ: Only K₁ and K₂',
-            'Cₙ: Yes if n is even',
-            'Wₙ: No (contains odd cycles)',
-            'Qₙ: Yes (always bipartite)'
+            "Kₙ: chỉ K₁ và K₂ là hai phía, với n ≥ 1.",
+            "Cₙ: là hai phía khi và chỉ khi n chẵn.",
+            "Wₙ: không là hai phía vì chứa tam giác.",
+            "Qₙ: luôn là hai phía; chia các chuỗi theo số bit 1 chẵn hoặc lẻ."
           ]
         }
       ]
     },
     {
       id: 'representation',
-      title: 'Representing Graphs and Isomorphism',
+      title: "Biểu diễn đồ thị và đẳng cấu (Graph Representation and Isomorphism)",
       content: [
         {
           type: 'theorem',
-          title: 'Adjacency Matrix (Undirected)',
+          title: "Ma trận kề vô hướng (Adjacency Matrix)",
           content: [
-            'For graph G with vertices v₁, v₂, ..., vₙ, adjacency matrix A = [aᵢⱼ] where:',
-            'aᵢⱼ = number of edges connecting vᵢ and vⱼ',
-            'For simple graphs: aᵢⱼ ∈ {0, 1}',
-            'Matrix is symmetric: aᵢⱼ = aⱼᵢ'
+            "Với thứ tự đỉnh v₁, …, vₙ, ma trận kề A = [aᵢⱼ] của đồ thị vô hướng được xác định như sau:",
+            "Nếu i ≠ j, aᵢⱼ là số cạnh giữa vᵢ và vⱼ. Trong chương này, aᵢᵢ bằng số khuyên tại vᵢ, mỗi khuyên tính một lần.",
+            "Với đồ thị đơn, aᵢⱼ ∈ {0,1} và đường chéo bằng 0.",
+            "A đối xứng: aᵢⱼ = aⱼᵢ. Khi có khuyên, tổng hàng không bằng bậc đỉnh vì bậc đếm mỗi khuyên hai lần."
           ]
         },
         {
@@ -191,28 +192,28 @@ export const chapter9: Chapter = {
         },
         {
           type: 'theorem',
-          title: 'Adjacency Matrix (Directed)',
+          title: "Ma trận kề có hướng (Adjacency Matrix)",
           content: [
-            'For directed graph G with vertices v₁, v₂, ..., vₙ:',
-            'aᵢⱼ = number of edges from vᵢ to vⱼ',
-            'Matrix may not be symmetric'
+            "Với thứ tự đỉnh v₁, …, vₙ của đồ thị có hướng:",
+            "aᵢⱼ là số cạnh đi từ vᵢ đến vⱼ.",
+            "Ma trận kề có thể không đối xứng."
           ]
         },
         {
           type: 'theorem',
-          title: 'Incidence Matrix',
+          title: "Ma trận liên thuộc (Incidence Matrix)",
           content: [
-            "For an undirected loopless graph with n vertices and m edges, the incidence matrix M has size n × m.",
-            "mᵢⱼ = 1 if vertex vᵢ is an endpoint of edge eⱼ; otherwise mᵢⱼ = 0.",
+            "Với đồ thị vô hướng không có khuyên, n đỉnh và m cạnh, ma trận liên thuộc M có kích thước n × m.",
+            "mᵢⱼ = 1 nếu vᵢ là đầu mút của eⱼ; ngược lại mᵢⱼ = 0.",
             "Mỗi cột có đúng hai số 1. Đồ thị có khuyên hoặc có hướng cần quy ước riêng."
           ]
         },
         {
           type: 'theorem',
-          title: 'Graph Isomorphism',
+          title: "Đẳng cấu đồ thị (Graph Isomorphism)",
           content: [
-            'Two graphs G and H are isomorphic if there exists a bijection f: V(G) → V(H) such that:',
-            'u and v are adjacent in G ⟺ f(u) and f(v) are adjacent in H'
+            "Hai đồ thị đơn G, H đẳng cấu (Isomorphic) nếu có một song ánh f: V(G) → V(H) bảo toàn quan hệ kề theo cả hai chiều:",
+            "u, v kề nhau trong G ⇔ f(u), f(v) kề nhau trong H. Với đa đồ thị cần bảo toàn cả số cạnh song song và khuyên."
           ]
         },
         {
@@ -223,52 +224,53 @@ export const chapter9: Chapter = {
         },
         {
           type: 'theorem',
-          title: 'Graph Invariants',
+          title: "Bất biến đồ thị (Graph Invariants)",
           content: [
-            'Properties preserved under isomorphism:',
-            'Number of vertices',
-            'Number of edges',
-            'Degree sequence',
-            'Existence of circuits/paths of certain lengths',
-            'Connectivity properties'
+            "Các tính chất được bảo toàn qua đẳng cấu gồm:",
+            "Số đỉnh.",
+            "Số cạnh.",
+            "Dãy bậc.",
+            "Sự tồn tại đường đi hoặc chu trình có độ dài nhất định.",
+            "Tính liên thông và số thành phần liên thông."
           ]
         },
         {
           type: 'note',
-          title: '⚠️ Important',
-          content: 'Having the same invariants is necessary but NOT sufficient for isomorphism! Two graphs can have same invariants but not be isomorphic.'
+          title: "⚠️ Lưu ý",
+          content: "Có cùng số đỉnh, số cạnh và dãy bậc là điều kiện cần, chưa đủ để kết luận đẳng cấu. Để chứng minh đẳng cấu, cần chỉ ra một song ánh bảo toàn toàn bộ quan hệ kề."
         }
       ]
     },
     {
       id: 'connectivity',
-      title: 'Connectivity',
+      title: "Tính liên thông (Connectivity)",
       content: [
         {
           type: 'theorem',
-          title: 'Path and Circuit',
+          title: "Hành trình, đường đi và chu trình (Walk, Path and Circuit)",
           content: [
-            'Path of length n from u to v: sequence of edges x₀x₁, x₁x₂, ..., xₙ₋₁xₙ where x₀ = u, xₙ = v',
-            'Circuit: path that starts and ends at same vertex (length > 0)',
-            'Theo quy ước của chương: simple path/circuit không lặp cạnh (trail). Một số tài liệu dùng “simple path” cho đường không lặp đỉnh; cần phân biệt khi đếm bằng ma trận'
+            "Hành trình (Walk) độ dài r từ u đến v là dãy đỉnh x₀, …, xᵣ với x₀ = u, xᵣ = v, các đỉnh liên tiếp nối bằng cạnh phù hợp; được lặp đỉnh và cạnh.",
+            "Vết (Trail) là hành trình không lặp cạnh. Đường đi không lặp đỉnh (Simple Path) không đi qua một đỉnh nhiều lần.",
+            "Hành trình khép kín có điểm đầu bằng điểm cuối. Chu trình không lặp đỉnh (Cycle) chỉ lặp đỉnh đầu ở bước kết thúc.",
+            "Một số giáo trình dùng “path” theo nghĩa hành trình và “simple path” theo nghĩa không lặp cạnh. Khi đọc đề, kiểm tra quy ước; công thức ma trận bên dưới đếm Walk."
           ]
         },
         {
           type: 'theorem',
-          title: 'Connected Graph (Undirected)',
-          content: 'An undirected graph is connected if there is a path between every pair of distinct vertices.'
+          title: "Đồ thị vô hướng liên thông (Connected Graph)",
+          content: "Đồ thị vô hướng liên thông nếu giữa mọi cặp đỉnh phân biệt đều tồn tại đường đi."
         },
         {
           type: 'theorem',
-          title: 'Connected Component',
-          content: 'A connected component is a maximal connected subgraph.'
+          title: "Thành phần liên thông (Connected Component)",
+          content: "Thành phần liên thông là một đồ thị con liên thông cực đại: không thể thêm đỉnh nào từ đồ thị ban đầu mà vẫn giữ liên thông với thành phần đó."
         },
         {
           type: 'theorem',
-          title: 'Cut Vertex and Cut Edge',
+          title: "Đỉnh cắt và cầu (Cut Vertex and Bridge)",
           content: [
-            'Cut vertex (articulation point): Removing it (and incident edges) increases number of connected components',
-            'Cut edge (bridge): Removing it increases number of connected components'
+            "Đỉnh cắt (Cut Vertex / Articulation Point): xóa đỉnh đó cùng các cạnh liên thuộc làm tăng số thành phần liên thông.",
+            "Cầu (Bridge / Cut Edge): xóa cạnh đó làm tăng số thành phần liên thông."
           ]
         },
         {
@@ -279,13 +281,13 @@ export const chapter9: Chapter = {
         },
         {
           type: 'theorem',
-          title: 'Strongly Connected (Directed)',
-          content: 'A directed graph is strongly connected if for all pairs of vertices u and v, there is a path from u to v AND from v to u.'
+          title: "Liên thông mạnh trong đồ thị có hướng (Strong Connectivity)",
+          content: "Đồ thị có hướng liên thông mạnh nếu với mọi cặp u, v, có đường đi có hướng từ u đến v và từ v đến u."
         },
         {
           type: 'theorem',
-          title: 'Weakly Connected (Directed)',
-          content: 'A directed graph is weakly connected if the underlying undirected graph is connected.'
+          title: "Liên thông yếu trong đồ thị có hướng (Weak Connectivity)",
+          content: "Đồ thị có hướng liên thông yếu nếu bỏ hướng của mọi cạnh thì thu được đồ thị vô hướng liên thông."
         },
         {
           "type": "image",
@@ -295,67 +297,68 @@ export const chapter9: Chapter = {
         },
         {
           type: 'theorem',
-          title: 'Counting Paths',
+          title: "Đếm hành trình bằng ma trận kề (Counting Walks)",
           content: [
-            "Let A be the adjacency matrix. The entry (i,j) of Aʳ counts walks of length r from vᵢ to vⱼ.",
-            "Walk cho phép lặp đỉnh và cạnh; đây không phải công thức đếm đường đi không lặp đỉnh.",
-            "Ví dụ A–B–C: có 2 walk độ dài 2 từ B về B: B–A–B và B–C–B."
+            "Với ma trận kề A theo quy ước của chương, phần tử (i,j) của Aʳ đếm số hành trình (Walk) độ dài r từ vᵢ đến vⱼ, với r là số nguyên không âm.",
+            "Hành trình được lặp đỉnh và cạnh; đây không phải công thức đếm đường đi không lặp đỉnh.",
+            "Ví dụ đồ thị A–B–C: có hai hành trình độ dài 2 từ B về B, là B–A–B và B–C–B."
           ]
         }
       ]
     },
     {
       id: 'euler-hamilton',
-      title: 'Euler and Hamilton Paths',
+      title: "Đường đi Euler và Hamilton (Euler and Hamilton Paths)",
       content: [
         {
           type: 'text',
-          content: 'The Seven Bridges of Königsberg: Is it possible to walk through the city crossing each bridge exactly once and return to starting point?'
+          content: "Bài toán bảy cây cầu Königsberg: có thể đi qua mỗi cầu đúng một lần rồi quay về điểm xuất phát hay không? Mô hình hóa mỗi vùng đất bằng một đỉnh, mỗi cầu bằng một cạnh."
         },
         {
           type: 'theorem',
-          title: 'Euler Circuit and Path',
+          title: "Chu trình và đường đi Euler (Euler Circuit and Path)",
           content: [
-            'Euler circuit: A simple circuit containing all edges',
-            'Euler path: A simple path containing all edges'
+            "Đường đi Euler (Euler Path / Euler Trail): hành trình đi qua mỗi cạnh đúng một lần; có thể lặp đỉnh.",
+            "Chu trình Euler (Euler Circuit): đường đi Euler khép kín, quay về đỉnh đầu.",
+            "Đường đi Euler mở: điểm đầu và điểm cuối khác nhau. Các tiêu chuẩn dưới xét đồ thị vô hướng hữu hạn liên thông, có ít nhất một cạnh."
           ]
         },
         {
           type: 'theorem',
-          title: 'Euler Circuit Existence (Undirected)',
-          content: 'A connected multigraph has an Euler circuit if and only if every vertex has even degree.'
+          title: "Điều kiện có chu trình Euler trong đồ thị vô hướng",
+          content: "Đồ thị vô hướng hữu hạn liên thông có ít nhất một cạnh có chu trình Euler khi và chỉ khi mọi đỉnh đều có bậc chẵn. Cho phép cạnh song song và khuyên, với khuyên tính hai vào bậc."
         },
         {
           type: 'theorem',
-          title: 'Euler Path Existence (Undirected)',
-          content: 'A connected multigraph has an Euler path (but not circuit) if and only if it has exactly two vertices of odd degree.'
+          title: "Điều kiện có đường đi Euler mở trong đồ thị vô hướng",
+          content: "Đồ thị vô hướng hữu hạn liên thông có đường đi Euler mở khi và chỉ khi có đúng hai đỉnh bậc lẻ; hai đỉnh đó là hai đầu đường đi."
         },
         {
           type: 'example',
-          title: 'Seven Bridges Problem',
-          content: 'The graph has 4 vertices with degrees 3, 3, 3, 5 (all odd). Since more than 2 vertices have odd degree, there is NO Euler path or circuit. Answer: NO ✗'
+          title: "Bài toán bảy cây cầu Königsberg",
+          content: "Đồ thị bảy cây cầu có bốn đỉnh bậc 3, 3, 3, 5. Có hơn hai đỉnh bậc lẻ nên không có đường đi Euler, kể cả khi không yêu cầu quay về điểm đầu."
         },
         {
           type: 'image',
-          title: 'Seven Bridges — 4 vùng đất, 7 cây cầu',
+          title: "Bảy cây cầu — 4 vùng đất, 7 cây cầu",
           imageSrc: '/images/chapter9/seven-bridges.svg',
           content: 'Mỗi đỉnh A, B, C, D biểu diễn một vùng đất; mỗi cạnh là một cây cầu. AB và AC có hai cầu song song; AD, BD, CD có một cầu. Bậc A = 5; bậc B = C = D = 3. Cả 4 đỉnh đều bậc lẻ, nên không có đường đi Euler, kể cả khi không yêu cầu quay về điểm đầu.'
         },
         {
           type: 'theorem',
-          title: 'Hamilton Circuit and Path',
+          title: "Chu trình và đường đi Hamilton (Hamilton Circuit and Path)",
           content: [
-            "Hamilton path: visits every vertex exactly once.",
-            "Hamilton circuit: visits every vertex exactly once and returns to the starting vertex. Đỉnh đầu chỉ lặp lại ở bước kết thúc."
+            "Đường đi Hamilton (Hamilton Path): đi qua mọi đỉnh đúng một lần.",
+            "Chu trình Hamilton (Hamilton Circuit): đi qua mọi đỉnh đúng một lần rồi quay về đỉnh đầu; chỉ lặp đỉnh đầu ở bước kết thúc. Trong đồ thị đơn, chu trình có ít nhất ba đỉnh."
           ]
         },
         {
           type: 'note',
-          title: '⚠️ Important Difference',
+          title: "⚠️ Phân biệt Euler và Hamilton",
           content: [
-            'Euler: passes through every EDGE exactly once',
-            'Hamilton: passes through every VERTEX exactly once',
-            'No simple necessary and sufficient conditions for Hamilton paths/circuits!'
+            "Euler xét mỗi cạnh đúng một lần; được lặp đỉnh.",
+            "Hamilton xét mỗi đỉnh đúng một lần, trừ đỉnh đầu được lặp để khép chu trình.",
+            "Không thể dùng tiêu chuẩn bậc chẵn/lẻ của Euler để kết luận Hamilton. Cần lập luận riêng cho đồ thị hoặc dùng một định lý Hamilton với đầy đủ giả thiết."
           ]
         },
         {
@@ -369,23 +372,23 @@ export const chapter9: Chapter = {
           title: 'Quy ước đọc bảng Euler / Hamilton',
           content: [
             'Euler đi qua mỗi cạnh đúng một lần; được lặp đỉnh. Hamilton đi qua mỗi đỉnh đúng một lần.',
-            'Điều kiện chung cho đồ thị liên thông: Euler circuit ⇔ mọi đỉnh bậc chẵn; Euler path mở ⇔ đúng 2 đỉnh bậc lẻ. Hai đỉnh bậc lẻ là hai đầu đường đi.',
-            'Circuit là chu trình: quay về điểm đầu. Trong bảng này, Euler path là đường đi mở, có điểm đầu và điểm cuối khác nhau.',
-            'Nếu đề dùng “Euler path” bao gồm cả circuit, lấy điều kiện của cột Euler circuit HOẶC cột Euler path (mở). Với đồ thị liên thông, khi đó số đỉnh bậc lẻ là 0 hoặc 2.',
-            'Hamilton path không yêu cầu quay về đầu; có Hamilton circuit thì bỏ cạnh khép vòng để được Hamilton path.',
+            "Điều kiện chung cho đồ thị liên thông: chu trình Euler ⇔ mọi đỉnh bậc chẵn; đường đi Euler mở ⇔ đúng 2 đỉnh bậc lẻ. Hai đỉnh bậc lẻ là hai đầu đường đi.",
+            "Chu trình (Circuit) quay về điểm đầu. Trong bảng này, đường đi Euler là đường đi mở, có điểm đầu và điểm cuối khác nhau.",
+            "Nếu đề dùng “đường đi Euler” bao gồm cả chu trình, lấy điều kiện của cột chu trình Euler HOẶC cột đường đi Euler (mở). Với đồ thị liên thông, khi đó số đỉnh bậc lẻ là 0 hoặc 2.",
+            "đường đi Hamilton không yêu cầu quay về đầu; có chu trình Hamilton thì bỏ cạnh khép vòng để được đường đi Hamilton.",
             'Bảng xét các đồ thị vô hướng liên thông, có ít nhất một cạnh. Wₙ được tạo từ Cₙ và thêm một đỉnh tâm (tổng n+1 đỉnh).'
           ]
         },
         {
           type: 'table',
-          title: 'Bảng tổng hợp — Euler circuit / path và Hamilton circuit / path',
+          title: "Bảng tổng hợp đường đi và chu trình Euler, Hamilton",
           content: {
             headers: ["Loại đường đi", "Kₙ (n ≥ 2)", "Cₙ (n ≥ 3)", "Wₙ (n ≥ 3)", "Qₙ (n ≥ 1)", "Kₘ,ₙ (m, n ≥ 1)"],
             rows: [
-              ["Euler circuit", "n lẻ (n ≥ 3)", "Luôn có", "Không", "n chẵn (n ≥ 2)", "m và n đều chẵn"],
-              ["Euler path (mở)", "Chỉ n = 2", "Không", "Không", "Chỉ n = 1", "(m,n) = (1,1)\nhoặc m = 2, n lẻ\nhoặc n = 2, m lẻ"],
-              ["Hamilton circuit", "n ≥ 3", "Luôn có", "Luôn có", "n ≥ 2", "m = n ≥ 2"],
-              ["Hamilton path", "Có với mọi n ≥ 2", "Luôn có", "Luôn có", "Có với mọi n ≥ 1", "|m − n| ≤ 1"]
+              ["chu trình Euler", "n lẻ (n ≥ 3)", "Luôn có", "Không", "n chẵn (n ≥ 2)", "m và n đều chẵn"],
+              ["đường đi Euler (mở)", "Chỉ n = 2", "Không", "Không", "Chỉ n = 1", "(m,n) = (1,1)\nhoặc m = 2, n lẻ\nhoặc n = 2, m lẻ"],
+              ["chu trình Hamilton", "n ≥ 3", "Luôn có", "Luôn có", "n ≥ 2", "m = n ≥ 2"],
+              ["đường đi Hamilton", "Có với mọi n ≥ 2", "Luôn có", "Luôn có", "Có với mọi n ≥ 1", "|m − n| ≤ 1"]
             ]
           }
         },
@@ -393,27 +396,27 @@ export const chapter9: Chapter = {
           type: 'example',
           title: 'Cách dùng bảng — K₂,₃',
           content: [
-            '1. Euler — Xét bậc\nHai đỉnh phía thứ nhất bậc 3 (lẻ); ba đỉnh phía thứ hai bậc 2 (chẵn).\nCó đúng 2 đỉnh bậc lẻ ⇒ có Euler path mở, không có Euler circuit.',
-            '2. Hamilton — So sánh số đỉnh hai phía\n|2−3| = 1 ⇒ có Hamilton path.\n2 ≠ 3 ⇒ không có Hamilton circuit.'
+            "1. Euler — Xét bậc\nHai đỉnh phía thứ nhất bậc 3 (lẻ); ba đỉnh phía thứ hai bậc 2 (chẵn).\nCó đúng 2 đỉnh bậc lẻ ⇒ có đường đi Euler mở, không có chu trình Euler.",
+            "2. Hamilton — So sánh số đỉnh hai phía\n|2−3| = 1 ⇒ có đường đi Hamilton.\n2 ≠ 3 ⇒ không có chu trình Hamilton."
           ]
         }
       ]
     },
     {
       id: 'shortest-path',
-      title: 'Shortest-Path Problem',
+      title: "Bài toán đường đi ngắn nhất (Shortest-Path Problem)",
       content: [
         {
           type: 'theorem',
-          title: 'Weighted Graph',
+          title: "Đồ thị có trọng số (Weighted Graph)",
           content: [
-            'A weighted graph has a number (weight) assigned to each edge.',
-            'Length of a path: sum of weights of all edges in the path'
+            "Đồ thị có trọng số (Weighted Graph) gán một số cho mỗi cạnh.",
+            "Độ dài có trọng số của đường đi bằng tổng trọng số các cạnh được đi qua."
           ]
         },
         {
           type: 'theorem',
-          title: 'Dijkstra\'s Algorithm',
+          title: "Thuật toán Dijkstra (Dijkstra’s Algorithm)",
           content: [
             "Điều kiện: Tất cả trọng số cạnh không âm.",
             "1. Khởi tạo d(A) = 0; mọi đỉnh khác có nhãn ∞.",
@@ -444,13 +447,13 @@ export const chapter9: Chapter = {
         },
         {
           type: 'example',
-          title: 'Dijkstra\'s Algorithm — Pseudocode',
-          content: 'Procedure Dijkstra(G: connected graph, nonnegative weights)\n  for i := 1 to n\n    L(vᵢ) := ∞\n  L(A) := 0\n  S := ∅\n  while Z ∉ S\n    u := vertex not in S with minimum label\n    S := S ∪ {u}\n    for each neighbor v of u with v not in S\n      L(v) := min{L(v), L(u) + distance(u,v)}\n\nComplexity: O(n²) with adjacency matrix'
+          title: "Mã giả thuật toán Dijkstra",
+          content: "Procedure Dijkstra(G, A, Z)\n  for each vertex v in G\n    d(v) := ∞\n  d(A) := 0\n  S := ∅\n  while Z ∉ S\n    u := argmin {d(v) : v ∉ S}\n    if d(u) = ∞ then return ∞\n    S := S ∪ {u}\n    for each neighbor v of u with v ∉ S\n      d(v) := min(d(v), d(u) + w(u,v))\n  return d(Z)\n\nĐiều kiện: đồ thị hữu hạn, A và Z thuộc V, mọi trọng số không âm. Nếu không còn đỉnh chưa xét thì d(Z) đã được xác định.\nVới đồ thị có hướng, chỉ xét các cạnh đi ra từ u.\nDùng ma trận kề: thời gian O(|V|²). Kết quả ∞ nghĩa là không có đường từ A đến Z."
         },
         {
           type: 'note',
-          title: '💡 Key Idea',
-          content: 'Dijkstra\'s algorithm is a greedy algorithm: at each step, choose the vertex with minimum distance that hasn\'t been processed yet.'
+          title: "💡 Ý tưởng chính",
+          content: "Dijkstra là thuật toán tham lam (Greedy): mỗi bước chốt đỉnh chưa xét có nhãn khoảng cách nhỏ nhất. Trọng số không âm bảo đảm khoảng cách đã chốt không thể được cải thiện bởi các bước sau."
         }
       ]
     }
@@ -458,93 +461,108 @@ export const chapter9: Chapter = {
   quiz: [
     {
       id: 'q9-1',
-      question: 'In the Handshaking Theorem, the sum of all vertex degrees equals twice the number of edges.',
+      question: "In a finite undirected graph, the sum of all vertex degrees equals twice the number of edges.",
+      questionVi: "Trong đồ thị vô hướng hữu hạn, tổng bậc các đỉnh bằng hai lần số cạnh.",
       answer: true,
-      explanation: 'Each edge contributes 2 to the total degree sum (once for each endpoint).'
+      explanation: "Mỗi cạnh đóng góp hai đầu mút vào tổng bậc; khuyên cũng đóng góp 2."
     },
     {
       id: 'q9-2',
       question: 'A simple graph can have an odd number of vertices with odd degree.',
+      questionVi: "Đồ thị đơn có thể có số đỉnh bậc lẻ là số lẻ.",
       answer: false,
-      explanation: 'By the Handshaking Theorem, the number of odd-degree vertices must be even.'
+      explanation: "Theo định lý bắt tay, số đỉnh bậc lẻ phải chẵn."
     },
     {
       id: 'q9-3',
       question: 'The complete graph Kₙ has n(n-1)/2 edges.',
+      questionVi: "Đồ thị đầy đủ Kₙ có n(n−1)/2 cạnh.",
       answer: true,
-      explanation: 'Each of n vertices connects to n-1 others, giving n(n-1)/2 edges.'
+      explanation: "Mỗi cặp đỉnh phân biệt tạo đúng một cạnh: C(n,2)."
     },
     {
       id: 'q9-4',
       question: 'All cycles Cₙ are bipartite.',
+      questionVi: "Mọi đồ thị chu trình Cₙ đều là đồ thị hai phía.",
       answer: false,
-      explanation: 'Only cycles with even length are bipartite. Odd cycles are not bipartite.'
+      explanation: "Chỉ Cₙ với n chẵn là hai phía. Chu trình lẻ không thể chia hai phía."
     },
     {
       id: 'q9-5',
-      question: 'A connected undirected graph has an Euler circuit if and only if all vertices have even degree.',
+      question: "A finite connected undirected graph with at least one edge has an Euler circuit if and only if all vertices have even degree.",
+      questionVi: "Đồ thị vô hướng hữu hạn liên thông, có ít nhất một cạnh, có chu trình Euler khi và chỉ khi mọi đỉnh bậc chẵn.",
       answer: true,
-      explanation: 'This is the necessary and sufficient condition for Euler circuits in connected graphs.'
+      explanation: "Đây là tiêu chuẩn Euler; nếu có khuyên thì mỗi khuyên đóng góp 2 vào bậc."
     },
     {
       id: 'q9-6',
-      question: 'The Seven Bridges of Königsberg problem has a solution.',
+      question: "It is possible to cross each of the Seven Bridges of Königsberg exactly once.",
+      questionVi: "Có thể đi qua mỗi cây cầu Königsberg đúng một lần.",
       answer: false,
-      explanation: 'The graph has more than 2 vertices of odd degree, so no Euler path exists.'
+      explanation: "Có bốn đỉnh bậc lẻ nên không tồn tại đường đi Euler."
     },
     {
       id: 'q9-7',
       question: 'If a connected undirected graph has exactly 2 vertices of odd degree, it has an Euler path.',
+      questionVi: "Đồ thị vô hướng liên thông có đúng hai đỉnh bậc lẻ có đường đi Euler.",
       answer: true,
-      explanation: 'This is the condition for Euler path (but not circuit) in connected graphs.'
+      explanation: "Có đường đi Euler mở bắt đầu và kết thúc ở hai đỉnh bậc lẻ."
     },
     {
       id: 'q9-8',
-      question: 'There is a simple test to determine if a graph has a Hamilton circuit.',
+      question: "Every connected simple graph whose vertices all have even degree has a Hamilton circuit.",
+      questionVi: "Mọi đồ thị đơn liên thông có tất cả các đỉnh bậc chẵn đều có chu trình Hamilton.",
       answer: false,
-      explanation: 'Unlike Euler circuits, there is no simple necessary and sufficient condition for Hamilton circuits.'
+      explanation: "Phản ví dụ: hai tam giác chung đúng một đỉnh. Mọi bậc đều chẵn nhưng đỉnh chung là đỉnh cắt, nên không thể có chu trình Hamilton."
     },
     {
       id: 'q9-9',
       question: 'Two graphs are isomorphic if they have the same number of vertices and edges.',
+      questionVi: "Hai đồ thị đẳng cấu nếu có cùng số đỉnh và số cạnh.",
       answer: false,
-      explanation: 'Same number of vertices and edges is necessary but not sufficient for isomorphism.'
+      explanation: "Đây chỉ là điều kiện cần. Ví dụ C₆ và hai tam giác rời nhau cùng có 6 đỉnh, 6 cạnh nhưng khác tính liên thông."
     },
     {
       id: 'q9-10',
       question: 'Dijkstra\'s algorithm finds shortest paths in a weighted graph with nonnegative edge weights.',
+      questionVi: "Dijkstra tìm đường ngắn nhất trong đồ thị có trọng số không âm.",
       answer: true,
-      explanation: 'Dijkstra uses a greedy choice and requires nonnegative edge weights.'
+      explanation: "Trọng số không âm bảo đảm tính đúng đắn của việc chốt nhãn nhỏ nhất."
     },
     {
       id: 'q9-11',
       question: 'The n-cube Qₙ has 2ⁿ vertices and each vertex has degree n.',
+      questionVi: "Qₙ có 2ⁿ đỉnh và mỗi đỉnh có bậc n.",
       answer: true,
-      explanation: 'Vertices are bit strings of length n, connected if they differ in one position.'
+      explanation: "Có 2ⁿ chuỗi n bit; đổi một trong n bit tạo ra n đỉnh kề."
     },
     {
       id: 'q9-12',
       question: 'A strongly connected directed graph is also weakly connected.',
+      questionVi: "Đồ thị có hướng liên thông mạnh cũng liên thông yếu.",
       answer: true,
-      explanation: 'Strong connectivity implies weak connectivity, but not vice versa.'
+      explanation: "Bỏ hướng vẫn giữ các kết nối; chiều ngược lại không luôn đúng."
     },
     {
       id: 'q9-13',
       question: 'The complete bipartite graph Kₘ,ₙ has m + n vertices and mn edges.',
+      questionVi: "Kₘ,ₙ có m + n đỉnh và mn cạnh.",
       answer: true,
-      explanation: 'Every vertex in one set connects to every vertex in the other set.'
+      explanation: "Mỗi đỉnh trong phía m đỉnh nối với mọi đỉnh trong phía n đỉnh."
     },
     {
       id: 'q9-14',
       question: 'A cut edge (bridge) is always incident to a cut vertex.',
+      questionVi: "Mọi cầu đều liên thuộc với một đỉnh cắt.",
       answer: false,
-      explanation: 'A bridge may connect two vertices neither of which is a cut vertex.'
+      explanation: "Phản ví dụ K₂: cạnh duy nhất là cầu nhưng xóa một đỉnh vẫn còn một thành phần, nên không đỉnh nào là đỉnh cắt."
     },
     {
       id: 'q9-15',
       question: 'The number of walks of length r from vertex i to vertex j equals the (i,j)-entry of Aʳ.',
+      questionVi: "Số hành trình độ dài r từ i đến j bằng phần tử (i,j) của Aʳ.",
       answer: true,
-      explanation: 'Powers of the adjacency matrix count walks, allowing repeated vertices and edges.'
+      explanation: "Lũy thừa ma trận kề đếm hành trình cho phép lặp đỉnh và cạnh, với r nguyên không âm và theo quy ước ma trận của chương."
     }
   ]
 };

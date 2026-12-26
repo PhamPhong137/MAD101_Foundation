@@ -37,11 +37,10 @@ Các hình Venn, ánh xạ hàm, Euler / Hamilton, đỉnh–cạnh, cây có g�
 
 ## Kiểm chứng và giới hạn
 
-- `npm run check:content`: kiểm tra ID duy nhất, cấu trúc bảng, đường dẫn hình, chú thích SVG và dữ liệu song ngữ; render toàn bộ chủ đề và 8 trang chương.
 - Kiểm tra tính toán độc lập: bảng chân trị, đếm nghiệm nguyên, hệ số nhị thức, dãy lặp, nghiệm truy hồi, dãy bậc và hành trình Euler / Hamilton, tính tiền tố và chi phí mã Huffman.
 - Kiểm tra hồi quy hiển thị dấu `|` trong định lý, công thức, lưu ý và ví dụ.
 - Render 7 SVG mới thành ảnh để kiểm tra bố cục và ký hiệu. Kiểm tra render React không thay thế kiểm tra tương tác bằng trình duyệt.
-- `npm run build` và `npm run lint` kiểm tra khả năng biên dịch và lỗi mã. Các kiểm tra hữu hạn hỗ trợ phát hiện sai sót, không phải chứng minh mọi phát biểu toán học hay cam kết phạm vi đề thi.
+- `npm run build` và `npm run lint` kiểm tra khả năng biên dịch và lỗi mã. Việc rà soát hữu hạn hỗ trợ phát hiện sai sót, không phải chứng minh mọi phát biểu toán học hay cam kết phạm vi đề thi.
 
 ## Nguồn đối chiếu
 

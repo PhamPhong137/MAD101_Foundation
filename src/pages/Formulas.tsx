@@ -233,6 +233,120 @@ const formulas: Formula[] = [
         name: 'Sắp xếp so sánh',
         formula: 'C_max ≥ ⌈log₂(n!)⌉',
         description: 'Cận dưới trường hợp xấu nhất khi sắp xếp n phần tử phân biệt bằng so sánh nhị phân.'
+    },
+
+    // Additional formulas from the expanded chapter exercises
+    {
+        id: 'algorithm-comparisons',
+        category: 'Thuật toán',
+        name: 'Số phép so sánh cơ bản',
+        formula: 'Max: 2n−1; linear: 2i+1 (found), 2n+2 (not found); binary: 2⌈log₂ n⌉+2',
+        description: 'Theo mô hình đếm phép so sánh trong bài giảng; i là vị trí tìm thấy.'
+    },
+    {
+        id: 'euclidean-division',
+        category: 'Số học',
+        name: 'Phép chia Euclid',
+        formula: 'a = dq + r, 0 ≤ r < d',
+        description: 'Với a nguyên và số chia d > 0, thương q và số dư r là duy nhất.'
+    },
+    {
+        id: 'bubble-sort-complexity',
+        category: 'Big-O',
+        name: 'Bubble sort — trường hợp xấu nhất',
+        formula: 'T(n) = Θ(n²)',
+        description: 'Số phép so sánh tăng bậc hai theo số phần tử.'
+    },
+    {
+        id: 'merge-sort-complexity',
+        category: 'Big-O',
+        name: 'Merge sort',
+        formula: 'T(n) = 2T(n/2) + Θ(n) = Θ(n log₂ n)',
+        description: 'Chia thành hai nửa rồi trộn tuyến tính ở mỗi mức.'
+    },
+    {
+        id: 'sum-of-squares',
+        category: 'Đệ quy',
+        name: 'Tổng bình phương',
+        formula: 'Σₖ₌₁ⁿ k² = n(n+1)(2n+1)/6',
+        description: 'Tổng các bình phương từ 1 đến n.'
+    },
+    {
+        id: 'geometric-sum',
+        category: 'Đệ quy',
+        name: 'Tổng cấp số nhân',
+        formula: 'Σₖ₌₀ⁿ 2ᵏ = 2ⁿ⁺¹ − 1',
+        description: 'Tổng các lũy thừa của 2 từ 2⁰ đến 2ⁿ.'
+    },
+    {
+        id: 'factorial-recursion',
+        category: 'Đệ quy',
+        name: 'Truy hồi giai thừa',
+        formula: 'n! = n(n−1)!, 0! = 1',
+        description: 'Định nghĩa đệ quy của giai thừa.'
+    },
+    {
+        id: 'compound-interest',
+        category: 'Đệ quy',
+        name: 'Lãi kép',
+        formula: 'P(n) = (1+r)P(n−1) = P(0)(1+r)ⁿ',
+        description: 'Ghép lãi mỗi kỳ với lãi suất r; P(0) là số dư ban đầu.'
+    },
+    {
+        id: 'rabbit-general-recurrence',
+        category: 'Đệ quy',
+        name: 'Mô hình thỏ tổng quát',
+        formula: 'f(n) = f(n−1) + kf(n−2), f(0)=f(1)=1',
+        description: 'Mỗi đôi trưởng thành sinh k đôi con mỗi tháng; k=1 cho dãy Fibonacci.'
+    },
+    {
+        id: 'bitstrings-no-consecutive-zero',
+        category: 'Đệ quy',
+        name: 'Xâu bit không có hai số 0 liên tiếp',
+        formula: 'a(n) = a(n−1) + a(n−2), a(1)=2, a(2)=3',
+        description: 'a(n) đếm xâu bit độ dài n không chứa 00.'
+    },
+    {
+        id: 'hanoi',
+        category: 'Đệ quy',
+        name: 'Tháp Hà Nội',
+        formula: 'H(n) = 2H(n−1)+1 = 2ⁿ−1, H(0)=0',
+        description: 'Số bước tối thiểu để chuyển n đĩa.'
+    },
+    {
+        id: 'master-theorem',
+        category: 'Big-O',
+        name: 'Định lý Master',
+        formula: 'T(n)=aT(n/b)+Θ(nᵈ): so sánh a với bᵈ',
+        description: 'a<bᵈ: Θ(nᵈ); a=bᵈ: Θ(nᵈ log n); a>bᵈ: Θ(n^(logᵦ a)).'
+    },
+    {
+        id: 'adjacency-walk-count',
+        category: 'Đồ thị',
+        name: 'Đếm đường đi bằng ma trận kề',
+        formula: '(Aʳ)ᵢⱼ = số walk độ dài r từ vᵢ đến vⱼ',
+        description: 'A là ma trận kề của đồ thị.'
+    },
+    {
+        id: 'euler-conditions',
+        category: 'Đồ thị',
+        name: 'Điều kiện Euler',
+        formula: 'Chu trình: mọi bậc chẵn; đường đi mở: đúng 2 bậc lẻ',
+        description: 'Áp dụng cho đồ thị vô hướng liên thông có ít nhất một cạnh.'
+    },
+    {
+        id: 'full-mary-leaves',
+        category: 'Cây',
+        name: 'Số lá của cây m-phân đầy đủ',
+        formula: 'ℓ = (m−1)i + 1',
+        description: 'i là số đỉnh trong và ℓ là số lá; tổng số đỉnh n=mi+1.'
+    },
+    {
+        id: 'huffman-cost',
+        category: 'Cây',
+        name: 'Chi phí mã Huffman',
+        formula: 'L = Σᵢ fᵢℓᵢ;  L̄ = Σᵢ pᵢℓᵢ',
+        description: 'fᵢ là tần suất, pᵢ là xác suất và ℓᵢ là độ dài mã của ký tự i.'
     }
 ];
 

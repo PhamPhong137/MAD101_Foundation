@@ -35,8 +35,8 @@ export const chapter7: Chapter = {
           "title": "Ví dụ 1: Lãi kép (Compound Interest)",
           "content": [
             "1. Dữ kiện\nGửi 10.000, lãi suất 11%/năm, ghép lãi hằng năm trong 30 năm; không thêm hoặc rút tiền.",
-            "2. Lập truy hồi\nP₀ = 10000; Pₙ = Pₙ₋₁ + 0,11Pₙ₋₁ = 1,11Pₙ₋₁.",
-            "3. Công thức và kết quả\nPₙ = 10000 × 1,11ⁿ.\nP₃₀ ≈ 228.922,97 (cùng đơn vị với khoản gửi ban đầu)."
+            "2. Lập truy hồi\nP(0) = 10000; P(n) = P(n−1) + 0,11P(n−1) = 1,11P(n−1).",
+            "3. Công thức và kết quả\nP(n) = 10000 × 1,11ⁿ.\nP(30) ≈ 228.922,97 (cùng đơn vị với khoản gửi ban đầu)."
           ]
         },
         {
@@ -119,7 +119,7 @@ export const chapter7: Chapter = {
           "title": "Không thuần nhất (Nonhomogeneous)",
           "content": [
             "Với aₙ=c₁aₙ₋₁+…+cₖaₙ₋ₖ+g(n), nghiệm tổng quát bằng nghiệm thuần nhất cộng một nghiệm riêng.",
-            "Nếu g(n)=P_d(n)sⁿ với s≠0, thử Q_d(n)sⁿ, trong đó Q_d là đa thức bậc d có hệ số chưa biết. Nếu s là nghiệm đặc trưng bội m, nhân dạng thử với nᵐ trước khi thế."
+            "Nếu g(n)=P(n)sⁿ, trong đó P là đa thức bậc d và s≠0, thử Q(n)sⁿ với Q là đa thức bậc d chưa biết hệ số. Nếu s là nghiệm đặc trưng bội m, nhân dạng thử với nᵐ trước khi thế."
           ]
         },
         {
@@ -423,7 +423,7 @@ export const chapter7: Chapter = {
           "content": [
             "T(n) = Θ(nᵈ) nếu a < bᵈ",
             "T(n) = Θ(nᵈ log n) nếu a = bᵈ",
-            "T(n) = Θ(n^(log_b a)) nếu a > bᵈ"
+            "T(n) = Θ(n^(logᵦ a)) nếu a > bᵈ"
           ]
         },
         {
@@ -546,10 +546,10 @@ export const chapter7: Chapter = {
     },
     {
       "id": "q7-9",
-      "question": "With a fixed per-period rate r and no deposits or withdrawals, compound interest follows Pₙ = (1+r)Pₙ₋₁.",
-      "questionVi": "Với lãi suất mỗi kỳ r cố định và không gửi hoặc rút thêm, lãi kép có truy hồi Pₙ = (1+r)Pₙ₋₁.",
+      "question": "With a fixed per-period rate r and no deposits or withdrawals, compound interest follows P(n) = (1+r)P(n−1).",
+      "questionVi": "Với lãi suất mỗi kỳ r cố định và không gửi hoặc rút thêm, lãi kép có truy hồi P(n) = (1+r)P(n−1).",
       "answer": true,
-      "explanation": "Số dư mỗi kỳ bằng số dư kỳ trước cộng lãi rPₙ₋₁; r và chỉ số n phải dùng cùng đơn vị kỳ."
+      "explanation": "Số dư mỗi kỳ bằng số dư kỳ trước cộng lãi rP(n−1); r và chỉ số n phải dùng cùng đơn vị kỳ."
     },
     {
       "id": "q7-10",

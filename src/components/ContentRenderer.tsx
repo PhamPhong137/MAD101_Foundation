@@ -7,11 +7,11 @@ interface ContentRendererProps {
     content: ContentBlock[];
 }
 
-// Helper function to parse content with | separators or from array
+// A string is one item. Mathematical bars denote cardinality or absolute value.
 const parseItems = (content: string | string[]): { text: string; isCorrect?: boolean }[] => {
     const rawItems = Array.isArray(content)
         ? content
-        : content.split('|').map(item => item.trim()).filter(Boolean);
+        : [content];
 
     return rawItems.map(item => {
         if (item.startsWith('✅') || item.startsWith('✓')) {
@@ -36,7 +36,7 @@ const hasExampleMarkers = (content: string | string[]): boolean => {
         );
     }
     return content.includes('✅') || content.includes('❌') ||
-        (content.includes('|') && (content.includes('KHÔNG phải') || content.includes('→ Mệnh đề')));
+        content.includes('KHÔNG phải') || content.includes('→ Mệnh đề');
 };
 
 const renderPseudocode = (content: string) => {
@@ -74,7 +74,7 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
     const renderSimpleList = (content: string | string[]) => {
         const items = Array.isArray(content)
             ? content
-            : content.split('|').map(s => s.trim()).filter(Boolean);
+            : [content];
 
         return (
             <div className="space-y-4 mt-3">
@@ -160,7 +160,7 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
             case 'formula': {
                 const formulaItems = Array.isArray(block.content)
                     ? block.content
-                    : (block.content as string).split('|').map(s => s.trim()).filter(Boolean);
+                    : [block.content as string];
 
                 return (
                     <div key={index} className="formula-box mb-4">
@@ -186,7 +186,7 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
             case 'theorem': {
                 const theoremItems = Array.isArray(block.content)
                     ? block.content
-                    : (block.content as string).split('|').map(s => s.trim()).filter(Boolean);
+                    : [block.content as string];
 
                 return (
                     <div key={index} className="theorem-box mb-4">
@@ -218,7 +218,7 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
             case 'note': {
                 const noteItems = Array.isArray(block.content)
                     ? block.content
-                    : (block.content as string).split('|').map(s => s.trim()).filter(Boolean);
+                    : [block.content as string];
 
                 return (
                     <div key={index} className="note-box mb-4">
@@ -269,7 +269,7 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
                                     renderPseudocode(exampleContent)
                                 ) : hasExampleMarkers(exampleContent) ? (
                                     renderExampleItems(exampleContent)
-                                ) : (Array.isArray(exampleContent) || exampleContent.includes('|')) ? (
+                                ) : Array.isArray(exampleContent) ? (
                                     renderSimpleList(exampleContent)
                                 ) : (
                                     <p className="text-gray-700 dark:text-gray-300 text-sm whitespace-pre-line">{exampleContent}</p>
@@ -309,7 +309,7 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
                                 </div>
                             </div>
                         )}
-                        <table aria-labelledby={block.title ? `${contentId}-table-${index}` : undefined} aria-label={block.title ? undefined : `Bảng: ${tableData.headers.join(', ')}`} className={`truth-table ${tableData.headers.includes('Formula') ? 'formula-reference-table' : ''}`}>
+                        <table aria-labelledby={block.title ? `${contentId}-table-${index}` : undefined} aria-label={block.title ? undefined : `Bảng: ${tableData.headers.join(', ')}`} className={`truth-table ${tableData.headers.some(header => ['Formula', 'Công thức'].includes(header)) ? 'formula-reference-table' : ''}`}>
                             <thead>
                                 <tr>
                                     {tableData.headers.map((header, i) => (
@@ -362,7 +362,8 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
                             <div className="w-full flex-shrink-0 bg-gray-50 dark:bg-gray-900 flex items-center justify-center p-4 relative group">
                                 <img
                                     src={block.imageSrc}
-                                    alt={block.title || 'Diagram'}
+                                    alt={typeof block.content === 'string' ? block.content : block.title || 'Hình minh họa'}
+                                    loading="lazy"
                                     className="w-full max-w-[900px] max-h-[560px] h-auto object-contain rounded-lg"
                                 />
                                 <button

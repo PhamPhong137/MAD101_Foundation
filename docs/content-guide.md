@@ -45,6 +45,8 @@
 
 Sau khi sửa dữ liệu, chạy `npm run build`, `npm run lint` và kiểm tra hiển thị câu hỏi song ngữ. Giữ nguyên ID chương, chủ đề và câu hỏi để các liên kết tiếp tục hoạt động.
 
-Chạy thêm `npm run check:content` để kiểm tra cấu trúc và các ví dụ toán học. Xem [báo cáo rà soát từng chương](chapter-review.md) để biết nội dung đã bổ sung và phạm vi kiểm chứng.
+Xem [báo cáo rà soát từng chương](chapter-review.md) để biết nội dung đã bổ sung và phạm vi kiểm chứng.
 
 Dùng mảng `content: ['mục 1', 'mục 2']` cho nhiều mục; không dùng ký tự `|` làm dấu phân cách vì ký tự này còn biểu diễn lực lượng, trị tuyệt đối hoặc điều kiện tập hợp. Mỗi hình cần chú thích đủ để hiểu ý nghĩa ngay cả khi không nhìn được hình.
+
+Các trang danh sách dùng `src/data/chapterCatalog.ts` để tránh tải toàn bộ bài học. Khi đổi tên, mô tả hoặc số chủ đề, cập nhật bản tóm tắt tương ứng. Khi thêm chương, thêm hàm import động vào `src/data/chapterLoaders.ts`. Các trang chỉ cần thông tin tóm tắt không nên import `src/data/chapters.ts` hoặc barrel `chapters/index.ts`.

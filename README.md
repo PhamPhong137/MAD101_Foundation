@@ -36,7 +36,9 @@ Website tổng hợp kiến thức môn **Discrete Mathematics (MAD101)** - Toá
 
 Nội dung dùng tiếng Việt để giải thích, kèm thuật ngữ tiếng Anh; câu hỏi quiz có cả hai ngôn ngữ. Xem [quy ước biên soạn nội dung](docs/content-guide.md) khi bổ sung hoặc chỉnh sửa chương.
 
-Xem [báo cáo rà soát 8 chương](docs/chapter-review.md) về các phần bổ sung, hình minh họa và giới hạn kiểm chứng. Chạy `npm run check:content` để kiểm tra dữ liệu và render nội dung.
+Xem [báo cáo rà soát 8 chương](docs/chapter-review.md) về các phần bổ sung, hình minh họa và giới hạn kiểm chứng.
+
+Ứng dụng tải các trang phụ và nội dung từng chương khi cần; trang chủ dùng danh mục tóm tắt.
 
 - ✅ **Tổng hợp kiến thức** - 8 chương với đầy đủ lý thuyết, định lý và ví dụ
 - ✅ **Công thức quan trọng** - Tất cả công thức cần nhớ, có thể copy nhanh

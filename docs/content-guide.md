@@ -44,3 +44,7 @@
 - Kiểm tra lời giải của cả câu đúng và câu sai; không vô tình sửa một câu sai thành đúng trong lúc dịch.
 
 Sau khi sửa dữ liệu, chạy `npm run build`, `npm run lint` và kiểm tra hiển thị câu hỏi song ngữ. Giữ nguyên ID chương, chủ đề và câu hỏi để các liên kết tiếp tục hoạt động.
+
+Chạy thêm `npm run check:content` để kiểm tra cấu trúc và các ví dụ toán học. Xem [báo cáo rà soát từng chương](chapter-review.md) để biết nội dung đã bổ sung và phạm vi kiểm chứng.
+
+Dùng mảng `content: ['mục 1', 'mục 2']` cho nhiều mục; không dùng ký tự `|` làm dấu phân cách vì ký tự này còn biểu diễn lực lượng, trị tuyệt đối hoặc điều kiện tập hợp. Mỗi hình cần chú thích đủ để hiểu ý nghĩa ngay cả khi không nhìn được hình.

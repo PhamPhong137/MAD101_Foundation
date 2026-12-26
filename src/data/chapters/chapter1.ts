@@ -4,34 +4,34 @@ export const chapter1: Chapter = {
   id: 'chapter-1',
   number: 1,
   title: 'Logic and Proofs',
-  titleVi: 'Logic và Chứng minh',
+  titleVi: "Logic và chứng minh",
   description: 'Nền tảng về logic mệnh đề, lượng từ, và các phương pháp chứng minh',
   icon: '🧠',
   color: 'from-blue-500 to-cyan-500',
   topics: [
     {
       id: '1.1-propositional-logic',
-      title: '1.1 Propositional Logic (Logic Mệnh đề)',
+      title: "1.1 Logic mệnh đề (Propositional Logic)",
       content: [
         {
           type: 'text',
-          content: 'A proposition is a declarative sentence that is either true or false (Mệnh đề là câu khẳng định có giá trị đúng hoặc sai).'
+          content: "Mệnh đề (Proposition) là một câu khẳng định có giá trị chân lý xác định: đúng hoặc sai."
         },
         {
           type: 'example',
           title: 'Ví dụ: Đâu là mệnh đề?',
           content: [
-            '❌ "Great!" → Câu cảm thán, KHÔNG phải mệnh đề',
-            '✅ "Tokyo is the capital of Japan" → Mệnh đề (True)',
-            '❌ "What time is it?" → Câu hỏi, KHÔNG phải mệnh đề',
-            '✅ "It is now 3pm" → Mệnh đề',
-            '✅ "1 + 7 = 9" → Mệnh đề (False)',
-            '❌ "x + 1 = 3" → Có biến, KHÔNG phải mệnh đề'
+            "❌ “Great!” (Tuyệt quá!) → Câu cảm thán, không phải mệnh đề.",
+            "✅ “Tokyo is the capital of Japan” (Tokyo là thủ đô của Nhật Bản) → Mệnh đề đúng.",
+            "❌ “What time is it?” (Bây giờ là mấy giờ?) → Câu hỏi, không phải mệnh đề.",
+            "✅ “It is now 3pm” (Bây giờ là 3 giờ chiều) → Mệnh đề khi xác định thời điểm và ngữ cảnh.",
+            "✅ “1 + 7 = 9” → Mệnh đề sai.",
+            "❌ “x + 1 = 3” → Hàm mệnh đề có biến tự do; chưa phải mệnh đề nếu chưa gán giá trị hoặc lượng hóa x."
           ]
         },
         {
           type: 'theorem',
-          title: 'Compound Propositions (Mệnh đề hợp)',
+          title: "Mệnh đề phức hợp (Compound Propositions)",
           content: 'Cho p, q là các mệnh đề. Ta có thể kết hợp chúng bằng các toán tử logic.'
         },
         {
@@ -40,18 +40,18 @@ export const chapter1: Chapter = {
           content: {
             headers: ['Toán tử', 'Ký hiệu', 'Định nghĩa'],
             rows: [
-              ['Negation (Phủ định)', '¬p', 'True nếu p False, False nếu p True'],
-              ['Conjunction (Và)', 'p ∧ q', 'True khi cả p và q đều True'],
-              ['Disjunction (Hoặc)', 'p ∨ q', 'False khi cả p và q đều False'],
-              ['Exclusive OR', 'p ⊕ q', 'True khi chỉ MỘT trong p, q True'],
-              ['Conditional (Điều kiện)', 'p → q', 'False khi p True và q False'],
-              ['Biconditional', 'p ↔ q', 'True khi p và q cùng giá trị']
+              ["Phủ định (Negation)", '¬p', "Đúng nếu p sai; sai nếu p đúng"],
+              ["Phép hội — Và (Conjunction)", 'p ∧ q', "Đúng khi cả p và q đều đúng"],
+              ["Phép tuyển — Hoặc (Disjunction)", 'p ∨ q', "Sai khi cả p và q đều sai; đúng trong các trường hợp còn lại"],
+              ["Phép tuyển loại — Hoặc loại trừ (Exclusive OR)", 'p ⊕ q', "Đúng khi đúng một trong hai mệnh đề p, q đúng"],
+              ["Phép kéo theo (Conditional)", 'p → q', "Sai khi p đúng và q sai; đúng trong các trường hợp còn lại"],
+              ["Phép tương đương (Biconditional)", 'p ↔ q', "Đúng khi p và q có cùng giá trị chân lý"]
             ]
           }
         },
         {
           type: 'table',
-          title: 'Bảng chân trị đầy đủ',
+          title: "Bảng chân trị đầy đủ — T: đúng (True), F: sai (False)",
           content: {
             headers: ['p', 'q', '¬p', 'p∧q', 'p∨q', 'p⊕q', 'p→q', 'p↔q'],
             rows: [
@@ -66,76 +66,76 @@ export const chapter1: Chapter = {
           type: 'note',
           title: '⭐ Các cách diễn đạt p → q',
           content: [
-            'If p then q',
-            'q if p',
-            'p is sufficient for q',
-            'q is necessary for p',
-            'p only if q',
-            'q whenever p',
-            'q follows from p',
-            'q unless ¬p'
+            "If p then q — Nếu p thì q.",
+            "q if p — q nếu p.",
+            "p is sufficient for q — p là điều kiện đủ của q.",
+            "q is necessary for p — q là điều kiện cần của p.",
+            "p only if q — p chỉ khi q.",
+            "q whenever p — q mỗi khi p.",
+            "q follows from p — q suy ra từ p.",
+            "q unless ¬p — q trừ khi ¬p; tương đương p → q."
           ]
         },
         {
           type: 'theorem',
           title: 'Các dạng liên quan của p → q',
           content: [
-            'Converse (Đảo): q → p',
-            'Inverse (Phủ): ¬p → ¬q',
-            'Contrapositive (Đối ngẫu): ¬q → ¬p (tương đương p → q)'
+            "Mệnh đề đảo (Converse): q → p",
+            "Mệnh đề phản (Inverse): ¬p → ¬q",
+            "Mệnh đề phản đảo (Contrapositive): ¬q → ¬p, tương đương với p → q"
           ]
         }
       ]
     },
     {
       id: '1.2-propositional-equivalences',
-      title: '1.2 Propositional Equivalences (Tương đương Logic)',
+      title: "1.2 Tương đương logic (Propositional Equivalences)",
       content: [
         {
           type: 'theorem',
           title: 'Phân loại mệnh đề',
           content: [
-            'Tautology: Mệnh đề luôn TRUE (VD: p ∨ ¬p)',
-            'Contradiction: Mệnh đề luôn FALSE (VD: p ∧ ¬p)',
-            'Contingency: Mệnh đề lúc True lúc False'
+            "Hằng đúng (Tautology): đúng với mọi phép gán giá trị chân lý, ví dụ p ∨ ¬p",
+            "Hằng sai (Contradiction): sai với mọi phép gán giá trị chân lý, ví dụ p ∧ ¬p",
+            "Mệnh đề khả biến (Contingency): đúng với một số phép gán và sai với những phép gán khác"
           ]
         },
         {
           type: 'formula',
-          content: 'Logical Equivalence: p ≡ q khi và chỉ khi p ↔ q là tautology'
+          content: "Tương đương logic (Logical Equivalence): p ≡ q khi và chỉ khi p ↔ q là hằng đúng."
         },
         {
           type: 'table',
-          title: 'Bảng các luật tương đương logic (Some Logical Equivalences)',
+          title: "Các luật tương đương logic (Logical Equivalences)",
           content: {
             headers: ['Tên luật', 'Công thức'],
             rows: [
-              ['Double negation law', '¬(¬p) ≡ p'],
-              ['Identity laws', 'p ∧ T ≡ p\np ∨ F ≡ p'],
-              ['Domination laws', 'p ∨ T ≡ T\np ∧ F ≡ F'],
-              ['Negation laws', 'p ∨ ¬p ≡ T\np ∧ ¬p ≡ F'],
-              ['Idempotent laws', 'p ∨ p ≡ p\np ∧ p ≡ p'],
-              ['Commutative laws', 'p ∨ q ≡ q ∨ p\np ∧ q ≡ q ∧ p'],
-              ['Associative laws', '(p ∨ q) ∨ r ≡ p ∨ (q ∨ r)\n(p ∧ q) ∧ r ≡ p ∧ (q ∧ r)'],
-              ['Distributive laws', 'p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r)\np ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r)'],
-              ['De Morgan\'s laws ⭐', '¬(p ∧ q) ≡ ¬p ∨ ¬q\n¬(p ∨ q) ≡ ¬p ∧ ¬q'],
-              ['Absorption laws', 'p ∨ (p ∧ q) ≡ p\np ∧ (p ∨ q) ≡ p']
+              ["Luật phủ định kép (Double negation)", '¬(¬p) ≡ p'],
+              ["Luật đồng nhất (Identity)", 'p ∧ T ≡ p\np ∨ F ≡ p'],
+              ["Luật thống trị (Domination)", 'p ∨ T ≡ T\np ∧ F ≡ F'],
+              ["Luật phủ định (Negation)", 'p ∨ ¬p ≡ T\np ∧ ¬p ≡ F'],
+              ["Luật lũy đẳng (Idempotent)", 'p ∨ p ≡ p\np ∧ p ≡ p'],
+              ["Luật giao hoán (Commutative)", 'p ∨ q ≡ q ∨ p\np ∧ q ≡ q ∧ p'],
+              ["Luật kết hợp (Associative)", '(p ∨ q) ∨ r ≡ p ∨ (q ∨ r)\n(p ∧ q) ∧ r ≡ p ∧ (q ∧ r)'],
+              ["Luật phân phối (Distributive)", 'p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r)\np ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r)'],
+              ["Luật De Morgan ⭐", '¬(p ∧ q) ≡ ¬p ∨ ¬q\n¬(p ∨ q) ≡ ¬p ∧ ¬q'],
+              ["Luật hấp thụ (Absorption)", 'p ∨ (p ∧ q) ≡ p\np ∧ (p ∨ q) ≡ p']
             ]
           }
         },
         {
           type: 'note',
-          title: '📝 Note: Các công thức quan trọng',
+          title: "📝 Các công thức quan trọng",
           content: [
-            'p → q ≡ ¬p ∨ q (Implication Law)',
-            'p ↔ q ≡ (p → q) ∧ (q → p) (Biconditional)',
-            'p ⊕ q ≡ ¬(p ↔ q) (XOR)',
-            'p → q ≡ ¬q → ¬p (Contrapositive)'
+            "p → q ≡ ¬p ∨ q — Luật khử phép kéo theo (Implication Law).",
+            "p ↔ q ≡ (p → q) ∧ (q → p) — Phép tương đương (Biconditional).",
+            "p ⊕ q ≡ ¬(p ↔ q) — Phép tuyển loại (XOR).",
+            "p → q ≡ ¬q → ¬p — Mệnh đề phản đảo (Contrapositive)."
           ]
         },
         {
           type: 'example',
-          title: 'Example 1: Chứng minh ¬(p ∨ (¬p ∧ q)) ≡ ¬p ∧ ¬q',
+          title: "Ví dụ 1: Chứng minh ¬(p ∨ (¬p ∧ q)) ≡ ¬p ∧ ¬q",
           content: [
             "1. Phủ định phép OR — De Morgan\n¬(p ∨ (¬p ∧ q)) ≡ ¬p ∧ ¬(¬p ∧ q).",
             "2. De Morgan và phủ định kép\n≡ ¬p ∧ (p ∨ ¬q).",
@@ -144,7 +144,7 @@ export const chapter1: Chapter = {
         },
         {
           type: 'example',
-          title: 'Example 2: Chứng minh (p ∧ q) → (p ∨ q) là tautology',
+          title: "Ví dụ 2: Chứng minh (p ∧ q) → (p ∨ q) là hằng đúng",
           content: [
             "1. Khử phép kéo theo\n(p ∧ q) → (p ∨ q) ≡ ¬(p ∧ q) ∨ (p ∨ q).",
             "2. De Morgan, giao hoán và kết hợp\n≡ (¬p ∨ ¬q) ∨ (p ∨ q)\n≡ (¬p ∨ p) ∨ (¬q ∨ q).",
@@ -155,35 +155,34 @@ export const chapter1: Chapter = {
     },
     {
       id: '1.3-predicates-quantifiers',
-      title: '1.3 Predicates and Quantifiers (Vị từ và Lượng từ)',
+      title: "1.3 Vị từ và lượng từ (Predicates and Quantifiers)",
       content: [
         {
           type: 'text',
-          content: 'Câu "x > 3" không phải là mệnh đề. Nó sẽ trở thành mệnh đề khi gán giá trị cho x.'
+          content: "Câu “x > 3” chứa biến tự do nên chưa phải mệnh đề. Nó trở thành mệnh đề khi gán giá trị cho x hoặc dùng lượng từ với miền xác định."
         },
         {
           type: 'theorem',
-          title: 'Propositional Function (Hàm mệnh đề)',
+          title: "Hàm mệnh đề (Propositional Function)",
           content: [
-            'Câu "x > 3" được gọi là propositional function, ký hiệu P(x).',
-            'x gọi là variable (biến)',
-            '"> 3" gọi là predicate (vị từ)',
-            'P(0) = F, P(5) = T'
+            "Hàm mệnh đề (Propositional Function) P(x) là phát biểu chứa biến x, ví dụ P(x): “x > 3”.",
+            "x là biến (Variable); vị từ (Predicate) mô tả tính chất “lớn hơn 3”.",
+            "Trên miền số thực: P(0) sai, P(5) đúng."
           ]
         },
         {
           type: 'note',
-          title: 'Multi-variable predicate',
-          content: 'Propositional function có thể có nhiều biến. VD: R(x, y, z) = "x + y < z" với variables x, y, z và R là predicate.'
+          title: "Vị từ nhiều biến (Multi-variable Predicate)",
+          content: "Vị từ có thể có nhiều biến. Ví dụ R(x, y, z): “x + y < z”, với x, y, z là các biến."
         },
         {
           type: 'table',
-          title: 'Quantifiers (Lượng từ)',
+          title: "Lượng từ (Quantifiers)",
           content: {
-            headers: ['Ký hiệu', 'Tên', 'Ý nghĩa', 'True khi'],
+            headers: ['Ký hiệu', 'Tên', 'Ý nghĩa', "Đúng khi"],
             rows: [
-              ['∀x P(x)', 'Universal (Với mọi)', 'Với MỌI x, P(x) đúng', 'P(x) đúng với TẤT CẢ giá trị x trong domain'],
-              ['∃x P(x)', 'Existential (Tồn tại)', 'TỒN TẠI x sao cho P(x) đúng', 'P(x) đúng với ÍT NHẤT MỘT giá trị x']
+              ['∀x P(x)', "Lượng từ phổ dụng (Universal)", "Với mọi x, P(x) đúng", "P(x) đúng với mọi x trong miền xác định"],
+              ['∃x P(x)', "Lượng từ tồn tại (Existential)", "Tồn tại x sao cho P(x) đúng", "Có ít nhất một x trong miền xác định làm P(x) đúng"]
             ]
           }
         },
@@ -197,16 +196,16 @@ export const chapter1: Chapter = {
         },
         {
           type: 'theorem',
-          title: 'Negating Quantified Expressions',
+          title: "Phủ định biểu thức có lượng từ (Negating Quantified Expressions)",
           content: [
-            'Khi phủ định biểu thức với lượng từ:',
-            '1. Đổi ∀ thành ∃ (và ngược lại)',
-            '2. Phủ định predicate bên trong'
+            "Để phủ định biểu thức có lượng từ:",
+            "1. Đổi ∀ thành ∃ và ngược lại.",
+            "2. Phủ định vị từ bên trong."
           ]
         },
         {
           type: 'example',
-          title: 'Example: Viết lại ¬∀x(P(x) → Q(x)) sao cho ¬ đứng trước predicates',
+          title: "Ví dụ: Viết lại ¬∀x(P(x) → Q(x)) sao cho ¬ đứng trước các vị từ",
           content: [
             '¬∀x(P(x) → Q(x))',
             '≡ ∃x ¬(P(x) → Q(x))  [Phủ định ∀ → ∃]',
@@ -216,69 +215,69 @@ export const chapter1: Chapter = {
         },
         {
           type: 'example',
-          title: 'Example: Cho x là số thực. Xác định giá trị chân lý:',
+          title: "Ví dụ: Cho x là số thực. Xác định giá trị chân lý:",
           content: [
-            '❌ (a) ∀x((x > 0) → (x² ≥ x)) = FALSE (phản ví dụ x = 0,5: x > 0 đúng nhưng x² = 0,25 < 0,5, nên phép kéo theo sai)',
-            '❌ (b) ∀x((x > 0) ∧ (x² ≥ x)) = FALSE (x = -1 không thỏa)',
-            '✅ (c) ∀x((x > 0) ∨ (x² ≥ x)) = TRUE (mọi x đều thỏa ít nhất 1 vế)',
-            '✅ (d) ∃x((x > 0) → (x² ≥ x)) = TRUE (tồn tại x = 2 thỏa)',
-            '✅ (e) ∃x((x > 0) ∧ (x² ≥ x)) = TRUE (x = 2: 2 > 0 và 4 ≥ 2)',
-            '✅ (f) ∃x((x > 0) ∨ (x² ≥ x)) = TRUE (x = 1 thỏa)'
+            "❌ (a) ∀x((x > 0) → (x² ≥ x)) = Sai (F) (phản ví dụ x = 0,5: x > 0 đúng nhưng x² = 0,25 < 0,5, nên phép kéo theo sai)",
+            "❌ (b) ∀x((x > 0) ∧ (x² ≥ x)) = Sai (F) (x = -1 không thỏa)",
+            "✅ (c) ∀x((x > 0) ∨ (x² ≥ x)) = Đúng (T) (mọi x đều thỏa ít nhất 1 vế)",
+            "✅ (d) ∃x((x > 0) → (x² ≥ x)) = Đúng (T) (tồn tại x = 2 thỏa)",
+            "✅ (e) ∃x((x > 0) ∧ (x² ≥ x)) = Đúng (T) (x = 2: 2 > 0 và 4 ≥ 2)",
+            "✅ (f) ∃x((x > 0) ∨ (x² ≥ x)) = Đúng (T) (x = 1 thỏa)"
           ]
         }
       ]
     },
     {
       id: '1.4-nested-quantifiers',
-      title: '1.4 Nested Quantifiers (Lượng từ lồng nhau)',
+      title: "1.4 Lượng từ lồng nhau (Nested Quantifiers)",
       content: [
         {
           type: 'table',
           title: '📚 Ý nghĩa các lượng từ lồng nhau',
           content: {
-            headers: ['Biểu thức', 'Ý nghĩa (English)'],
+            headers: ['Biểu thức', "Ý nghĩa"],
             rows: [
-              ['∀x∀y P(x,y)', 'For all x and for all y, P(x,y) is true'],
-              ['∀x∃y P(x,y)', 'For all x, there exists y such that P(x,y) is true'],
-              ['∃x∀y P(x,y)', 'There exists x such that for all y, P(x,y) is true'],
-              ['∃x∃y P(x,y)', 'There exist x and y such that P(x,y) is true']
+              ['∀x∀y P(x,y)', "Với mọi x và mọi y, P(x,y) đúng."],
+              ['∀x∃y P(x,y)', "Với mỗi x, tồn tại y (có thể phụ thuộc x) sao cho P(x,y) đúng."],
+              ['∃x∀y P(x,y)', "Tồn tại một x sao cho P(x,y) đúng với mọi y."],
+              ['∃x∃y P(x,y)', "Tồn tại x và y sao cho P(x,y) đúng."]
             ]
           }
         },
         {
           type: 'note',
-          title: '⚠️ The order of quantifiers is IMPORTANT!',
+          title: "⚠️ Thứ tự lượng từ rất quan trọng",
           content: '∀x∃y P(x,y) ≠ ∃y∀x P(x,y)'
         },
         {
           type: 'table',
-          title: 'Example: Giá trị chân lý với P(x,y) = "x + y = 1" trên ℝ',
+          title: "Ví dụ: Giá trị chân lý với P(x,y) = \"x + y = 1\" trên ℝ",
           content: {
             headers: ['Biểu thức', 'Giá trị', 'Giải thích'],
             rows: [
-              ['∀x∀y (x + y = 1)', 'FALSE', 'Không phải mọi cặp (x,y) có tổng = 1'],
-              ['∀x∃y (x + y = 1)', 'TRUE', 'Với mỗi x, chọn y = 1 - x'],
-              ['∃x∀y (x + y = 1)', 'FALSE', 'Không tồn tại x cố định thỏa mọi y'],
-              ['∃x∃y (x + y = 1)', 'TRUE', 'VD: x = 0, y = 1']
+              ['∀x∀y (x + y = 1)', "Sai (F)", 'Không phải mọi cặp (x,y) có tổng = 1'],
+              ['∀x∃y (x + y = 1)', "Đúng (T)", 'Với mỗi x, chọn y = 1 - x'],
+              ['∃x∀y (x + y = 1)', "Sai (F)", 'Không tồn tại x cố định thỏa mọi y'],
+              ['∃x∃y (x + y = 1)', "Đúng (T)", 'VD: x = 0, y = 1']
             ]
           }
         },
         {
           type: 'table',
-          title: 'Translate Sentences → Logic (Dịch câu sang logic)',
+          title: "Dịch câu sang logic (Translate Sentences into Logic)",
           content: {
-            headers: ['Câu tiếng Anh', 'Biểu thức Logic'],
+            headers: ["Câu tiếng Anh và nghĩa tiếng Việt", "Biểu thức logic"],
             rows: [
-              ['Each student emails others (not self)', '∀x∀y ((x ≠ y) → E(x,y))\nE(x,y) = "x emails y"'],
-              ['Each student has car OR roommate has car', '∀x (C(x) ∨ ∃y(R(x,y) ∧ C(y)))\nC(x)="has car", R(x,y)="roommates"'],
-              ['Exactly ONE student born in Hanoi', '∃x (H(x) ∧ ∀y(H(y) → y=x))'],
-              ['Exactly TWO students born in Hanoi', '∃x∃y (x≠y ∧ H(x) ∧ H(y) ∧ ∀z(H(z) → z=x ∨ z=y))']
+              ["Each student emails every other student (not themselves).\nMỗi sinh viên gửi email cho mọi sinh viên khác, không gửi cho chính mình.", "∀x∀y ((x ≠ y) → E(x,y))\nE(x,y): x gửi email cho y. Miền xác định: sinh viên."],
+              ["Each student has a car or has a roommate who has a car.\nMỗi sinh viên có ô tô hoặc có một người cùng phòng có ô tô.", "∀x (C(x) ∨ ∃y(R(x,y) ∧ C(y)))\nC(x): x có ô tô; R(x,y): x và y cùng phòng."],
+              ["Exactly one student was born in Hanoi.\nCó đúng một sinh viên sinh tại Hà Nội.", "∃x (H(x) ∧ ∀y(H(y) → y = x))\nH(x): x sinh tại Hà Nội."],
+              ["Exactly two students were born in Hanoi.\nCó đúng hai sinh viên sinh tại Hà Nội.", "∃x∃y (x ≠ y ∧ H(x) ∧ H(y) ∧ ∀z(H(z) → (z = x ∨ z = y)))"]
             ]
           }
         },
         {
           type: 'table',
-          title: 'Negating Nested Quantifiers (Phủ định)',
+          title: "Phủ định lượng từ lồng nhau (Negating Nested Quantifiers)",
           content: {
             headers: ['Biểu thức gốc', 'Phủ định'],
             rows: [
@@ -291,75 +290,128 @@ export const chapter1: Chapter = {
         },
         {
           type: 'example',
-          title: 'Example: Dịch và phủ định',
+          title: "Ví dụ: Dịch và phủ định",
           content: [
-            'Câu: "For all real x there is y such that x = y³"',
-            'Dịch: ∀x∃y (x = y³)',
-            'Phủ định: ∃x∀y (x ≠ y³)',
-            'Nghĩa: "Tồn tại x sao cho với mọi y, x ≠ y³"'
+            "Câu: “For every real x, there is a real y such that x = y³.”",
+            "Nghĩa: Với mọi số thực x, tồn tại số thực y sao cho x = y³.",
+            "Dịch: ∀x∃y (x = y³), với x, y ∈ ℝ.",
+            "Phủ định: ∃x∀y (x ≠ y³).",
+            "Nghĩa phủ định: Tồn tại số thực x sao cho với mọi số thực y, x ≠ y³."
           ]
         }
       ]
     },
     {
       id: '1.5-rules-of-inference',
-      title: '1.5 Rules of Inference (Quy tắc suy luận)',
+      title: "1.5 Quy tắc suy luận (Rules of Inference)",
       content: [
         {
           type: 'text',
-          content: 'An argument is a sequence of statements that end with a conclusion. An argument is valid if it is based on a tautology. Arguments not based on tautology are called fallacies.'
+          content: "Một lập luận (Argument) gồm các tiền đề và một kết luận. Lập luận hợp lệ (Valid) khi không có trường hợp mọi tiền đề đều đúng mà kết luận sai; tương đương, phép kéo theo từ hội các tiền đề đến kết luận là hằng đúng. Suy luận sai dạng gọi là ngụy biện (Fallacy)."
         },
         {
           type: 'table',
           title: 'Bảng các quy tắc suy luận',
           content: {
-            headers: ['Name', 'Rule of Inference', 'Tautology'],
+            headers: ["Tên", "Quy tắc suy luận", "Hằng đúng (Tautology)"],
             rows: [
-              ['Addition', 'p\n∴ p ∨ q', 'p → (p ∨ q)'],
-              ['Simplification', 'p ∧ q\n∴ p', '(p ∧ q) → p'],
+              ["Quy tắc thêm (Addition)", 'p\n∴ p ∨ q', 'p → (p ∨ q)'],
+              ["Quy tắc rút gọn (Simplification)", 'p ∧ q\n∴ p', '(p ∧ q) → p'],
               ['Modus Ponens ⭐', 'p\np → q\n∴ q', 'p ∧ (p → q) → q'],
               ['Modus Tollens ⭐', '¬q\np → q\n∴ ¬p', '(¬q) ∧ (p → q) → ¬p'],
-              ['Hypothetical Syllogism', 'p → q\nq → r\n∴ p → r', '(p → q) ∧ (q → r) → (p → r)'],
-              ['Disjunctive Syllogism', '¬p\np ∨ q\n∴ q', '(p ∨ q) ∧ (¬p) → q'],
-              ['Resolution', 'p ∨ q\n¬p ∨ r\n∴ q ∨ r', '(p ∨ q) ∧ (¬p ∨ r) → (q ∨ r)']
+              ["Tam đoạn luận giả định (Hypothetical Syllogism)", 'p → q\nq → r\n∴ p → r', '(p → q) ∧ (q → r) → (p → r)'],
+              ["Tam đoạn luận tuyển (Disjunctive Syllogism)", '¬p\np ∨ q\n∴ q', '(p ∨ q) ∧ (¬p) → q'],
+              ["Quy tắc phân giải (Resolution)", 'p ∨ q\n¬p ∨ r\n∴ q ∨ r', '(p ∨ q) ∧ (¬p ∨ r) → (q ∨ r)']
             ]
           }
         },
         {
           type: 'table',
-          title: '📚 Rules of Inference for Quantified Statements',
+          title: "📚 Quy tắc suy luận với lượng từ (Quantified Statements)",
           content: {
-            headers: ['Name', 'Rule of Inference'],
+            headers: ["Tên", "Quy tắc suy luận"],
             rows: [
-              ['Universal instantiation', '∀xP(x)\n∴ P(c), c is arbitrary'],
-              ['Universal generalization', 'P(c), c is arbitrary\n∴ ∀xP(x)'],
-              ['Existential instantiation', '∃xP(x)\n∴ P(c), với c là ký hiệu mới cho một đối tượng thỏa P.\nKhông được tự chọn c là một đối tượng đã biết hoặc coi c là tùy ý.'],
-              ['Existential generalization', 'P(c), for some c\n∴ ∃xP(x)']
+              ["Thế phổ dụng (Universal Instantiation)", "∀x P(x)\n∴ P(c), với c là một phần tử bất kỳ của miền xác định."],
+              ["Khái quát hóa phổ dụng (Universal Generalization)", "Chứng minh P(c) với c tùy ý trong miền, không dùng giả thiết riêng về c.\n∴ ∀x P(x)."],
+              ["Thế tồn tại (Existential Instantiation)", "∃x P(x)\nDùng ký hiệu mới c cho một đối tượng thỏa P(c). Không được chọn c là đối tượng đã biết hoặc coi c là tùy ý."],
+              ["Khái quát hóa tồn tại (Existential Generalization)", "P(c) với một c thuộc miền xác định\n∴ ∃x P(x)."]
             ]
           }
         },
         {
           type: 'note',
-          title: '⚠️ Fallacies (Ngụy biện) - KHÔNG hợp lệ!',
+          title: "⚠️ Ngụy biện (Fallacies) — Suy luận không hợp lệ",
           content: [
-            'Affirming the Consequent: [(p → q) ∧ q] → p ❌',
-            'Denying the Antecedent: [(p → q) ∧ ¬p] → ¬q ❌'
+            "Khẳng định hệ quả (Affirming the Consequent): từ p → q và q suy ra p là không hợp lệ.",
+            "Phủ định tiền đề (Denying the Antecedent): từ p → q và ¬p suy ra ¬q là không hợp lệ."
           ]
         },
         {
           type: 'table',
-          title: 'Example: Given the hypotheses:\n• "It is not sunny and is cold"\n• "We go swimming only if it is sunny"\n• "If we do not go swimming then we will play soccer"\n• "If we play soccer then we will go home by sunset"\n\nShow that these hypotheses lead to the conclusion: "We will go home by sunset".\n\nĐịnh nghĩa: s = "sunny", c = "cold", w = "go swimming", p = "play soccer", h = "go home by sunset"',
+          title: "Ví dụ: Suy luận từ các giả thiết",
           content: {
-            headers: ['Step', 'Statement', 'Reason'],
+            headers: ["Bước", "Mệnh đề", "Lý do"],
             rows: [
-              ['1', '¬s ∧ c', 'Hypothesis'],
-              ['2', '¬s', 'Simplification from (1)'],
-              ['3', 'w → s', 'Hypothesis'],
-              ['4', '¬w', 'Modus Tollens from (2), (3)'],
-              ['5', '¬w → p', 'Hypothesis'],
-              ['6', 'p', 'Modus Ponens from (4), (5)'],
-              ['7', 'p → h', 'Hypothesis'],
-              ['8', 'h ✓', 'Modus Ponens from (6), (7)']
+              [
+                "Giả thiết",
+                "“It is not sunny and it is cold.”\nTrời không nắng và trời lạnh.",
+                "s: trời nắng; c: trời lạnh."
+              ],
+              [
+                "Giả thiết",
+                "“We go swimming only if it is sunny.”\nChúng tôi chỉ đi bơi khi trời nắng.",
+                "w: đi bơi; w → s."
+              ],
+              [
+                "Giả thiết",
+                "“If we do not go swimming, we will play soccer.”\nNếu không đi bơi thì chúng tôi đá bóng.",
+                "p: đá bóng; ¬w → p."
+              ],
+              [
+                "Giả thiết",
+                "“If we play soccer, we will go home by sunset.”\nNếu đá bóng thì chúng tôi về nhà trước hoặc lúc hoàng hôn.",
+                "h: về nhà trước hoặc lúc hoàng hôn; p → h."
+              ],
+              [
+                "1",
+                "¬s ∧ c",
+                "Giả thiết"
+              ],
+              [
+                "2",
+                "¬s",
+                "Rút gọn từ (1)"
+              ],
+              [
+                "3",
+                "w → s",
+                "Giả thiết"
+              ],
+              [
+                "4",
+                "¬w",
+                "Modus Tollens từ (2), (3)"
+              ],
+              [
+                "5",
+                "¬w → p",
+                "Giả thiết"
+              ],
+              [
+                "6",
+                "p",
+                "Modus Ponens từ (4), (5)"
+              ],
+              [
+                "7",
+                "p → h",
+                "Giả thiết"
+              ],
+              [
+                "8",
+                "h",
+                "Modus Ponens từ (6), (7). Kết luận: chúng tôi về nhà trước hoặc lúc hoàng hôn."
+              ]
             ]
           }
         }
@@ -367,7 +419,7 @@ export const chapter1: Chapter = {
     },
     {
       id: '1.6-introduction-to-proofs',
-      title: '📖 1.6 Introduction to Proofs (Đọc thêm)',
+      title: "📖 1.6 Nhập môn chứng minh (Introduction to Proofs — Đọc thêm)",
       content: [
         {
           type: 'text',
@@ -377,20 +429,20 @@ export const chapter1: Chapter = {
           type: 'theorem',
           title: 'Các thành phần của chứng minh',
           content: [
-            'Axioms: Các tiên đề được chấp nhận là đúng',
-            'Definitions: Định nghĩa các khái niệm',
-            'Previously proven theorems: Các định lý đã chứng minh',
-            'Rules of Inference: Quy tắc suy luận'
+            "Tiên đề (Axioms): các phát biểu được chấp nhận làm cơ sở",
+            "Định nghĩa (Definitions): xác định nghĩa của các khái niệm",
+            "Các định lý đã được chứng minh (Previously Proven Theorems)",
+            "Quy tắc suy luận (Rules of Inference)"
           ]
         },
         {
           type: 'note',
-          title: 'Direct Proof (Chứng minh trực tiếp)',
+          title: "Chứng minh trực tiếp (Direct Proof)",
           content: 'Để chứng minh p → q: Giả sử p đúng, sau đó dùng logic để chứng minh q đúng.'
         },
         {
           type: 'example',
-          title: 'Ví dụ Direct Proof',
+          title: "Ví dụ: Chứng minh trực tiếp",
           content: [
             'CM: Nếu n lẻ thì n² lẻ',
             'Giả sử n lẻ → n = 2k + 1',
@@ -402,16 +454,16 @@ export const chapter1: Chapter = {
     },
     {
       id: '1.7-proof-methods',
-      title: '📖 1.7 Proof Methods and Strategy (Đọc thêm)',
+      title: "📖 1.7 Phương pháp và chiến lược chứng minh (Proof Methods and Strategy — Đọc thêm)",
       content: [
         {
           type: 'theorem',
-          title: 'Proof by Contraposition (Chứng minh bằng phản đảo)',
+          title: "Chứng minh bằng phản đảo (Proof by Contraposition)",
           content: 'Để CM p → q, ta CM ¬q → ¬p (vì p → q ≡ ¬q → ¬p)'
         },
         {
           type: 'theorem',
-          title: 'Proof by Contradiction (Chứng minh bằng phản chứng)',
+          title: "Chứng minh bằng phản chứng (Proof by Contradiction)",
           content: 'Để CM p đúng, giả sử ¬p và chứng minh dẫn đến mâu thuẫn.'
         },
         {
@@ -426,20 +478,20 @@ export const chapter1: Chapter = {
         },
         {
           type: 'theorem',
-          title: 'Proof by Cases (Chứng minh theo trường hợp)',
+          title: "Chứng minh theo trường hợp (Proof by Cases)",
           content: 'Chia vấn đề thành các trường hợp riêng biệt và chứng minh từng trường hợp.'
         },
         {
           type: 'theorem',
-          title: 'Existence Proofs',
+          title: "Chứng minh tồn tại (Existence Proofs)",
           content: [
-            'Constructive: Tìm ra VD cụ thể',
-            'Non-constructive: Chứng minh tồn tại mà không cần chỉ ra cụ thể'
+            "Chứng minh xây dựng (Constructive): chỉ ra một đối tượng cụ thể thỏa yêu cầu",
+            "Chứng minh không xây dựng (Non-constructive): chứng minh tồn tại mà không chỉ ra đối tượng cụ thể"
           ]
         },
         {
           type: 'note',
-          title: 'Counterexample (Phản ví dụ)',
+          title: "Phản ví dụ (Counterexample)",
           content: 'Để bác bỏ ∀x P(x), chỉ cần tìm MỘT x mà P(x) sai.'
         }
       ]
@@ -448,123 +500,143 @@ export const chapter1: Chapter = {
   quiz: [
     {
       id: 'q1-1',
-      question: '"What time is it?" là một mệnh đề.',
+      question: "“What time is it?” is a proposition.",
+      questionVi: "“Bây giờ là mấy giờ?” là một mệnh đề.",
       answer: false,
-      explanation: 'Câu hỏi không phải là mệnh đề vì không có giá trị đúng hoặc sai xác định.'
+      explanation: "Câu hỏi không có giá trị chân lý xác định nên không phải mệnh đề."
     },
     {
       id: 'q1-2',
-      question: '"1 + 7 = 9" là một mệnh đề.',
+      question: "“1 + 7 = 9” is a proposition.",
+      questionVi: "\"1 + 7 = 9\" là một mệnh đề.",
       answer: true,
-      explanation: 'Đây là một mệnh đề vì có giá trị chân lý xác định (False vì 1 + 7 = 8 ≠ 9).'
+      explanation: "Mệnh đề có thể sai. 1 + 7 = 8 ≠ 9 nên đây là một mệnh đề sai."
     },
     {
       id: 'q1-3',
-      question: 'p → q sai khi p đúng và q sai.',
+      question: "p → q is false when p is true and q is false.",
+      questionVi: "p → q sai khi p đúng và q sai.",
       answer: true,
-      explanation: 'Implication p → q chỉ sai trong trường hợp duy nhất: p = True và q = False.'
+      explanation: "Phép kéo theo chỉ sai khi p đúng và q sai."
     },
     {
       id: 'q1-4',
-      question: 'p ↔ q đúng khi p và q có cùng giá trị chân lý.',
+      question: "p ↔ q is true when p and q have the same truth value.",
+      questionVi: "p ↔ q đúng khi p và q có cùng giá trị chân lý.",
       answer: true,
-      explanation: 'Biconditional p ↔ q đúng khi cả hai cùng True hoặc cùng False.'
+      explanation: "Phép tương đương đúng khi cả hai cùng đúng hoặc cùng sai."
     },
     {
       id: 'q1-5',
-      question: '¬(p ∧ q) ≡ ¬p ∧ ¬q theo luật De Morgan.',
+      question: "By De Morgan’s law, ¬(p ∧ q) ≡ ¬p ∧ ¬q.",
+      questionVi: "¬(p ∧ q) ≡ ¬p ∧ ¬q theo luật De Morgan.",
       answer: false,
-      explanation: 'Sai! Theo De Morgan: ¬(p ∧ q) ≡ ¬p ∨ ¬q (dùng OR, không phải AND).'
+      explanation: "Theo De Morgan: ¬(p ∧ q) ≡ ¬p ∨ ¬q; phép nối sau phủ định là ∨."
     },
     {
       id: 'q1-6',
-      question: 'p → q tương đương với ¬p ∨ q.',
+      question: "p → q is logically equivalent to ¬p ∨ q.",
+      questionVi: "p → q tương đương với ¬p ∨ q.",
       answer: true,
-      explanation: 'Đây là Implication Law: p → q ≡ ¬p ∨ q.'
+      explanation: "Luật khử phép kéo theo: p → q ≡ ¬p ∨ q."
     },
     {
       id: 'q1-7',
-      question: '∀x P(x) có nghĩa là "tồn tại x sao cho P(x) đúng".',
+      question: "∀x P(x) means “there exists x such that P(x) is true”.",
+      questionVi: "∀x P(x) có nghĩa là \"tồn tại x sao cho P(x) đúng\".",
       answer: false,
-      explanation: '∀x P(x) có nghĩa là "với MỌI x, P(x) đúng". "Tồn tại" là ∃x P(x).'
+      explanation: "∀ là “với mọi”; ∃ mới là “tồn tại”."
     },
     {
       id: 'q1-8',
-      question: '¬∀x P(x) ≡ ∃x ¬P(x)',
+      question: "¬∀x P(x) ≡ ∃x ¬P(x).",
+      questionVi: "¬∀x P(x) ≡ ∃x ¬P(x)",
       answer: true,
-      explanation: 'Phủ định của "với mọi x" là "tồn tại x" với mệnh đề bị phủ định.'
+      explanation: "Phủ định “với mọi x” thành “tồn tại x” rồi phủ định P(x)."
     },
     {
       id: 'q1-9',
-      question: 'Modus Ponens: Từ p và p → q, suy ra q.',
+      question: "Modus Ponens: from p and p → q, infer q.",
+      questionVi: "Modus Ponens: Từ p và p → q, suy ra q.",
       answer: true,
-      explanation: 'Modus Ponens là quy tắc suy luận: nếu p đúng và p → q đúng thì q phải đúng.'
+      explanation: "Nếu p đúng và p → q đúng thì q phải đúng."
     },
     {
       id: 'q1-10',
-      question: '"x + 1 = 3" là một mệnh đề.',
+      question: "The open sentence “x + 1 = 3”, with x unassigned and unquantified, is a proposition.",
+      questionVi: "Câu “x + 1 = 3”, khi x chưa được gán giá trị hoặc lượng hóa, là một mệnh đề.",
       answer: false,
-      explanation: 'Biểu thức có biến không phải là mệnh đề vì giá trị chân lý phụ thuộc vào giá trị của x.'
+      explanation: "Khi x còn tự do, giá trị chân lý chưa được xác định. Cần gán giá trị hoặc lượng hóa x."
     },
     {
       id: 'q1-11',
-      question: '∀x∃y P(x,y) và ∃y∀x P(x,y) luôn tương đương.',
+      question: "∀x∃y P(x,y) and ∃y∀x P(x,y) are always equivalent.",
+      questionVi: "∀x∃y P(x,y) và ∃y∀x P(x,y) luôn tương đương.",
       answer: false,
-      explanation: 'Thứ tự lượng từ rất quan trọng! VD: ∀x∃y(x+y=0) đúng, nhưng ∃y∀x(x+y=0) sai.'
+      explanation: "Trên ℝ, ∀x∃y(x + y = 0) đúng (chọn y = −x); ∃y∀x(x + y = 0) sai."
     },
     {
       id: 'q1-12',
-      question: 'Contrapositive của p → q là ¬q → ¬p.',
+      question: "The contrapositive of p → q is ¬q → ¬p.",
+      questionVi: "Mệnh đề phản đảo của p → q là ¬q → ¬p.",
       answer: true,
-      explanation: 'Contrapositive ¬q → ¬p tương đương logic với p → q.'
+      explanation: "Mệnh đề phản đảo (Contrapositive) là ¬q → ¬p và tương đương với p → q."
     },
     {
       id: 'q1-13',
-      question: 'p ∨ ¬p là một tautology.',
+      question: "p ∨ ¬p is a tautology.",
+      questionVi: "p ∨ ¬p là một hằng đúng (Tautology).",
       answer: true,
-      explanation: 'p ∨ ¬p luôn TRUE với mọi giá trị của p, nên đây là tautology.'
+      explanation: "p ∨ ¬p đúng với mọi giá trị của p nên là hằng đúng (Tautology)."
     },
     {
       id: 'q1-14',
-      question: 'p ∧ ¬p là một contradiction.',
+      question: "p ∧ ¬p is a contradiction.",
+      questionVi: "p ∧ ¬p là một hằng sai (Contradiction).",
       answer: true,
-      explanation: 'p ∧ ¬p luôn FALSE với mọi giá trị của p, nên đây là contradiction.'
+      explanation: "p ∧ ¬p sai với mọi giá trị của p nên là hằng sai (Contradiction)."
     },
     {
       id: 'q1-15',
-      question: 'Modus Tollens: Từ ¬q và p → q, suy ra ¬p.',
+      question: "Modus Tollens: from ¬q and p → q, infer ¬p.",
+      questionVi: "Modus Tollens: Từ ¬q và p → q, suy ra ¬p.",
       answer: true,
-      explanation: 'Modus Tollens: nếu kết luận sai (¬q) và p → q đúng, thì tiền đề phải sai (¬p).'
+      explanation: "Nếu q sai mà p → q đúng thì p phải sai."
     },
     {
       id: 'q1-16',
-      question: '∀x∃y (x + y = 1) là FALSE trên tập số thực.',
+      question: "∀x∃y (x + y = 1) is false over the real numbers.",
+      questionVi: "∀x∃y (x + y = 1) là sai trên tập số thực.",
       answer: false,
-      explanation: 'Đây là TRUE vì với mỗi x, ta có thể chọn y = 1 - x để x + y = 1.'
+      explanation: "Phát biểu đúng trên ℝ: với mỗi x, chọn y = 1 − x. Do đó khẳng định “sai” trong câu hỏi là sai."
     },
     {
       id: 'q1-17',
-      question: '∃x∀y (x + y = 1) là TRUE trên tập số thực.',
+      question: "∃x∀y (x + y = 1) is true over the real numbers.",
+      questionVi: "∃x∀y (x + y = 1) là đúng trên tập số thực.",
       answer: false,
-      explanation: 'Đây là FALSE vì không tồn tại x cố định sao cho x + y = 1 với MỌI y.'
+      explanation: "Không có x cố định nào thỏa x + y = 1 với mọi y ∈ ℝ."
     },
     {
       id: 'q1-18',
-      question: 'p ⊕ q tương đương với ¬(p ↔ q).',
+      question: "p ⊕ q is logically equivalent to ¬(p ↔ q).",
+      questionVi: "p ⊕ q tương đương với ¬(p ↔ q).",
       answer: true,
-      explanation: 'XOR (p ⊕ q) đúng khi p và q khác giá trị, ngược với biconditional.'
+      explanation: "Phép tuyển loại (XOR) đúng khi p và q khác giá trị chân lý, ngược với phép tương đương."
     },
     {
       id: 'q1-19',
-      question: 'Affirming the Consequent [(p → q) ∧ q] → p là một quy tắc suy luận hợp lệ.',
+      question: "Affirming the consequent, from p → q and q to p, is a valid inference rule.",
+      questionVi: "Khẳng định hệ quả: từ p → q và q suy ra p là một quy tắc suy luận hợp lệ.",
       answer: false,
-      explanation: 'Đây là một fallacy (ngụy biện). VD: Nếu mưa thì đường ướt, đường ướt → mưa? Sai!'
+      explanation: "Đây là ngụy biện khẳng định hệ quả. Phản ví dụ: p sai, q đúng thì hai tiền đề đều đúng nhưng kết luận p sai."
     },
     {
       id: 'q1-20',
-      question: 'Universal instantiation: Từ ∀xP(x), suy ra P(c) với c bất kỳ.',
+      question: "Universal instantiation: from ∀x P(x), infer P(c) for any c in the domain.",
+      questionVi: "Thế phổ dụng: Từ ∀xP(x), suy ra P(c) với c bất kỳ.",
       answer: true,
-      explanation: 'Nếu P(x) đúng với mọi x, thì P(c) đúng với bất kỳ giá trị c nào.'
+      explanation: "P(x) đúng với mọi phần tử của miền thì P(c) đúng với bất kỳ c thuộc miền đó."
     }
   ]
 };

@@ -1,30 +1,34 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { lazy } from 'react';
 import Layout from './components/Layout';
 import ScrollToTop from './components/ScrollToTop';
+import { AsyncContent } from './components/AsyncContent';
 import Home from './pages/Home';
-import Chapters from './pages/Chapters';
-import ChapterDetail from './pages/ChapterDetail';
-import Formulas from './pages/Formulas';
-import Quiz from './pages/Quiz';
-import About from './pages/About';
-import NotFound from './pages/NotFound';
-import KnowledgeExercises from './pages/KnowledgeExercises';
+
+const Chapters = lazy(() => import('./pages/Chapters'));
+const ChapterDetail = lazy(() => import('./pages/ChapterDetail'));
+const Formulas = lazy(() => import('./pages/Formulas'));
+const About = lazy(() => import('./pages/About'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+const KnowledgeExercises = lazy(() => import('./pages/KnowledgeExercises'));
 
 function App() {
   return (
     <Router>
       <ScrollToTop />
       <Layout>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/chapters" element={<Chapters />} />
-          <Route path="/chapter/:chapterId" element={<ChapterDetail />} />
-          <Route path="/formulas" element={<Formulas />} />
-          <Route path="/exercises" element={<KnowledgeExercises />} />
-          <Route path="/quiz" element={<Quiz />} />
-          <Route path="/about" element={<About />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <AsyncContent>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/chapters" element={<Chapters />} />
+            <Route path="/chapter/:chapterId" element={<ChapterDetail />} />
+            <Route path="/formulas" element={<Formulas />} />
+            <Route path="/exercises" element={<KnowledgeExercises />} />
+            <Route path="/quiz" element={<Navigate to="/exercises" replace />} />
+            <Route path="/about" element={<About />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </AsyncContent>
       </Layout>
     </Router>
   );

@@ -20,7 +20,7 @@ const ChapterCard = ({ chapter, index }: ChapterCardProps) => {
                     {chapter.icon}
                 </div>
                 <span className="text-gray-400 dark:text-gray-500 font-mono text-sm font-medium">
-                    Chapter {chapter.number}
+                    Chương {chapter.number}
                 </span>
             </div>
 
@@ -28,12 +28,12 @@ const ChapterCard = ({ chapter, index }: ChapterCardProps) => {
             <div className="flex-1 flex flex-col">
                 {/* Title */}
                 <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2 leading-tight group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors duration-300">
-                    {chapter.title}
+                    {chapter.titleVi}
                 </h3>
 
-                {/* Vietnamese Title */}
-                <p className="text-gray-500 dark:text-gray-400 text-base mb-3 leading-relaxed">
-                    {chapter.titleVi}
+                {/* English terminology */}
+                <p lang="en" className="text-gray-500 dark:text-gray-400 text-base mb-3 leading-relaxed">
+                    ({chapter.title})
                 </p>
 
                 {/* Description */}

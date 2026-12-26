@@ -53,7 +53,7 @@ const ChapterDetail = () => {
                     <span>/</span>
                     <Link to="/chapters" className="hover:text-gray-900 dark:hover:text-white transition-colors">Các chương</Link>
                     <span>/</span>
-                    <span className="text-gray-900 dark:text-white">Chapter {chapter.number}</span>
+                    <span className="text-gray-900 dark:text-white">Chương {chapter.number}</span>
                 </div>
 
                 {/* Chapter Header */}
@@ -63,9 +63,9 @@ const ChapterDetail = () => {
                             {chapter.icon}
                         </div>
                         <div className="flex-1 min-w-0">
-                            <span className="text-sm text-gray-500 dark:text-gray-400 font-mono">Chapter {chapter.number}</span>
-                            <h1 className="text-2xl sm:text-4xl font-bold text-gray-900 dark:text-white mt-1 mb-2">{chapter.title}</h1>
-                            <p className="text-xl text-gray-600 dark:text-gray-400 mb-4">{chapter.titleVi}</p>
+                            <span className="text-sm text-gray-500 dark:text-gray-400 font-mono">Chương {chapter.number}</span>
+                            <h1 className="text-2xl sm:text-4xl font-bold text-gray-900 dark:text-white mt-1 mb-2">{chapter.titleVi}</h1>
+                            <p className="text-xl text-gray-600 dark:text-gray-400 mb-4" lang="en">({chapter.title})</p>
                             <p className="text-gray-500">{chapter.description}</p>
                         </div>
                     </div>
@@ -146,7 +146,7 @@ const ChapterDetail = () => {
                             <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
                             <div>
                                 <div className="text-xs text-gray-500">Chương trước</div>
-                                <div className="font-medium">Chapter {prevChapter.number}: {prevChapter.title}</div>
+                                <div className="font-medium">Chương {prevChapter.number}: {prevChapter.titleVi}</div>
                             </div>
                         </Link>
                     ) : (
@@ -160,7 +160,7 @@ const ChapterDetail = () => {
                         >
                             <div>
                                 <div className="text-xs text-gray-500">Chương tiếp</div>
-                                <div className="font-medium">Chapter {nextChapter.number}: {nextChapter.title}</div>
+                                <div className="font-medium">Chương {nextChapter.number}: {nextChapter.titleVi}</div>
                             </div>
                             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                         </Link>

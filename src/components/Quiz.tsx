@@ -73,7 +73,7 @@ const Quiz = ({ questions, chapterNumber }: QuizProps) => {
                     </div>
                     <div>
                         <h3 className="text-xl font-bold text-gray-900 dark:text-white">
-                            Bài kiểm tra Chapter {chapterNumber}
+                            Bài kiểm tra chương {chapterNumber}
                         </h3>
                         <p className="text-sm text-gray-500 dark:text-gray-400">
                             {questions.length} câu hỏi Đúng/Sai
@@ -157,8 +157,11 @@ const Quiz = ({ questions, chapterNumber }: QuizProps) => {
                                     {index + 1}
                                 </span>
                                 <div className="flex-1">
-                                    <p className="text-gray-900 dark:text-white font-medium mb-3">
+                                    <p lang="en" className="text-gray-900 dark:text-white font-medium mb-1">
                                         {question.question}
+                                    </p>
+                                    <p lang="vi" className="text-gray-600 dark:text-gray-400 mb-3">
+                                        {question.questionVi}
                                     </p>
 
                                     <div className="flex space-x-3">

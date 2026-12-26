@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { chapters } from '../data/chapters';
 import { Info, ExternalLink, BookOpen, Users, Target, Heart, Github, Facebook } from 'lucide-react';
 
 const About = () => {
@@ -69,31 +70,22 @@ const About = () => {
                             Nội dung học tập
                         </h2>
                         <div className="space-y-3">
-                            {[
-                                { num: 1, title: 'Logic and Proofs', vi: 'Logic và Chứng minh' },
-                                { num: 2, title: 'Sets, Functions, Sequences and Sums', vi: 'Tập hợp, Hàm số, Dãy số' },
-                                { num: 3, title: 'Algorithms, the Integers', vi: 'Thuật toán và Số nguyên' },
-                                { num: 4, title: 'Induction and Recursion', vi: 'Quy nạp và Đệ quy' },
-                                { num: 5, title: 'Counting', vi: 'Đếm' },
-                                { num: 7, title: 'Advanced Counting Techniques', vi: 'Kỹ thuật đếm nâng cao' },
-                                { num: 9, title: 'Graphs', vi: 'Đồ thị' },
-                                { num: 10, title: 'Trees', vi: 'Cây' },
-                            ].map((chapter) => (
+                            {chapters.map((chapter) => (
                                 <Link
-                                    key={chapter.num}
-                                    to={`/chapter/chapter-${chapter.num}`}
+                                    key={chapter.number}
+                                    to={`/chapter/chapter-${chapter.number}`}
                                     className="block p-4 bg-gray-100 dark:bg-white/5 rounded-xl hover:bg-gray-200 dark:hover:bg-white/10 transition-all group"
                                 >
                                     <div className="flex items-center justify-between">
                                         <div className="flex items-center space-x-4">
                                             <span className="w-10 h-10 rounded-lg bg-primary-500/15 flex items-center justify-center text-primary-700 dark:text-primary-400 font-mono">
-                                                {chapter.num}
+                                                {chapter.number}
                                             </span>
                                             <div>
                                                 <h3 className="text-gray-900 dark:text-white font-medium group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
-                                                    {chapter.title}
+                                                    {chapter.titleVi}
                                                 </h3>
-                                                <p className="text-gray-500 text-sm">{chapter.vi}</p>
+                                                <p className="text-gray-500 text-sm">({chapter.title})</p>
                                             </div>
                                         </div>
                                         <ExternalLink className="w-4 h-4 text-gray-400 dark:text-gray-500 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors" />

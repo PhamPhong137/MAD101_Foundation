@@ -23,7 +23,9 @@ export const chapter1: Chapter = {
           "title": "Ký hiệu cần đọc được",
           "content": [
             "p, q, r: các mệnh đề; T (True): đúng; F (False): sai.",
-            "¬: không; ∧: và; ∨: hoặc bao hàm; ⊕: đúng một trong hai; →: nếu…thì; ↔: khi và chỉ khi."
+            "¬: không; ∧: và.",
+            "∨: hoặc bao hàm; ⊕: đúng một trong hai.",
+            "→: nếu…thì; ↔: khi và chỉ khi."
           ]
         },
         {

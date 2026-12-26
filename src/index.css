@@ -181,7 +181,7 @@
   }
 
   .truth-table th {
-    @apply bg-primary-100 text-primary-800 font-semibold px-4 py-3 text-center border border-gray-200;
+    @apply bg-primary-100 text-primary-800 font-semibold px-4 py-3 text-left border border-gray-200;
   }
 
   .dark .truth-table th {
@@ -189,7 +189,17 @@
   }
 
   .truth-table td {
-    @apply px-4 py-2 text-center border border-gray-200;
+    @apply px-4 py-2 text-left border border-gray-200;
+  }
+
+  .truth-table.logic-truth-table th,
+  .truth-table.logic-truth-table td {
+    @apply text-center;
+  }
+
+  .truth-table.notation-table th:nth-child(2),
+  .truth-table.notation-table td:nth-child(2) {
+    @apply text-center;
   }
 
   .dark .truth-table td {
@@ -275,5 +285,8 @@
   padding-bottom: 0.875rem;
 }
 .formula-reference-table td:nth-child(2) {
+  text-align: center;
+}
+.formula-reference-table th:nth-child(2) {
   text-align: center;
 }

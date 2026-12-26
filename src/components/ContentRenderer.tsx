@@ -229,7 +229,7 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
                                     <h4 className="text-amber-700 dark:text-amber-300 font-semibold mb-2">{block.title}</h4>
                                 )}
                                 {noteItems.length > 1 ? (
-                                    <div className="space-y-4 text-sm leading-6">
+                                    <div className="max-w-3xl space-y-2 text-sm leading-6">
                                         {noteItems.map((item, i) => {
                                             const [heading, ...details] = item.replace(/^•\s*/, '').split('\n');
                                             return (
@@ -309,7 +309,7 @@ const ContentRenderer = ({ content }: ContentRendererProps) => {
                                 </div>
                             </div>
                         )}
-                        <table aria-labelledby={block.title ? `${contentId}-table-${index}` : undefined} aria-label={block.title ? undefined : `Bảng: ${tableData.headers.join(', ')}`} className={`truth-table ${tableData.headers.some(header => ['Formula', 'Công thức'].includes(header)) ? 'formula-reference-table' : ''}`}>
+                        <table aria-labelledby={block.title ? `${contentId}-table-${index}` : undefined} aria-label={block.title ? undefined : `Bảng: ${tableData.headers.join(', ')}`} className={`truth-table ${block.title?.startsWith('Bảng chân trị') ? 'logic-truth-table' : ''} ${tableData.headers.includes('Ký hiệu') ? 'notation-table' : ''} ${tableData.headers.some(header => ['Formula', 'Công thức'].includes(header)) ? 'formula-reference-table' : ''}`}>
                             <thead>
                                 <tr>
                                     {tableData.headers.map((header, i) => (

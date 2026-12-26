@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Brain, Sparkles, Zap, Target, Users } from 'lucide-react';
-import { chapters } from '../data/chapters';
+import { chapterSummaries as chapters } from '../data/chapterCatalog';
 import ChapterCard from '../components/ChapterCard';
 
 const Home = () => {
@@ -46,7 +46,7 @@ const Home = () => {
                             <span>Bắt đầu học</span>
                             <ArrowRight className="w-4 h-4" />
                         </Link>
-                        <Link to="/quiz" className="btn-secondary flex items-center space-x-2">
+                        <Link to="/exercises" className="btn-secondary flex items-center space-x-2">
                             <Brain className="w-5 h-5" />
                             <span>Luyện tập ngay</span>
                         </Link>
@@ -60,7 +60,7 @@ const Home = () => {
                         </div>
                         <div className="glass-card p-4 sm:p-6">
                             <div className="text-3xl sm:text-4xl font-bold gradient-text mb-1">
-                                {chapters.reduce((acc, ch) => acc + ch.topics.length, 0)}
+                                {chapters.reduce((acc, ch) => acc + ch.topicCount, 0)}
                             </div>
                             <div className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">Chủ đề</div>
                         </div>

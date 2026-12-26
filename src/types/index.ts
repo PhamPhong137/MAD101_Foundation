@@ -18,6 +18,10 @@ export interface Chapter {
   quiz?: TrueFalseQuestion[];
 }
 
+export type ChapterSummary = Pick<Chapter,
+  'id' | 'number' | 'title' | 'titleVi' | 'description' | 'icon' | 'color'
+> & { topicCount: number };
+
 export interface Topic {
   id: string;
   title: string;

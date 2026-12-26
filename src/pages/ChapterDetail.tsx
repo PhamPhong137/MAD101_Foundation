@@ -1,16 +1,27 @@
 import { useParams, Link } from 'react-router-dom';
-import { chapters } from '../data/chapters';
+import { chapterSummaries as chapters } from '../data/chapterCatalog';
+import { chapterLoaders } from '../data/chapterLoaders';
+import type { Chapter } from '../types';
+import { LoadingContent } from '../components/AsyncContent';
 import ContentRenderer from '../components/ContentRenderer';
 import Quiz from '../components/Quiz';
 import { ArrowLeft, ArrowRight, ChevronDown, ChevronUp, BookMarked } from 'lucide-react';
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
+
+// Declared outside render so loaded chapters and their component identities stay cached.
+const chapterPages = Object.fromEntries(Object.entries(chapterLoaders).map(([id, load]) => [
+    id,
+    lazy(async () => {
+        const chapter = await load();
+        return { default: function LoadedChapter() { return <ChapterContent chapter={chapter} />; } };
+    }),
+]));
 
 const ChapterDetail = () => {
     const { chapterId } = useParams<{ chapterId: string }>();
-    const chapter = chapters.find((c) => c.id === chapterId);
-    const [expandedTopics, setExpandedTopics] = useState<string[]>([]);
+    const ChapterPage = chapterId && Object.hasOwn(chapterPages, chapterId) ? chapterPages[chapterId] : undefined;
 
-    if (!chapter) {
+    if (!ChapterPage) {
         return (
             <div className="min-h-screen flex items-center justify-center">
                 <div className="text-center">
@@ -24,7 +35,13 @@ const ChapterDetail = () => {
         );
     }
 
-    const currentIndex = chapters.findIndex((c) => c.id === chapterId);
+    return <Suspense fallback={<LoadingContent />}><ChapterPage /></Suspense>;
+};
+
+const ChapterContent = ({ chapter }: { chapter: Chapter }) => {
+    const [expandedTopics, setExpandedTopics] = useState<string[]>([]);
+
+    const currentIndex = chapters.findIndex((c) => c.id === chapter.id);
     const prevChapter = currentIndex > 0 ? chapters[currentIndex - 1] : null;
     const nextChapter = currentIndex < chapters.length - 1 ? chapters[currentIndex + 1] : null;
 

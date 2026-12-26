@@ -1,4 +1,4 @@
-import { chapters } from '../data/chapters';
+import { chapterSummaries as chapters } from '../data/chapterCatalog';
 import ChapterCard from '../components/ChapterCard';
 import { BookOpen, Search } from 'lucide-react';
 import { useState } from 'react';
@@ -71,7 +71,7 @@ const Chapters = () => {
                         </div>
                         <div className="text-center p-4 bg-gray-100 dark:bg-white/5 rounded-xl">
                             <div className="text-3xl font-bold text-primary-600 dark:text-primary-400 mb-1">
-                                {chapters.reduce((acc, ch) => acc + ch.topics.length, 0)}
+                                {chapters.reduce((acc, ch) => acc + ch.topicCount, 0)}
                             </div>
                             <div className="text-sm text-gray-600 dark:text-gray-400">Chủ đề</div>
                         </div>

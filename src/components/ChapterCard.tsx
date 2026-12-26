@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import type { Chapter } from '../types';
+import type { ChapterSummary } from '../types';
 
 interface ChapterCardProps {
-    chapter: Chapter;
+    chapter: ChapterSummary;
     index: number;
 }
 
@@ -45,7 +45,7 @@ const ChapterCard = ({ chapter, index }: ChapterCardProps) => {
             {/* Topics count & Arrow - luôn ở dưới cùng */}
             <div className="flex items-center justify-between pt-4 mt-auto border-t border-gray-200 dark:border-white/5">
                 <span className="text-sm text-gray-500 dark:text-gray-400 font-medium">
-                    {chapter.topics.length} chủ đề
+                    {chapter.topicCount} chủ đề
                 </span>
                 <div className="flex items-center text-primary-600 dark:text-primary-400 text-sm font-semibold group-hover:translate-x-1 transition-transform duration-300">
                     <span className="mr-1.5">Xem chi tiết</span>

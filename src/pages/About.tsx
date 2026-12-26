@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { chapters } from '../data/chapters';
+import { chapterSummaries as chapters } from '../data/chapterCatalog';
 import { Info, ExternalLink, BookOpen, Users, Target, Heart, Github, Facebook } from 'lucide-react';
 
 const About = () => {
@@ -53,8 +53,8 @@ const About = () => {
                                 <p className="text-gray-600 dark:text-gray-400 text-sm">Tất cả công thức cần nhớ, được phân loại theo chủ đề</p>
                             </div>
                             <div className="p-4 bg-gray-100 dark:bg-white/5 rounded-xl">
-                                <h3 className="text-gray-900 dark:text-white font-semibold mb-2">🧠 Luyện tập trắc nghiệm</h3>
-                                <p className="text-gray-600 dark:text-gray-400 text-sm">Quiz với giải thích chi tiết giúp ôn tập hiệu quả</p>
+                                <h3 className="text-gray-900 dark:text-white font-semibold mb-2">🧠 Bài tập trắc nghiệm</h3>
+                                <p className="text-gray-600 dark:text-gray-400 text-sm">Câu hỏi theo chương, kèm đáp án và giải thích chi tiết</p>
                             </div>
                             <div className="p-4 bg-gray-100 dark:bg-white/5 rounded-xl">
                                 <h3 className="text-gray-900 dark:text-white font-semibold mb-2">🎨 Giao diện hiện đại</h3>

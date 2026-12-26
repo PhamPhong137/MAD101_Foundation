@@ -40,8 +40,8 @@ const Footer = () => {
                             <Link to="/formulas" className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors text-sm">
                                 Công thức
                             </Link>
-                            <Link to="/quiz" className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors text-sm">
-                                Luyện tập
+                            <Link to="/exercises" className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors text-sm">
+                                Bài tập kiến thức
                             </Link>
                         </div>
                     </div>

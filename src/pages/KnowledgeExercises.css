@@ -13,6 +13,54 @@
     border: 0;
 }
 
+.knowledge-exercises .exercise-diagram {
+    width: min(100%, 42rem);
+    margin: 1.25rem 0 0;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.875rem;
+    background: #fff;
+}
+.knowledge-exercises .exercise-diagram svg {
+    display: block;
+    width: 100%;
+    min-width: 34rem;
+    height: auto;
+}
+.knowledge-exercises .exercise-diagram-edge {
+    stroke: #64748b;
+    stroke-width: 2.5;
+}
+.knowledge-exercises .exercise-diagram-weight-bg {
+    fill: #fef3c7;
+    stroke: #f59e0b;
+    stroke-width: 1;
+}
+.knowledge-exercises .exercise-diagram-weight {
+    fill: #78350f;
+    font-size: 14px;
+    font-weight: 700;
+}
+.knowledge-exercises .exercise-diagram-node {
+    fill: #eff6ff;
+    stroke: #0284c7;
+    stroke-width: 2.5;
+}
+.knowledge-exercises .exercise-diagram-node-label {
+    fill: #0c4a6e;
+    font-size: 17px;
+    font-weight: 700;
+}
+.dark .knowledge-exercises .exercise-diagram {
+    background: #0f172a;
+    border-color: #334155;
+}
+.dark .knowledge-exercises .exercise-diagram-edge { stroke: #94a3b8; }
+.dark .knowledge-exercises .exercise-diagram-weight-bg { fill: #713f12; stroke: #fbbf24; }
+.dark .knowledge-exercises .exercise-diagram-weight { fill: #fef3c7; }
+.dark .knowledge-exercises .exercise-diagram-node { fill: #082f49; stroke: #38bdf8; }
+.dark .knowledge-exercises .exercise-diagram-node-label { fill: #e0f2fe; }
+
 .knowledge-exercises .exercise-options legend {
     position: absolute;
     width: 1px;
@@ -175,6 +223,14 @@
     font-size: 0.9375rem;
     line-height: 1.85;
     color: #475569;
+}
+.knowledge-exercises .exercise-solution-body p {
+    max-width: 56ch;
+    text-wrap: pretty;
+}
+.knowledge-exercises .exercise-explanation-parts {
+    display: grid;
+    gap: 0.5rem;
 }
 .knowledge-exercises .exercise-solution-body > * + * { margin-top: 1rem; }
 .dark .knowledge-exercises .exercise-option {

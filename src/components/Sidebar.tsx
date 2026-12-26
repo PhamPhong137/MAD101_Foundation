@@ -85,7 +85,6 @@ const Sidebar = ({ isCollapsed, onToggle }: SidebarProps) => {
         { path: '/chapters', label: 'Các chương', icon: BookOpen },
         { path: '/formulas', label: 'Công thức', icon: FileText },
         { path: '/exercises', label: 'Bài tập kiến thức', icon: ClipboardList },
-        { path: '/quiz', label: 'Luyện tập', icon: Brain },
         { path: '/about', label: 'Giới thiệu', icon: Info },
     ];
 
@@ -243,14 +242,14 @@ const Sidebar = ({ isCollapsed, onToggle }: SidebarProps) => {
                             <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-primary-500/15 flex items-center justify-center">
                                 <Brain className="w-6 h-6 text-primary-600 dark:text-primary-400" />
                             </div>
-                            <h4 className="text-sm font-semibold text-gray-800 dark:text-white mb-1">Luyện tập ngay!</h4>
+                            <h4 className="text-sm font-semibold text-gray-800 dark:text-white mb-1">Làm bài tập ngay</h4>
                             <p className="text-xs text-gray-500 mb-3">Kiểm tra kiến thức của bạn</p>
                             <Link
-                                to="/quiz"
+                                to="/exercises"
                                 onClick={() => setIsMobileOpen(false)}
                                 className="block w-full py-2 text-sm font-medium bg-primary-600 text-white rounded-lg hover:bg-primary-500 active:scale-95 transition-all"
                             >
-                                Bắt đầu Quiz
+                                Mở bài tập
                             </Link>
                         </div>
                     </div>
